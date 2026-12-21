@@ -1,0 +1,15 @@
+{
+  "installCommand": "npm install && npm --prefix server install",
+  "buildCommand": "npm run build && npm --prefix server run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

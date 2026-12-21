@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { PLATFORM_LIST } from '../../lib/platforms';
-import { getAuthToken } from '../../lib/apiClient';
+import { getAuthToken, resolveApiUrl } from '../../lib/apiClient';
 import { isSupabaseConfigured, supabase } from '../../lib/supabase';
 import type { AIStudioRequest, SocialPlatform, TaskPriority } from '../../types';
 import { Badge, EmptyState, Modal, PlatformPill } from '../ui/Primitives';
@@ -64,7 +64,7 @@ export const AIStudioPage: React.FC = () => {
   useEffect(() => {
     let cancelled = false;
     const token = getAuthToken();
-    fetch('/api/ai-ideas/status', {
+    fetch(resolveApiUrl('/api/ai-ideas/status'), {
       headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     })
       .then((res) => (res.ok ? res.json() : null))
@@ -149,7 +149,7 @@ export const AIStudioPage: React.FC = () => {
 
       try {
         const token = getAuthToken();
-        const localRes = await fetch('/api/ai-ideas', {
+        const localRes = await fetch(resolveApiUrl('/api/ai-ideas'), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

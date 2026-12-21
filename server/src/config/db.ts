@@ -7,6 +7,10 @@ import { env } from './env.js';
 let localMongoServer: { stop: () => Promise<boolean> } | null = null;
 
 export async function connectDatabase(uriOverride?: string) {
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+
   let uri = uriOverride || env.mongodbUri;
 
   if (!uri) {
@@ -20,7 +24,12 @@ export async function connectDatabase(uriOverride?: string) {
     const dbPath = path.resolve(__dirname, '../../.mongo-data');
     fs.mkdirSync(dbPath, { recursive: true });
 
-    const { MongoMemoryServer } = await import('mongodb-memory-server');
+    const pkgName = 'mongodb-memory-server';
+    const { MongoMemoryServer } = (await import(pkgName)) as {
+      MongoMemoryServer: {
+        create: (opts?: unknown) => Promise<{ getUri: () => string; stop: () => Promise<boolean> }>;
+      };
+    };
     try {
       const server = await MongoMemoryServer.create({
         instance: {
