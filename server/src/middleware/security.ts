@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { env } from '../config/env.js';
 
 export const helmetMiddleware = helmet({
+  contentSecurityPolicy: false,
   crossOriginResourcePolicy: { policy: 'cross-origin' },
 });
 
@@ -22,7 +23,7 @@ export const corsMiddleware = cors({
     if (/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)) {
       return callback(null, true);
     }
-    if (process.env.VERCEL && /^https:\/\/[a-zA-Z0-9-]+\.vercel\.app$/.test(origin)) {
+    if ((process.env.VERCEL || process.env.RENDER) && /^https:\/\/[a-zA-Z0-9-]+\.(vercel\.app|onrender\.com)$/.test(origin)) {
       return callback(null, true);
     }
     return callback(new Error(`Origin ${origin} is not allowed by CORS`));

@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { errorHandler } from './middleware/errorHandler.js';
 import { apiRateLimiter, corsMiddleware, helmetMiddleware } from './middleware/security.js';
@@ -35,6 +38,20 @@ export function createApp() {
   app.use('/api/media', mediaRouter);
   app.use('/api/integrations', integrationsRouter);
   app.use('/api', operationsRouter);
+
+  // When hosted as a unified Node Web Service (e.g. Render), serve built React assets
+  if (process.env.VERCEL !== '1') {
+    const __dirname = path.dirname(fileURLToPath(import.meta.url));
+    const distDir = path.resolve(__dirname, '../../dist');
+    const indexHtml = path.join(distDir, 'index.html');
+    if (fs.existsSync(indexHtml)) {
+      app.use(express.static(distDir));
+      app.get('*', (req, res, next) => {
+        if (req.path.startsWith('/api')) return next();
+        res.sendFile(indexHtml);
+      });
+    }
+  }
 
   app.use(errorHandler);
   return app;
