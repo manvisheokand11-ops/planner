@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+*.local
+
+server/.env
+server/dist
+server/.mongo-data
+server/node_modules
+*.tsbuildinfo
