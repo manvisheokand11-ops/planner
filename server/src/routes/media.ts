@@ -177,15 +177,23 @@ mediaRouter.post(
 
       const firebaseReady = await isFirebaseStorageReady(user.workspace_id);
       if (firebaseReady) {
-        const safeName = req.file.originalname.replace(/[^a-zA-Z0-9._-]+/g, '-');
-        const destination = `planner/${user.workspace_id}/${clientId}/${Date.now()}-${safeName}`;
-        const uploaded = await uploadBufferToFirebaseStorage(req.file.buffer, {
-          workspaceId: user.workspace_id,
-          destination,
-          contentType: req.file.mimetype,
-        });
-        fileUrl = uploaded.url;
-        publicId = uploaded.storagePath;
+        try {
+          const safeName = req.file.originalname.replace(/[^a-zA-Z0-9._-]+/g, '-');
+          const destination = `planner/${user.workspace_id}/${clientId}/${Date.now()}-${safeName}`;
+          const uploaded = await uploadBufferToFirebaseStorage(req.file.buffer, {
+            workspaceId: user.workspace_id,
+            destination,
+            contentType: req.file.mimetype,
+          });
+          fileUrl = uploaded.url;
+          publicId = uploaded.storagePath;
+        } catch (storageErr) {
+          const detail = storageErr instanceof Error ? storageErr.message : String(storageErr);
+          throw new HttpError(
+            503,
+            `Firebase Storage upload unavailable (${detail}). Enable Build -> Storage in Firebase Console or configure Cloudinary.`
+          );
+        }
       } else if (isCloudinaryConfigured) {
         const uploaded = await uploadBufferToCloudinary(req.file.buffer, {
           folder: `planner/${user.workspace_id}/${clientId}`,
