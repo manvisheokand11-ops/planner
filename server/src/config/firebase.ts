@@ -1,9 +1,17 @@
 import crypto from 'node:crypto';
-import { cert, deleteApp, getApps, initializeApp, type App } from 'firebase-admin/app';
-import { getAuth, type DecodedIdToken } from 'firebase-admin/auth';
-import { getStorage } from 'firebase-admin/storage';
+import type { App } from 'firebase-admin/app';
+import type { DecodedIdToken } from 'firebase-admin/auth';
 import { IntegrationModel } from '../models/Integration.js';
 import { env } from './env.js';
+
+async function loadFirebaseAdmin() {
+  const [appMod, authMod, storageMod] = await Promise.all([
+    import('firebase-admin/app'),
+    import('firebase-admin/auth'),
+    import('firebase-admin/storage'),
+  ]);
+  return { ...appMod, ...authMod, ...storageMod };
+}
 
 export interface FirebaseCredentialsInput {
   projectId: string;
@@ -130,6 +138,7 @@ async function getOrInitFirebaseApp(
   creds: FirebaseCredentialsInput,
   ephemeral = false
 ): Promise<{ app: App; cleanup: () => Promise<void> }> {
+  const { cert, deleteApp, getApps, initializeApp } = await loadFirebaseAdmin();
   const appName = ephemeral
     ? `planner-verify-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
     : `planner-firebase-${creds.projectId}`;
@@ -160,12 +169,14 @@ async function getOrInitFirebaseApp(
 }
 
 export async function clearCachedFirebaseApps(): Promise<void> {
+  const { deleteApp, getApps } = await loadFirebaseAdmin();
   await Promise.all(getApps().map((app) => deleteApp(app).catch(() => undefined)));
 }
 
 export async function verifyFirebaseCredentialsLive(
   creds: FirebaseCredentialsInput
 ): Promise<FirebaseStatusResult> {
+  const { getAuth, getStorage } = await loadFirebaseAdmin();
   const { app, cleanup } = await getOrInitFirebaseApp(creds, true);
   let authReady = false;
   let storageReady = false;
@@ -216,6 +227,7 @@ export async function verifyFirebaseIdToken(
       'Firebase Admin SDK is not configured on the backend. Add FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, and FIREBASE_PRIVATE_KEY or connect Firebase in Settings.'
     );
   }
+  const { getAuth } = await loadFirebaseAdmin();
   const { app } = await getOrInitFirebaseApp(creds, false);
   return getAuth(app).verifyIdToken(idToken);
 }
@@ -240,6 +252,7 @@ export async function uploadBufferToFirebaseStorage(
     );
   }
 
+  const { getStorage } = await loadFirebaseAdmin();
   const { app } = await getOrInitFirebaseApp(creds, false);
   const bucket = getStorage(app).bucket(creds.storageBucket);
   const file = bucket.file(options.destination);
@@ -272,6 +285,7 @@ export async function deleteFromFirebaseStorage(
   const { creds } = await resolveFirebaseCredentials(workspaceId);
   if (!creds || !creds.storageBucket) return;
 
+  const { getStorage } = await loadFirebaseAdmin();
   const { app } = await getOrInitFirebaseApp(creds, false);
   await getStorage(app)
     .bucket(creds.storageBucket)

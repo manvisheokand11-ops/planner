@@ -1,30 +1,34 @@
-// @ts-ignore resolved after buildCommand compiles server/dist
-import { createApp } from '../server/dist/app.js';
-// @ts-ignore resolved after buildCommand compiles server/dist
-import { connectDatabase } from '../server/dist/config/db.js';
-// @ts-ignore resolved after buildCommand compiles server/dist
-import { ensureSeedData } from '../server/dist/seed/seedDemo.js';
+type ExpressRequestHandler = (req: unknown, res: unknown) => unknown;
 
-const app = createApp();
-let initPromise: Promise<void> | null = null;
+let cachedHandler: ExpressRequestHandler | null = null;
+let initPromise: Promise<ExpressRequestHandler> | null = null;
 
-async function ensureInitialized() {
+async function ensureHandler(): Promise<ExpressRequestHandler> {
+  if (cachedHandler) return cachedHandler;
   if (!initPromise) {
     initPromise = (async () => {
+      // Dynamic ESM imports ensure Vercel's CJS lambda wrapper never invokes require() on ESM modules
+      const [{ createApp }, { connectDatabase }, { ensureSeedData }] = await Promise.all([
+        import('../server/dist/app.js'),
+        import('../server/dist/config/db.js'),
+        import('../server/dist/seed/seedDemo.js'),
+      ]);
       await connectDatabase();
       await ensureSeedData();
+      cachedHandler = createApp() as unknown as ExpressRequestHandler;
+      return cachedHandler;
     })().catch((err) => {
       initPromise = null;
       throw err;
     });
   }
-  await initPromise;
+  return initPromise;
 }
 
 export default async function handler(req: { url?: string }, res: unknown) {
-  await ensureInitialized();
+  const app = await ensureHandler();
   if (req.url && !req.url.startsWith('/api')) {
     req.url = `/api${req.url.startsWith('/') ? req.url : `/${req.url}`}`;
   }
-  return app(req as never, res as never);
+  return app(req, res);
 }
