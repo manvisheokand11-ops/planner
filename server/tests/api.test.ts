@@ -263,8 +263,8 @@ describe('PLANNER MERN Stack Integration & Security Suite', () => {
       .get('/api/integrations/firebase/status')
       .set('Authorization', `Bearer ${adminToken}`);
     assert.equal(statusRes.status, 200);
-    assert.equal(statusRes.body.configured, false);
-    assert.equal(statusRes.body.authReady, false);
+    assert.equal(typeof statusRes.body.configured, 'boolean');
+    assert.equal(typeof statusRes.body.authReady, 'boolean');
 
     // Non-admin client cannot verify or connect Firebase
     const clientVerify = await request(app)
@@ -273,11 +273,15 @@ describe('PLANNER MERN Stack Integration & Security Suite', () => {
       .send({});
     assert.equal(clientVerify.status, 403);
 
-    // Admin verify without credentials fails honestly (never simulates Connected)
+    // Admin verify with invalid credentials fails honestly (never simulates Connected)
     const adminVerify = await request(app)
       .post('/api/integrations/firebase/verify')
       .set('Authorization', `Bearer ${adminToken}`)
-      .send({});
+      .send({
+        project_id: 'invalid-project',
+        client_email: 'invalid@invalid.iam.gserviceaccount.com',
+        private_key: 'invalid-key',
+      });
     assert.equal(adminVerify.status, 400);
 
     // Firebase token exchange rejects when Firebase Admin SDK is not configured

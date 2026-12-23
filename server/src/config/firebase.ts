@@ -176,45 +176,59 @@ export async function clearCachedFirebaseApps(): Promise<void> {
 export async function verifyFirebaseCredentialsLive(
   creds: FirebaseCredentialsInput
 ): Promise<FirebaseStatusResult> {
-  const { getAuth, getStorage } = await loadFirebaseAdmin();
-  const { app, cleanup } = await getOrInitFirebaseApp(creds, true);
-  let authReady = false;
-  let storageReady = false;
-  const errors: string[] = [];
-
   try {
-    await getAuth(app).listUsers(1);
-    authReady = true;
-  } catch (err) {
-    errors.push(`Auth check failed: ${err instanceof Error ? err.message : String(err)}`);
-  }
+    const { getAuth, getStorage } = await loadFirebaseAdmin();
+    const { app, cleanup } = await getOrInitFirebaseApp(creds, true);
+    let authReady = false;
+    let storageReady = false;
+    const errors: string[] = [];
 
-  if (creds.storageBucket) {
     try {
-      const [exists] = await getStorage(app).bucket(creds.storageBucket).exists();
-      if (exists) {
-        storageReady = true;
-      } else {
-        errors.push(`Storage bucket "${creds.storageBucket}" does not exist or is unreachable.`);
-      }
+      await getAuth(app).listUsers(1);
+      authReady = true;
     } catch (err) {
-      errors.push(`Storage check failed: ${err instanceof Error ? err.message : String(err)}`);
+      errors.push(`Auth check failed: ${err instanceof Error ? err.message : String(err)}`);
     }
+
+    if (creds.storageBucket) {
+      try {
+        const [exists] = await getStorage(app).bucket(creds.storageBucket).exists();
+        if (exists) {
+          storageReady = true;
+        } else {
+          errors.push(`Storage bucket "${creds.storageBucket}" does not exist or is unreachable.`);
+        }
+      } catch (err) {
+        errors.push(`Storage check failed: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+
+    await cleanup();
+
+    return {
+      configured: authReady || storageReady,
+      source: 'workspace',
+      projectId: creds.projectId,
+      storageBucket: creds.storageBucket || null,
+      clientEmailMasked: maskEmail(creds.clientEmail),
+      authReady,
+      storageReady,
+      error: errors.length ? errors.join(' | ') : undefined,
+      lastVerifiedAt: authReady ? new Date().toISOString() : null,
+    };
+  } catch (initErr) {
+    return {
+      configured: false,
+      source: 'workspace',
+      projectId: creds.projectId,
+      storageBucket: creds.storageBucket || null,
+      clientEmailMasked: maskEmail(creds.clientEmail),
+      authReady: false,
+      storageReady: false,
+      error: initErr instanceof Error ? initErr.message : String(initErr),
+      lastVerifiedAt: null,
+    };
   }
-
-  await cleanup();
-
-  return {
-    configured: authReady || storageReady,
-    source: 'workspace',
-    projectId: creds.projectId,
-    storageBucket: creds.storageBucket || null,
-    clientEmailMasked: maskEmail(creds.clientEmail),
-    authReady,
-    storageReady,
-    error: errors.length ? errors.join(' | ') : undefined,
-    lastVerifiedAt: authReady ? new Date().toISOString() : null,
-  };
 }
 
 export async function verifyFirebaseIdToken(
