@@ -143,7 +143,7 @@ export const AuthView: React.FC = () => {
             </h2>
             <p className="text-sm text-[#525252] mt-1">
               {mode === 'login' && 'Access your workspaces, client calendars, and reports.'}
-              {mode === 'signup' && 'Provision a private workspace backed by Supabase.'}
+              {mode === 'signup' && 'Provision a private workspace backed by MongoDB Atlas.'}
               {mode === 'forgot' && 'Enter your email and we will send a recovery link.'}
               {mode === 'reset' && 'Choose a strong password to secure your workspace.'}
             </p>

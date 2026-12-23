@@ -43,9 +43,19 @@ export async function signInWithFirebaseGoogle(): Promise<{ idToken: string; ema
   const auth = getFirebaseClientAuth();
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
-  const cred = await signInWithPopup(auth, provider);
-  const idToken = await cred.user.getIdToken();
-  return { idToken, email: cred.user.email };
+  try {
+    const cred = await signInWithPopup(auth, provider);
+    const idToken = await cred.user.getIdToken();
+    return { idToken, email: cred.user.email };
+  } catch (err) {
+    const code = (err as { code?: string })?.code || '';
+    if (code === 'auth/unauthorized-domain' && typeof window !== 'undefined') {
+      throw new Error(
+        `Domain "${window.location.hostname}" is not authorized for Firebase Google Sign-In. Add "${window.location.hostname}" in Firebase Console -> Authentication -> Settings -> Authorized domains.`
+      );
+    }
+    throw err;
+  }
 }
 
 export async function signInWithFirebaseEmail(
