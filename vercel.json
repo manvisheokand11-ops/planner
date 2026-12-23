@@ -2,11 +2,12 @@
   "installCommand": "npm install && npm --prefix server install",
   "buildCommand": "npm run build && npm --prefix server run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/[...route].ts": {
+      "includeFiles": "server/**"
+    }
+  },
   "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api"
-    },
     {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
