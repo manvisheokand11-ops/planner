@@ -112,3 +112,20 @@ export function formatBytes(bytes: number): string {
   }
   return `${value.toFixed(idx === 0 ? 0 : 1)} ${units[idx]}`;
 }
+
+export function formatCurrency(amount: number, currency = 'INR'): string {
+  const safe = Number(amount);
+  const val = Number.isFinite(safe) ? safe : 0;
+  const code = (currency || 'INR').toUpperCase();
+  if (code === 'INR') {
+    return `₹${val.toLocaleString('en-IN')}`;
+  }
+  const symbolMap: Record<string, string> = {
+    USD: '$',
+    GBP: '£',
+    EUR: '€',
+    AUD: 'A$',
+  };
+  const prefix = symbolMap[code] ? `${symbolMap[code]} ` : `${code} `;
+  return `${prefix}${val.toLocaleString('en-US')}`;
+}

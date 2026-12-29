@@ -294,9 +294,14 @@ export function exportInvoiceToPDF(
   doc.setTextColor(23, 23, 23);
   doc.text(invoice.notes || 'Agency Services & Retainer', margin + 14, y + 48);
   doc.setFont('helvetica', 'bold');
-  doc.text(`${invoice.currency} ${Number(invoice.amount).toLocaleString()}`, pageWidth - margin - 14, y + 48, {
-    align: 'right',
-  });
+  doc.text(
+    `${invoice.currency} ${Number(invoice.amount).toLocaleString(invoice.currency === 'INR' ? 'en-IN' : 'en-US')}`,
+    pageWidth - margin - 14,
+    y + 48,
+    {
+      align: 'right',
+    }
+  );
 
   y += 108;
   const txs = invoice.payments ?? [];
@@ -315,9 +320,14 @@ export function exportInvoiceToPDF(
         y
       );
       doc.setTextColor(23, 23, 23);
-      doc.text(`${tx.currency} ${Number(tx.amount).toLocaleString()}`, pageWidth - margin, y, {
-        align: 'right',
-      });
+      doc.text(
+        `${tx.currency} ${Number(tx.amount).toLocaleString(tx.currency === 'INR' ? 'en-IN' : 'en-US')}`,
+        pageWidth - margin,
+        y,
+        {
+          align: 'right',
+        }
+      );
       y += 18;
     });
   }

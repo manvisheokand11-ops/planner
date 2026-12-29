@@ -8,7 +8,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { PLATFORM_LIST, formatNumber } from '../../lib/platforms';
+import { PLATFORM_LIST, formatCurrency, formatNumber } from '../../lib/platforms';
 import type { Campaign, SocialPlatform } from '../../types';
 import {
   Badge,
@@ -58,8 +58,8 @@ export const CampaignsPage: React.FC = () => {
     end_date: new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10),
     platforms: ['instagram', 'linkedin'] as SocialPlatform[],
     assigned_member_ids: [] as string[],
-    budget: 2500,
-    currency: 'AUD',
+    budget: 25000,
+    currency: 'INR',
     status: 'planned' as Campaign['status'],
   });
 
@@ -294,13 +294,15 @@ export const CampaignsPage: React.FC = () => {
                       </p>
                     </div>
                     <div>
-                      <p className="text-[11px] text-[#525252]">Linked Posts</p>
-                      <p className="font-semibold text-[#171717] mt-0.5">{linkedPosts.length}</p>
+                      <p className="text-[11px] text-[#525252]">Budget</p>
+                      <p className="font-semibold text-[#171717] mt-0.5">
+                        {formatCurrency(cmp.budget || 0, cmp.currency || 'INR')}
+                      </p>
                     </div>
                     <div>
-                      <p className="text-[11px] text-[#525252]">Reach / Eng.</p>
+                      <p className="text-[11px] text-[#525252]">Reach / Posts</p>
                       <p className="font-semibold text-[#171717] mt-0.5">
-                        {formatNumber(cmp.metrics?.reach ?? 0)} · {cmp.metrics?.engagement_rate ?? 0}%
+                        {formatNumber(cmp.metrics?.reach ?? 0)} · {linkedPosts.length} posts
                       </p>
                     </div>
                   </div>
@@ -439,11 +441,11 @@ export const CampaignsPage: React.FC = () => {
                 onChange={(e) => setForm({ ...form, currency: e.target.value })}
                 className="sf-input w-full px-3 py-2 text-xs"
               >
-                <option value="AUD">AUD</option>
-                <option value="USD">USD</option>
-                <option value="GBP">GBP</option>
-                <option value="EUR">EUR</option>
-                <option value="INR">INR</option>
+                <option value="INR">INR (₹)</option>
+                <option value="USD">USD ($)</option>
+                <option value="AUD">AUD (A$)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="EUR">EUR (€)</option>
               </select>
             </div>
             <div>

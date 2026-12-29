@@ -13,7 +13,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { PLATFORMS } from '../../lib/platforms';
+import { PLATFORMS, formatCurrency } from '../../lib/platforms';
 import { downloadCSV, exportReportToPDF } from '../../lib/exportUtils';
 import type { Post } from '../../types';
 import { Badge, EmptyState, Modal, PlatformPill } from '../ui/Primitives';
@@ -740,7 +740,7 @@ export const ClientPortalPage: React.FC = () => {
                     <td className="font-medium text-[#171717]">{inv.invoice_number}</td>
                     <td className="text-xs text-[#525252]">{inv.notes || 'Retainer'}</td>
                     <td className="font-medium text-[#171717]">
-                      {inv.currency} {Number(inv.amount).toLocaleString()}
+                      {formatCurrency(inv.amount, inv.currency)}
                     </td>
                     <td className="text-xs text-[#525252]">{inv.due_date}</td>
                     <td>

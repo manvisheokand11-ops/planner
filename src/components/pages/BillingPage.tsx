@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { downloadCSV, exportInvoiceToPDF } from '../../lib/exportUtils';
+import { formatCurrency } from '../../lib/platforms';
 import type { InvoiceRecord, InvoiceStatus } from '../../types';
 import { Badge, ConfirmModal, EmptyState, Modal } from '../ui/Primitives';
 
@@ -51,8 +52,8 @@ export const BillingPage: React.FC = () => {
     invoice_number: `PLN-${new Date().getFullYear()}-${String(invoices.length + 21).padStart(3, '0')}`,
     company_id: billableClients[0]?.id || '',
     notes: '',
-    amount: 1800,
-    currency: 'AUD',
+    amount: 25000,
+    currency: 'INR',
     issue_date: new Date().toISOString().slice(0, 10),
     due_date: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10),
     status: 'pending' as InvoiceStatus,
@@ -71,7 +72,12 @@ export const BillingPage: React.FC = () => {
     const pending = invoices.filter((i) => i.status === 'pending').reduce((s, i) => s + Number(i.amount), 0);
     const overdue = invoices.filter((i) => i.status === 'overdue').reduce((s, i) => s + Number(i.amount), 0);
     const currencies = Array.from(new Set(invoices.map((i) => i.currency)));
-    return { paid, pending, overdue, currencyLabel: currencies.length === 1 ? currencies[0] : 'Mixed' };
+    return {
+      paid,
+      pending,
+      overdue,
+      currencyLabel: currencies.length === 0 ? 'INR' : currencies.length === 1 ? currencies[0] : 'Mixed',
+    };
   }, [invoices]);
 
   const handleExportCSV = () => {
@@ -169,19 +175,25 @@ export const BillingPage: React.FC = () => {
         <div className="sf-card p-5">
           <p className="text-xs text-[#525252]">Collected (Paid)</p>
           <p className="text-2xl font-semibold text-[#2F3E34] mt-1.5">
-            {totals.paid.toLocaleString()} {totals.currencyLabel}
+            {totals.currencyLabel === 'Mixed'
+              ? `${totals.paid.toLocaleString('en-IN')} Mixed`
+              : formatCurrency(totals.paid, totals.currencyLabel)}
           </p>
         </div>
         <div className="sf-card p-5">
           <p className="text-xs text-[#525252]">Awaiting Payment (Pending)</p>
           <p className="text-2xl font-semibold text-[#171717] mt-1.5">
-            {totals.pending.toLocaleString()} {totals.currencyLabel}
+            {totals.currencyLabel === 'Mixed'
+              ? `${totals.pending.toLocaleString('en-IN')} Mixed`
+              : formatCurrency(totals.pending, totals.currencyLabel)}
           </p>
         </div>
         <div className="sf-card p-5">
           <p className="text-xs text-[#525252]">Overdue Balance</p>
           <p className="text-2xl font-semibold text-[#991B1B] mt-1.5">
-            {totals.overdue.toLocaleString()} {totals.currencyLabel}
+            {totals.currencyLabel === 'Mixed'
+              ? `${totals.overdue.toLocaleString('en-IN')} Mixed`
+              : formatCurrency(totals.overdue, totals.currencyLabel)}
           </p>
         </div>
       </div>
@@ -243,12 +255,12 @@ export const BillingPage: React.FC = () => {
                         <p>{inv.notes || 'Retainer Invoice'}</p>
                         {paidSum > 0 && (
                           <p className="text-[10px] text-[#737373]">
-                            Payments logged: {inv.currency} {paidSum.toLocaleString()} ({inv.payments?.length} tx)
+                            Payments logged: {formatCurrency(paidSum, inv.currency)} ({inv.payments?.length} tx)
                           </p>
                         )}
                       </td>
                       <td className="font-medium text-[#171717] whitespace-nowrap">
-                        {Number(inv.amount).toLocaleString()} {inv.currency}
+                        {formatCurrency(inv.amount, inv.currency)}
                       </td>
                       <td className="text-xs text-[#525252] whitespace-nowrap">
                         <p>Issued: {inv.issue_date}</p>
@@ -387,11 +399,11 @@ export const BillingPage: React.FC = () => {
                 onChange={(e) => setForm({ ...form, currency: e.target.value })}
                 className="sf-input"
               >
-                <option value="AUD">AUD</option>
-                <option value="USD">USD</option>
-                <option value="GBP">GBP</option>
-                <option value="EUR">EUR</option>
-                <option value="INR">INR</option>
+                <option value="INR">INR (₹)</option>
+                <option value="USD">USD ($)</option>
+                <option value="AUD">AUD (A$)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="EUR">EUR (€)</option>
               </select>
             </div>
             <div>
@@ -464,7 +476,7 @@ export const BillingPage: React.FC = () => {
                       </p>
                     </div>
                     <span className="font-semibold text-[#171717]">
-                      {tx.currency} {Number(tx.amount).toLocaleString()}
+                      {formatCurrency(tx.amount, tx.currency)}
                     </span>
                   </div>
                 ))
