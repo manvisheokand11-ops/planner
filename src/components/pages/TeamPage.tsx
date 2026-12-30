@@ -41,7 +41,6 @@ export const TeamPage: React.FC = () => {
     clients,
     activityLogs,
     isSuperAdmin,
-    canManageCompany,
     inviteTeamMember,
     updateTeamMember,
     updateTeamMemberRole,
@@ -49,6 +48,11 @@ export const TeamPage: React.FC = () => {
     navigate,
     pushToast,
   } = useApp();
+
+  const addedTeamMembers = useMemo(
+    () => teamMembers.filter((m) => Boolean(m.created_by_admin) || m.role !== 'super_admin'),
+    [teamMembers]
+  );
 
   const todayStr = new Date().toISOString().slice(0, 10);
 
@@ -76,7 +80,7 @@ export const TeamPage: React.FC = () => {
     setRole('team_member');
     setAvatarUrl('');
     setInitialPassword('');
-    setAssignedCompanies(clients.map((c) => c.id));
+    setAssignedCompanies([]);
     setModalOpen(true);
   };
 
@@ -86,6 +90,7 @@ export const TeamPage: React.FC = () => {
     setEmail(member.email);
     setRole(member.role);
     setAvatarUrl(member.avatar_url || '');
+    setInitialPassword('');
     setAssignedCompanies(member.assigned_company_ids || []);
     setModalOpen(true);
   };
@@ -110,31 +115,37 @@ export const TeamPage: React.FC = () => {
       pushToast('Missing fields', 'Enter full name and email address.', 'error');
       return;
     }
-
-    if (editingMember) {
-      await updateTeamMember(editingMember.id, {
-        full_name: fullName.trim(),
-        email: email.trim(),
-        role,
-        assigned_company_ids: assignedCompanies,
-        avatar_url: avatarUrl || null,
-      });
-    } else {
-      await inviteTeamMember(
-        fullName.trim(),
-        email.trim(),
-        role,
-        assignedCompanies,
-        avatarUrl || null,
-        initialPassword.trim() || undefined
-      );
+    if (initialPassword.trim() && initialPassword.trim().length < 8) {
+      pushToast('Invalid password', 'Password must be at least 8 characters.', 'error');
+      return;
     }
-    setModalOpen(false);
+
+    const res = editingMember
+      ? await updateTeamMember(editingMember.id, {
+          full_name: fullName.trim(),
+          email: email.trim(),
+          role,
+          assigned_company_ids: assignedCompanies,
+          avatar_url: avatarUrl || null,
+          ...(initialPassword.trim() ? { password: initialPassword.trim() } : {}),
+        })
+      : await inviteTeamMember(
+          fullName.trim(),
+          email.trim(),
+          role,
+          assignedCompanies,
+          avatarUrl || null,
+          initialPassword.trim() || undefined
+        );
+
+    if (!res.error) {
+      setModalOpen(false);
+    }
   };
 
   const memberPerformance = useMemo(
     () =>
-      teamMembers.map((m) => {
+      addedTeamMembers.map((m) => {
         const assigned = allWorkspaceTasks.filter((t) => t.assigned_to === m.id);
         const completed = assigned.filter((t) => t.status === 'done').length;
         const overdue = assigned.filter(
@@ -143,7 +154,7 @@ export const TeamPage: React.FC = () => {
         const rate = assigned.length ? Math.round((completed / assigned.length) * 100) : 0;
         return { member: m, total: assigned.length, completed, overdue, rate };
       }),
-    [teamMembers, allWorkspaceTasks, todayStr]
+    [addedTeamMembers, allWorkspaceTasks, todayStr]
   );
 
   return (
@@ -163,25 +174,44 @@ export const TeamPage: React.FC = () => {
           >
             Open Tasks
           </button>
-          {canManageCompany && (
+          {isSuperAdmin && (
             <button
               onClick={openInviteModal}
               className="sf-btn-primary px-3.5 py-2 text-xs flex items-center gap-1.5"
             >
               <UserPlus className="w-3.5 h-3.5" />
-              <span>Add Member</span>
+              <span>Add Team Member</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Team Members Table */}
+      {/* Team Members Table / Empty State */}
       <div className="sf-card overflow-hidden">
         <div className="px-6 py-3.5 border-b border-[#D8CCBB] flex items-center justify-between">
           <h3 className="text-sm font-semibold text-[#302720]">
-            Team Directory ({teamMembers.length})
+            Team Directory ({addedTeamMembers.length})
           </h3>
         </div>
+        {addedTeamMembers.length === 0 ? (
+          <div className="p-10 text-center space-y-3">
+            <p className="text-sm font-medium text-[#302720]">No team members added yet.</p>
+            <p className="text-xs text-[#81766B] max-w-md mx-auto">
+              Only team members and client users created by Super Admin Manvi appear here.
+            </p>
+            {isSuperAdmin && (
+              <div className="pt-1">
+                <button
+                  onClick={openInviteModal}
+                  className="sf-btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5"
+                >
+                  <UserPlus className="w-3.5 h-3.5" />
+                  <span>Add Team Member</span>
+                </button>
+              </div>
+            )}
+          </div>
+        ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead className="bg-[#F5F0E6] border-b border-[#D8CCBB] text-[11px] uppercase tracking-wider text-[#81766B]">
@@ -190,11 +220,11 @@ export const TeamPage: React.FC = () => {
                 <th className="py-3 px-5 font-medium">Role</th>
                 <th className="py-3 px-5 font-medium">Assigned Companies</th>
                 <th className="py-3 px-5 font-medium">Status</th>
-                {canManageCompany && <th className="py-3 px-5 font-medium text-right">Actions</th>}
+                {isSuperAdmin && <th className="py-3 px-5 font-medium text-right">Actions</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-[#D8CCBB]">
-              {teamMembers.map((member) => {
+              {addedTeamMembers.map((member) => {
                 const companyNames = (member.assigned_company_ids || [])
                   .map((cid) => clients.find((c) => c.id === cid)?.name)
                   .filter(Boolean);
@@ -219,7 +249,7 @@ export const TeamPage: React.FC = () => {
                     <td className="py-3.5 px-5">
                       <select
                         value={member.role}
-                        disabled={!canManageCompany || (!isSuperAdmin && member.role === 'super_admin')}
+                        disabled={!isSuperAdmin}
                         onChange={(e) => updateTeamMemberRole(member.id, e.target.value as TeamRole)}
                         className="sf-input px-2.5 py-1 text-xs disabled:opacity-60"
                       >
@@ -257,61 +287,57 @@ export const TeamPage: React.FC = () => {
                         {member.status}
                       </Badge>
                     </td>
-                    {canManageCompany && (
+                    {isSuperAdmin && (
                       <td className="py-3.5 px-5 text-right whitespace-nowrap">
-                        {(!isSuperAdmin && member.role === 'super_admin') ? (
-                          <span className="text-[11px] text-[#81766B]">Protected</span>
-                        ) : (
-                          <div className="inline-flex items-center gap-1">
-                            <button
-                              onClick={() => openEditModal(member)}
-                              className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#EAE1D2]"
-                              title="Edit member"
-                            >
-                              <Edit3 className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              onClick={() =>
-                                setConfirmState({
-                                  title:
-                                    member.status === 'deactivated'
-                                      ? `Activate ${member.full_name}?`
-                                      : `Deactivate ${member.full_name}?`,
-                                  description:
-                                    member.status === 'deactivated'
-                                      ? 'Restore workspace access for this team member.'
-                                      : 'Deactivated accounts lose workspace editing access until reactivated.',
-                                  confirmLabel: member.status === 'deactivated' ? 'Activate' : 'Deactivate',
-                                  destructive: member.status !== 'deactivated',
-                                  onConfirm: () =>
-                                    updateTeamMember(member.id, {
-                                      status:
-                                        member.status === 'deactivated' ? 'active' : 'deactivated',
-                                    }),
-                                })
-                              }
-                              className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#EAE1D2]"
-                              title="Activate / Deactivate"
-                            >
-                              <Power className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              onClick={() =>
-                                setConfirmState({
-                                  title: `Remove ${member.full_name}?`,
-                                  description: 'Permanently remove this member from the team directory.',
-                                  confirmLabel: 'Remove',
-                                  destructive: true,
-                                  onConfirm: () => removeTeamMember(member.id),
-                                })
-                              }
-                              className="p-1.5 rounded-lg text-[#81766B] hover:text-[#9E4738] hover:bg-[#F5E4E1]"
-                              title="Remove member"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        )}
+                        <div className="inline-flex items-center gap-1">
+                          <button
+                            onClick={() => openEditModal(member)}
+                            className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#EAE1D2]"
+                            title="Edit member"
+                          >
+                            <Edit3 className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            onClick={() =>
+                              setConfirmState({
+                                title:
+                                  member.status === 'deactivated'
+                                    ? `Activate ${member.full_name}?`
+                                    : `Deactivate ${member.full_name}?`,
+                                description:
+                                  member.status === 'deactivated'
+                                    ? 'Restore workspace access for this team member.'
+                                    : 'Deactivated accounts lose workspace editing access until reactivated.',
+                                confirmLabel: member.status === 'deactivated' ? 'Activate' : 'Deactivate',
+                                destructive: member.status !== 'deactivated',
+                                onConfirm: () =>
+                                  updateTeamMember(member.id, {
+                                    status:
+                                      member.status === 'deactivated' ? 'active' : 'deactivated',
+                                  }),
+                              })
+                            }
+                            className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#EAE1D2]"
+                            title="Activate / Deactivate"
+                          >
+                            <Power className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            onClick={() =>
+                              setConfirmState({
+                                title: `Remove ${member.full_name}?`,
+                                description: 'Permanently remove this member from the team directory.',
+                                confirmLabel: 'Remove',
+                                destructive: true,
+                                onConfirm: () => removeTeamMember(member.id),
+                              })
+                            }
+                            className="p-1.5 rounded-lg text-[#81766B] hover:text-[#9E4738] hover:bg-[#F5E4E1]"
+                            title="Remove member"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
                       </td>
                     )}
                   </tr>
@@ -320,6 +346,7 @@ export const TeamPage: React.FC = () => {
             </tbody>
           </table>
         </div>
+        )}
       </div>
 
       {/* Role Permissions Matrix */}
@@ -343,6 +370,9 @@ export const TeamPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 sf-card p-6 space-y-4">
           <h3 className="text-base font-semibold text-[#302720]">Team Performance</h3>
+          {!memberPerformance.length ? (
+            <p className="text-xs text-[#81766B] py-4">No team members added yet.</p>
+          ) : (
           <div className="space-y-3">
             {memberPerformance.map(({ member, total, completed, overdue, rate }) => (
               <div
@@ -369,6 +399,7 @@ export const TeamPage: React.FC = () => {
               </div>
             ))}
           </div>
+          )}
         </div>
 
         <div className="lg:col-span-5 sf-card p-6 space-y-4">
@@ -448,20 +479,24 @@ export const TeamPage: React.FC = () => {
             </div>
           </div>
 
-          {!editingMember && (
-            <div>
-              <label className="block text-xs font-medium text-[#302720] mb-1">
-                Initial Password (min. 6 characters, optional default applies if blank)
-              </label>
-              <input
-                type="password"
-                value={initialPassword}
-                onChange={(e) => setInitialPassword(e.target.value)}
-                placeholder="Set temporary login password"
-                className="sf-input w-full px-3 py-2 text-xs"
-              />
-            </div>
-          )}
+          <div>
+            <label className="block text-xs font-medium text-[#302720] mb-1">
+              {editingMember
+                ? 'Reset Password (optional, min. 8 characters)'
+                : 'Initial Password (min. 8 characters — leave blank to invite user to set password)'}
+            </label>
+            <input
+              type="password"
+              value={initialPassword}
+              onChange={(e) => setInitialPassword(e.target.value)}
+              placeholder={
+                editingMember
+                  ? 'Leave blank to keep existing password'
+                  : 'Enter individual password or leave blank to invite'
+              }
+              className="sf-input w-full px-3 py-2 text-xs"
+            />
+          </div>
 
           <div>
             <label className="block text-xs font-medium text-[#302720] mb-2">

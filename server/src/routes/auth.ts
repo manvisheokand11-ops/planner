@@ -42,9 +42,7 @@ const loginSchema = z.object({
 const registerSchema = z.object({
   email: z.string().email(),
   password: z.string().min(8, 'Password must be at least 8 characters.'),
-  full_name: z.string().min(2),
-  workspace_name: z.string().min(2).optional(),
-  role: z.enum(['super_admin', 'company_manager', 'team_member', 'client']).optional(),
+  full_name: z.string().min(2).optional(),
 });
 
 const forgotSchema = z.object({
@@ -104,52 +102,44 @@ authRouter.post('/login', authRateLimiter, validateBody(loginSchema), async (req
 authRouter.post('/register', authRateLimiter, validateBody(registerSchema), async (req, res, next) => {
   try {
     await ensureSeedData();
-    const { email, password, full_name, workspace_name } = req.body as z.infer<typeof registerSchema>;
+    const { email, password, full_name } = req.body as z.infer<typeof registerSchema>;
     const normalizedEmail = email.toLowerCase();
 
     const existing = await UserModel.findOne({ email: normalizedEmail });
-    if (existing) {
-      throw new HttpError(409, 'An account with this email already exists.');
+    if (!existing) {
+      throw new HttpError(
+        403,
+        'Account registration is invitation-only. Ask Super Admin Manvi to create or invite your account first.'
+      );
     }
 
-    // Check if workspace signup creates an isolated tenant workspace owned by this agency admin
-    const existingCount = await UserModel.countDocuments();
-    const passwordHash = await bcrypt.hash(password, 10);
-    const workspaceId = existingCount === 0 ? 'ws-atelier-main' : `ws-${crypto.randomUUID().slice(0, 8)}`;
-    const userId = `usr-${crypto.randomUUID().slice(0, 10)}`;
+    if (existing.status === 'deactivated') {
+      throw new HttpError(403, 'This account is deactivated. Contact your Super Admin.');
+    }
 
-    await WorkspaceModel.create({
-      _id: workspaceId,
-      name: workspace_name?.trim() || `${full_name.trim()} Workspace`,
-      slug: (workspace_name?.trim() || full_name).toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-      owner_id: userId,
-      plan: 'Multi-Company Pro',
-      enable_billing: true,
-    });
+    if (existing.status !== 'invited') {
+      throw new HttpError(409, 'This account is already active. Please sign in with your password.');
+    }
 
-    const userDoc = await UserModel.create({
-      _id: userId,
-      workspace_id: workspaceId,
-      email: normalizedEmail,
-      passwordHash,
-      full_name: full_name.trim(),
-      role: 'super_admin',
-      assigned_company_ids: [],
-      status: 'active',
-      job_title: 'Agency Owner',
-      timezone: 'UTC',
-      last_active_at: new Date().toISOString(),
-    });
+    existing.passwordHash = await bcrypt.hash(password, 10);
+    if (full_name?.trim()) {
+      existing.full_name = full_name.trim();
+    }
+    existing.status = 'active';
+    existing.resetTokenHash = null;
+    existing.resetTokenExpiresAt = null;
+    existing.last_active_at = new Date().toISOString();
+    await existing.save();
 
     const token = signAuthToken({
-      id: userDoc._id,
-      workspace_id: userDoc.workspace_id,
-      role: userDoc.role,
+      id: existing._id,
+      workspace_id: existing.workspace_id,
+      role: existing.role,
     });
 
-    res.status(201).json({
+    res.status(200).json({
       token,
-      user: userDoc.toJSON(),
+      user: existing.toJSON(),
     });
   } catch (err) {
     next(err);
@@ -176,44 +166,22 @@ authRouter.post(
         throw new HttpError(400, 'Firebase account does not expose a verified email address.');
       }
 
-      let userDoc = await UserModel.findOne({ email });
-      if (userDoc) {
-        if (userDoc.status === 'deactivated') {
-          throw new HttpError(403, 'Account is deactivated. Contact your Super Admin.');
-        }
-        userDoc.last_active_at = new Date().toISOString();
-        if (userDoc.status === 'invited') userDoc.status = 'active';
-        if (!userDoc.avatar_url && decoded.picture) userDoc.avatar_url = decoded.picture;
-        await userDoc.save();
-      } else {
-        const wsId = `ws-${crypto.randomUUID().slice(0, 8)}`;
-        const userId = `usr-${crypto.randomUUID().slice(0, 10)}`;
-        const displayName = decoded.name || email.split('@')[0];
-
-        await WorkspaceModel.create({
-          _id: wsId,
-          name: `${displayName} Workspace`,
-          slug: displayName.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-          owner_id: userId,
-          plan: 'Multi-Company Pro',
-          enable_billing: true,
-        });
-
-        userDoc = await UserModel.create({
-          _id: userId,
-          workspace_id: wsId,
-          email,
-          passwordHash: await bcrypt.hash(crypto.randomBytes(24).toString('hex'), 10),
-          full_name: displayName,
-          role: 'super_admin',
-          assigned_company_ids: [],
-          status: 'active',
-          avatar_url: decoded.picture || null,
-          job_title: 'Agency Owner',
-          timezone: 'UTC',
-          last_active_at: new Date().toISOString(),
-        });
+      const userDoc = await UserModel.findOne({ email });
+      if (!userDoc) {
+        throw new HttpError(
+          403,
+          `No authorized PLANNER account found for ${email}. Ask Super Admin Manvi to create or invite your account first.`
+        );
       }
+
+      if (userDoc.status === 'deactivated') {
+        throw new HttpError(403, 'Account is deactivated. Contact your Super Admin.');
+      }
+
+      userDoc.last_active_at = new Date().toISOString();
+      if (userDoc.status === 'invited') userDoc.status = 'active';
+      if (!userDoc.avatar_url && decoded.picture) userDoc.avatar_url = decoded.picture;
+      await userDoc.save();
 
       const token = signAuthToken({
         id: userDoc._id,
@@ -275,6 +243,9 @@ authRouter.post('/reset-password', authRateLimiter, validateBody(resetSchema), a
     }
 
     userDoc.passwordHash = await bcrypt.hash(password, 10);
+    if (userDoc.status === 'invited') {
+      userDoc.status = 'active';
+    }
     userDoc.resetTokenHash = null;
     userDoc.resetTokenExpiresAt = null;
     await userDoc.save();
@@ -293,8 +264,8 @@ authRouter.post('/change-password', requireAuth, async (req: AuthenticatedReques
   try {
     const user = req.user!;
     const newPassword = String(req.body?.password ?? '');
-    if (newPassword.length < 6) {
-      throw new HttpError(400, 'Password must be at least 6 characters.');
+    if (newPassword.length < 8) {
+      throw new HttpError(400, 'Password must be at least 8 characters.');
     }
     const passwordHash = await bcrypt.hash(newPassword, 10);
     await UserModel.findByIdAndUpdate(user.id, { $set: { passwordHash } });

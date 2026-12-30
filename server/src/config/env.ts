@@ -31,6 +31,8 @@ export const env = {
   firebaseServiceAccountJson: process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '',
   geminiApiKey: process.env.GEMINI_API_KEY || '',
   openaiApiKey: process.env.OPENAI_API_KEY || '',
+  superAdminEmail: (process.env.SUPER_ADMIN_EMAIL || 'manvisheokand11@gmail.com').toLowerCase(),
+  superAdminPassword: process.env.SUPER_ADMIN_PASSWORD || '',
 };
 
 export const isCloudinaryConfigured = Boolean(

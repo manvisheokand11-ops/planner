@@ -44,6 +44,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
   initialTab = 'overview',
 }) => {
   const {
+    user,
     isSuperAdmin,
     navigate,
     enterClientPreview,
@@ -85,7 +86,10 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
     role: 'team_member' as TeamRole,
     assigned_company_ids: [] as string[],
     password: '',
+    status: 'active' as 'active' | 'invited' | 'deactivated',
   });
+  const [resetPasswordTarget, setResetPasswordTarget] = useState<TeamMember | null>(null);
+  const [resetPasswordValue, setResetPasswordValue] = useState('');
   const [historyMember, setHistoryMember] = useState<TeamMember | null>(null);
 
   // Company modal state
@@ -194,6 +198,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
         role: member.role,
         assigned_company_ids: member.assigned_company_ids || [],
         password: '',
+        status: member.status,
       });
     } else {
       setEditingMember(null);
@@ -201,8 +206,9 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
         full_name: '',
         email: '',
         role: 'team_member',
-        assigned_company_ids: allClients.filter((c) => c.status !== 'archived').map((c) => c.id),
+        assigned_company_ids: [],
         password: '',
+        status: 'active',
       });
     }
     setMemberModalOpen(true);
@@ -214,19 +220,46 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
       pushToast('Missing fields', 'Enter full name and email address.', 'error');
       return;
     }
-    if (editingMember) {
-      await updateTeamMember(editingMember.id, memberForm);
-    } else {
-      await inviteTeamMember(
-        memberForm.full_name.trim(),
-        memberForm.email.trim(),
-        memberForm.role,
-        memberForm.assigned_company_ids,
-        null,
-        memberForm.password.trim() || undefined
-      );
+    if (memberForm.password.trim() && memberForm.password.trim().length < 8) {
+      pushToast('Invalid password', 'Password must be at least 8 characters.', 'error');
+      return;
     }
-    setMemberModalOpen(false);
+    const res = editingMember
+      ? await updateTeamMember(editingMember.id, {
+          full_name: memberForm.full_name.trim(),
+          email: memberForm.email.trim(),
+          role: memberForm.role,
+          assigned_company_ids: memberForm.assigned_company_ids,
+          status: memberForm.status,
+          ...(memberForm.password.trim() ? { password: memberForm.password.trim() } : {}),
+        })
+      : await inviteTeamMember(
+          memberForm.full_name.trim(),
+          memberForm.email.trim(),
+          memberForm.role,
+          memberForm.assigned_company_ids,
+          null,
+          memberForm.password.trim() || undefined
+        );
+    if (!res.error) {
+      setMemberModalOpen(false);
+    }
+  };
+
+  const handleResetUserPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!resetPasswordTarget) return;
+    if (resetPasswordValue.trim().length < 8) {
+      pushToast('Invalid password', 'New password must be at least 8 characters.', 'error');
+      return;
+    }
+    const res = await updateTeamMember(resetPasswordTarget.id, {
+      password: resetPasswordValue.trim(),
+    });
+    if (!res.error) {
+      setResetPasswordTarget(null);
+      setResetPasswordValue('');
+    }
   };
 
   const openCompanyModal = (comp?: Client) => {
@@ -302,10 +335,10 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
         <div>
           <h2 className="text-2xl font-semibold text-[#302720] tracking-tight">Super Admin Portal</h2>
           <p className="text-xs sm:text-[13px] text-[#81766B] mt-1">
-            Centralized governance for team permissions, companies, task oversight, support, and audit logs.
+            Centralized governance for user accounts, company access, task oversight, support, and audit logs.
           </p>
         </div>
-        <Badge variant="beige">Role: Super Admin</Badge>
+        <Badge variant="beige">Super Admin: {user.full_name || 'Manvi'}</Badge>
       </div>
 
       {/* Sub-navigation tabs */}
@@ -404,19 +437,19 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
         </div>
       )}
 
-      {/* A. TEAM MANAGEMENT */}
+      {/* A. USER & TEAM MANAGEMENT */}
       {tab === 'team' && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs text-[#81766B]">
-              Manage roles, company access, account status, and task history.
+              Create individual user accounts, assign roles & company workspaces, reset passwords, or revoke access.
             </p>
             <button
               onClick={() => openMemberModal()}
               className="sf-btn-primary px-3.5 py-2 text-xs flex items-center gap-1.5"
             >
               <UserPlus className="w-3.5 h-3.5" />
-              <span>Add / Invite Member</span>
+              <span>Create User Account</span>
             </button>
           </div>
 
@@ -425,7 +458,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
               <table className="w-full text-left border-collapse text-xs">
                 <thead className="bg-[#F5F0E6] border-b border-[#D8CCBB] text-[11px] text-[#81766B]">
                   <tr>
-                    <th className="py-3 px-4 font-medium">Member</th>
+                    <th className="py-3 px-4 font-medium">User</th>
                     <th className="py-3 px-4 font-medium">Role</th>
                     <th className="py-3 px-4 font-medium">Assigned Companies</th>
                     <th className="py-3 px-4 font-medium">Status</th>
@@ -436,22 +469,27 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                 <tbody className="divide-y divide-[#D8CCBB]">
                   {teamMembers.map((m) => {
                     const mTasks = allWorkspaceTasks.filter((t) => t.assigned_to === m.id);
+                    const isSelfAdmin = m.id === user.id || m.email === user.email;
                     return (
                       <tr key={m.id}>
                         <td className="py-3 px-4">
-                          <p className="font-medium text-[#302720]">{m.full_name}</p>
+                          <div className="flex items-center gap-2">
+                            <p className="font-medium text-[#302720]">{m.full_name}</p>
+                            {isSelfAdmin && <Badge variant="beige">You</Badge>}
+                          </div>
                           <p className="text-[11px] text-[#81766B]">{m.email}</p>
                         </td>
                         <td className="py-3 px-4">
                           <select
                             value={m.role}
+                            disabled={isSelfAdmin}
                             onChange={(e) => updateTeamMember(m.id, { role: e.target.value as TeamRole })}
-                            className="sf-input px-2.5 py-1 text-xs"
+                            className="sf-input px-2.5 py-1 text-xs disabled:opacity-60"
                           >
                             <option value="super_admin">Super Admin</option>
                             <option value="company_manager">Company Manager</option>
-                            <option value="content_creator">Content Creator</option>
-                            <option value="viewer">Viewer</option>
+                            <option value="team_member">Team Member</option>
+                            <option value="client">Client</option>
                           </select>
                         </td>
                         <td className="py-3 px-4">
@@ -483,50 +521,63 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                             {mTasks.length} tasks
                           </button>
                         </td>
-                        <td className="py-3 px-4 text-right space-x-2">
+                        <td className="py-3 px-4 text-right space-x-2 whitespace-nowrap">
                           <button
                             onClick={() => openMemberModal(m)}
-                            className="text-xs text-[#302720] hover:text-[#302720]"
+                            className="text-xs text-[#302720] hover:text-[#806451] font-medium"
                           >
                             Edit
                           </button>
                           <button
-                            onClick={() =>
-                              setConfirmState({
-                                title:
-                                  m.status === 'deactivated'
-                                    ? `Activate ${m.full_name}?`
-                                    : `Deactivate ${m.full_name}?`,
-                                description:
-                                  m.status === 'deactivated'
-                                    ? 'This restores the member’s workspace access.'
-                                    : 'Deactivated members can no longer access company workspaces or tasks.',
-                                confirmLabel: m.status === 'deactivated' ? 'Activate' : 'Deactivate',
-                                destructive: m.status !== 'deactivated',
-                                onConfirm: () =>
-                                  updateTeamMember(m.id, {
-                                    status: m.status === 'deactivated' ? 'active' : 'deactivated',
-                                  }),
-                              })
-                            }
-                            className="text-xs text-[#9E4738] hover:underline"
+                            onClick={() => {
+                              setResetPasswordTarget(m);
+                              setResetPasswordValue('');
+                            }}
+                            className="text-xs text-[#806451] hover:text-[#302720] font-medium"
                           >
-                            {m.status === 'deactivated' ? 'Activate' : 'Deactivate'}
+                            Reset Password
                           </button>
-                          <button
-                            onClick={() =>
-                              setConfirmState({
-                                title: `Remove ${m.full_name}?`,
-                                description: 'This permanently removes the member from this workspace.',
-                                confirmLabel: 'Remove',
-                                destructive: true,
-                                onConfirm: () => removeTeamMember(m.id),
-                              })
-                            }
-                            className="text-xs text-[#81766B] hover:text-[#9E4738]"
-                          >
-                            Remove
-                          </button>
+                          {!isSelfAdmin && (
+                            <>
+                              <button
+                                onClick={() =>
+                                  setConfirmState({
+                                    title:
+                                      m.status === 'deactivated'
+                                        ? `Activate ${m.full_name}?`
+                                        : `Deactivate ${m.full_name}?`,
+                                    description:
+                                      m.status === 'deactivated'
+                                        ? 'This restores the user’s workspace access.'
+                                        : 'Deactivated users can no longer sign in or access company workspaces.',
+                                    confirmLabel: m.status === 'deactivated' ? 'Activate' : 'Deactivate',
+                                    destructive: m.status !== 'deactivated',
+                                    onConfirm: () =>
+                                      updateTeamMember(m.id, {
+                                        status: m.status === 'deactivated' ? 'active' : 'deactivated',
+                                      }),
+                                  })
+                                }
+                                className="text-xs text-[#9E4738] hover:underline"
+                              >
+                                {m.status === 'deactivated' ? 'Activate' : 'Deactivate'}
+                              </button>
+                              <button
+                                onClick={() =>
+                                  setConfirmState({
+                                    title: `Revoke access for ${m.full_name}?`,
+                                    description: 'This permanently removes the user account from PLANNER.',
+                                    confirmLabel: 'Revoke & Remove',
+                                    destructive: true,
+                                    onConfirm: () => removeTeamMember(m.id),
+                                  })
+                                }
+                                className="text-xs text-[#81766B] hover:text-[#9E4738]"
+                              >
+                                Revoke
+                              </button>
+                            </>
+                          )}
                         </td>
                       </tr>
                     );
@@ -1195,50 +1246,94 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
         </div>
       )}
 
-      {/* Member Modal */}
+      {/* Create / Edit User Account Modal */}
       <Modal
         open={memberModalOpen}
         onClose={() => setMemberModalOpen(false)}
-        title={editingMember ? `Edit ${editingMember.full_name}` : 'Add / Invite Team Member'}
+        title={editingMember ? `Edit ${editingMember.full_name}` : 'Create User Account'}
+        subtitle="Each user receives unique login credentials and company-scoped permissions."
       >
         <form onSubmit={handleSaveMember} className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
-            <input
-              type="text"
-              value={memberForm.full_name}
-              onChange={(e) => setMemberForm({ ...memberForm, full_name: e.target.value })}
-              placeholder="Full name"
-              className="sf-input px-3 py-2 text-xs"
-            />
-            <input
-              type="email"
-              value={memberForm.email}
-              onChange={(e) => setMemberForm({ ...memberForm, email: e.target.value })}
-              placeholder="Email address"
-              className="sf-input px-3 py-2 text-xs"
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Full Name *</label>
+              <input
+                type="text"
+                value={memberForm.full_name}
+                onChange={(e) => setMemberForm({ ...memberForm, full_name: e.target.value })}
+                placeholder="Actual full name"
+                className="sf-input w-full px-3 py-2 text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Email Address *</label>
+              <input
+                type="email"
+                value={memberForm.email}
+                onChange={(e) => setMemberForm({ ...memberForm, email: e.target.value })}
+                placeholder="user@company.com"
+                className="sf-input w-full px-3 py-2 text-xs"
+              />
+            </div>
           </div>
-          <select
-            value={memberForm.role}
-            onChange={(e) => setMemberForm({ ...memberForm, role: e.target.value as TeamRole })}
-            className="sf-input w-full px-3 py-2 text-xs"
-          >
-            <option value="super_admin">Super Admin</option>
-            <option value="company_manager">Company Manager</option>
-            <option value="team_member">Team Member</option>
-            <option value="client">Client</option>
-          </select>
-          {!editingMember && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Role</label>
+              <select
+                value={memberForm.role}
+                disabled={Boolean(editingMember && (editingMember.id === user.id || editingMember.email === user.email))}
+                onChange={(e) => setMemberForm({ ...memberForm, role: e.target.value as TeamRole })}
+                className="sf-input w-full px-3 py-2 text-xs disabled:opacity-60"
+              >
+                <option value="super_admin">Super Admin</option>
+                <option value="company_manager">Company Manager</option>
+                <option value="team_member">Team Member</option>
+                <option value="client">Client</option>
+              </select>
+            </div>
+            {editingMember && (
+              <div>
+                <label className="block text-xs font-medium text-[#302720] mb-1">Account Status</label>
+                <select
+                  value={memberForm.status}
+                  disabled={editingMember.id === user.id || editingMember.email === user.email}
+                  onChange={(e) =>
+                    setMemberForm({
+                      ...memberForm,
+                      status: e.target.value as 'active' | 'invited' | 'deactivated',
+                    })
+                  }
+                  className="sf-input w-full px-3 py-2 text-xs disabled:opacity-60"
+                >
+                  <option value="active">Active</option>
+                  <option value="invited">Invited</option>
+                  <option value="deactivated">Deactivated</option>
+                </select>
+              </div>
+            )}
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-[#302720] mb-1">
+              {editingMember
+                ? 'New Password (optional, min. 8 characters)'
+                : 'Initial Password (min. 8 characters — leave blank to invite user to set password)'}
+            </label>
             <input
               type="password"
               value={memberForm.password}
               onChange={(e) => setMemberForm({ ...memberForm, password: e.target.value })}
-              placeholder="Initial login password (optional default applies if empty)"
+              placeholder={
+                editingMember
+                  ? 'Leave blank to keep existing password'
+                  : 'Enter individual password or leave blank to invite'
+              }
               className="sf-input w-full px-3 py-2 text-xs"
             />
-          )}
+          </div>
           <div className="space-y-1.5 p-3 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB]">
-            <p className="text-[11px] font-medium text-[#302720]">Assign Companies</p>
+            <p className="text-[11px] font-medium text-[#302720]">
+              Assign Companies {memberForm.role === 'super_admin' && '(Super Admin accesses all companies)'}
+            </p>
             {allClients.map((c) => (
               <label key={c.id} className="flex items-center gap-2 text-xs">
                 <input
@@ -1267,7 +1362,49 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
               Cancel
             </button>
             <button type="submit" className="sf-btn-primary px-4 py-2 text-xs">
-              Save Member
+              {editingMember ? 'Save User' : 'Create User'}
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Reset User Password Modal */}
+      <Modal
+        open={Boolean(resetPasswordTarget)}
+        onClose={() => {
+          setResetPasswordTarget(null);
+          setResetPasswordValue('');
+        }}
+        title={resetPasswordTarget ? `Reset Password: ${resetPasswordTarget.full_name}` : 'Reset Password'}
+        subtitle="Set a new individual password (minimum 8 characters, stored hashed with bcrypt)."
+        maxWidth="max-w-md"
+      >
+        <form onSubmit={handleResetUserPassword} className="space-y-4">
+          <div>
+            <label className="block text-xs font-medium text-[#302720] mb-1">
+              New Individual Password *
+            </label>
+            <input
+              type="password"
+              value={resetPasswordValue}
+              onChange={(e) => setResetPasswordValue(e.target.value)}
+              placeholder="Minimum 8 characters"
+              className="sf-input w-full px-3 py-2 text-xs"
+            />
+          </div>
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setResetPasswordTarget(null);
+                setResetPasswordValue('');
+              }}
+              className="sf-btn-secondary px-4 py-2 text-xs"
+            >
+              Cancel
+            </button>
+            <button type="submit" className="sf-btn-primary px-4 py-2 text-xs">
+              Update Password
             </button>
           </div>
         </form>

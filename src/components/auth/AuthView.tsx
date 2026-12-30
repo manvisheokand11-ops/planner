@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, KeyRound, Lock, Mail, Sparkles, User } from 'lucide-react';
+import { ArrowRight, KeyRound, Lock, Mail, User } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { isFirebaseClientConfigured } from '../../lib/firebaseClient';
 
@@ -12,7 +12,6 @@ export const AuthView: React.FC = () => {
     signUp,
     requestPasswordReset,
     completePasswordReset,
-    enterPreviewMode,
     isPasswordRecovery,
   } = useApp();
 
@@ -41,8 +40,8 @@ export const AuthView: React.FC = () => {
       setLoading(false);
       if (res.error) setError(res.error);
     } else if (mode === 'signup') {
-      if (!fullName.trim() || !email.trim() || password.length < 6) {
-        setError('Enter your full name, valid email, and a password of at least 6 characters.');
+      if (!fullName.trim() || !email.trim() || password.length < 8) {
+        setError('Enter your full name, invited email, and a password of at least 8 characters.');
         return;
       }
       setLoading(true);
@@ -69,8 +68,8 @@ export const AuthView: React.FC = () => {
         setMode('reset');
       }
     } else if (mode === 'reset') {
-      if (password.length < 6 || password !== confirmPassword) {
-        setError('Passwords must match and be at least 6 characters.');
+      if (password.length < 8 || password !== confirmPassword) {
+        setError('Passwords must match and be at least 8 characters.');
         return;
       }
       setLoading(true);
@@ -137,13 +136,13 @@ export const AuthView: React.FC = () => {
           <div className="mb-7">
             <h2 className="text-2xl font-semibold text-[#302720] tracking-tight">
               {mode === 'login' && 'Sign in to your workspace'}
-              {mode === 'signup' && 'Create your agency account'}
+              {mode === 'signup' && 'Activate invited account'}
               {mode === 'forgot' && 'Reset your password'}
               {mode === 'reset' && 'Set a new password'}
             </h2>
             <p className="text-sm text-[#81766B] mt-1">
-              {mode === 'login' && 'Access your workspaces, client calendars, and reports.'}
-              {mode === 'signup' && 'Provision a private workspace backed by MongoDB Atlas.'}
+              {mode === 'login' && 'Sign in with your individual account credentials.'}
+              {mode === 'signup' && 'Complete setup for an email invited by Super Admin Manvi.'}
               {mode === 'forgot' && 'Enter your email and we will send a recovery link.'}
               {mode === 'reset' && 'Choose a strong password to secure your workspace.'}
             </p>
@@ -273,7 +272,7 @@ export const AuthView: React.FC = () => {
                 <>
                   <span>
                     {mode === 'login' && 'Sign In'}
-                    {mode === 'signup' && 'Create Account'}
+                    {mode === 'signup' && 'Activate Account'}
                     {mode === 'forgot' && 'Send Recovery Link'}
                     {mode === 'reset' && 'Update Password'}
                   </span>
@@ -310,63 +309,22 @@ export const AuthView: React.FC = () => {
             </div>
           )}
 
-          <div className="mt-5 pt-5 border-t border-[#D8CCBB] space-y-2.5">
-            <button
-              type="button"
-              onClick={() => void enterPreviewMode('super_admin')}
-              className="sf-btn-secondary w-full py-2.5 px-4 text-xs flex items-center justify-center gap-2"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[#81766B]" />
-              <span>Sign In as Seeded Super Admin</span>
-            </button>
-            <div className="grid grid-cols-2 gap-1.5">
-              <button
-                type="button"
-                onClick={() => void enterPreviewMode('company_manager')}
-                className="sf-btn-secondary py-1.5 px-2 text-[11px]"
-              >
-                Company Manager
-              </button>
-              <button
-                type="button"
-                onClick={() => void enterPreviewMode('team_member')}
-                className="sf-btn-secondary py-1.5 px-2 text-[11px]"
-              >
-                Team Member
-              </button>
-              <button
-                type="button"
-                onClick={() => void enterPreviewMode('client', 'comp-visa-nation')}
-                className="sf-btn-secondary py-1.5 px-2 text-[11px]"
-              >
-                Client (Visa Nation)
-              </button>
-              <button
-                type="button"
-                onClick={() => void enterPreviewMode('client', 'comp-finemark')}
-                className="sf-btn-secondary py-1.5 px-2 text-[11px]"
-              >
-                Client (FineMark)
-              </button>
-            </div>
-            <p className="text-[11px] text-[#81766B] text-center">
-              Quick role buttons authenticate via JWT + bcrypt against seeded MongoDB accounts.
-            </p>
-          </div>
-
-          <div className="mt-6 text-center text-xs text-[#81766B]">
+          <div className="mt-6 pt-5 border-t border-[#D8CCBB] text-center text-xs text-[#81766B] space-y-2">
             {mode === 'login' ? (
               <>
-                New to PLANNER?{' '}
-                <button
-                  onClick={() => {
-                    setMode('signup');
-                    setError(null);
-                  }}
-                  className="text-[#302720] font-medium hover:text-[#806451]"
-                >
-                  Create an account
-                </button>
+                <p>Accounts are provisioned and managed individually by Super Admin Manvi.</p>
+                <p>
+                  Received an invite?{' '}
+                  <button
+                    onClick={() => {
+                      setMode('signup');
+                      setError(null);
+                    }}
+                    className="text-[#302720] font-medium hover:text-[#806451]"
+                  >
+                    Activate your invited account
+                  </button>
+                </p>
               </>
             ) : (
               <button

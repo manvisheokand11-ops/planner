@@ -46,10 +46,10 @@ const dayOffset = (days: number, hour = 10, min = 0) => {
 
 export const DEMO_USER: UserProfile = {
   id: '00000000-0000-0000-0000-000000000001',
-  email: 'director@socialflow.studio',
-  full_name: 'Agency Director',
+  email: 'manvisheokand11@gmail.com',
+  full_name: 'Manvi',
   job_title: 'Super Admin',
-  timezone: 'Australia/Melbourne',
+  timezone: 'Asia/Kolkata',
   created_at: dayOffset(-120),
 };
 
@@ -642,53 +642,7 @@ export const DEMO_ANALYTICS_SERIES: AnalyticsDailyPoint[] = Array.from({ length:
   };
 });
 
-export const DEMO_TEAM_MEMBERS: TeamMember[] = [
-  {
-    id: 'tm-director',
-    workspace_id: 'ws-atelier-main',
-    user_id: DEMO_USER.id,
-    full_name: 'Agency Director',
-    email: 'director@socialflow.studio',
-    role: 'super_admin',
-    assigned_company_ids: ['comp-visa-nation', 'comp-finemark'],
-    status: 'active',
-    last_active_at: dayOffset(0, 11, 0),
-    created_at: dayOffset(-120),
-  },
-  {
-    id: 'tm-manager',
-    workspace_id: 'ws-atelier-main',
-    full_name: 'Operations Lead',
-    email: 'manager@socialflow.studio',
-    role: 'company_manager',
-    assigned_company_ids: ['comp-visa-nation', 'comp-finemark'],
-    status: 'active',
-    last_active_at: dayOffset(0, 10, 20),
-    created_at: dayOffset(-90),
-  },
-  {
-    id: 'tm-creator',
-    workspace_id: 'ws-atelier-main',
-    full_name: 'Creative Specialist',
-    email: 'creator@socialflow.studio',
-    role: 'team_member',
-    assigned_company_ids: ['comp-finemark', 'comp-visa-nation'],
-    status: 'active',
-    last_active_at: dayOffset(-1, 17, 45),
-    created_at: dayOffset(-60),
-  },
-  {
-    id: 'tm-viewer',
-    workspace_id: 'ws-atelier-main',
-    full_name: 'Client Reviewer',
-    email: 'client.review@finemarkmaintenance.com.au',
-    role: 'client',
-    assigned_company_ids: ['comp-finemark'],
-    status: 'active',
-    last_active_at: dayOffset(-2, 14, 10),
-    created_at: dayOffset(-45),
-  },
-];
+export const DEMO_TEAM_MEMBERS: TeamMember[] = [];
 
 export const DEMO_CONVERSATIONS: Conversation[] = [
   {

@@ -12,12 +12,18 @@ import { ensureSeedData } from '../src/seed/seedDemo.js';
 let mongod: MongoMemoryServer | null = null;
 const app = createApp();
 
+const TEST_ADMIN_EMAIL = 'manvi.test@planner.studio';
+const TEST_ADMIN_PASS = 'ManviPrivate#2026';
+
 let adminToken = '';
+let managerToken = '';
 let creatorToken = '';
 let visaClientToken = '';
 let finemarkClientToken = '';
 
 before(async () => {
+  process.env.SUPER_ADMIN_EMAIL = TEST_ADMIN_EMAIL;
+  process.env.SUPER_ADMIN_PASSWORD = TEST_ADMIN_PASS;
   mongod = await MongoMemoryServer.create();
   const uri = mongod.getUri();
   await connectDatabase(uri);
@@ -32,45 +38,150 @@ after(async () => {
 });
 
 describe('PLANNER MERN Stack Integration & Security Suite', () => {
-  it('stores bcrypt password hashes in MongoDB and strips passwordHash from API responses', async () => {
-    const rawUser = await UserModel.findOne({ email: 'admin@planner.studio' }).select('+passwordHash');
+  it('seeds only Manvi as Super Admin initially with no random team members and blocks public registration', async () => {
+    const allUsers = await UserModel.find({});
+    assert.equal(allUsers.length, 1);
+    assert.equal(allUsers[0].full_name, 'Manvi');
+    assert.equal(allUsers[0].role, 'super_admin');
+    assert.equal(allUsers[0].email, TEST_ADMIN_EMAIL);
+
+    const rawUser = await UserModel.findOne({ email: TEST_ADMIN_EMAIL }).select('+passwordHash');
     assert.ok(rawUser);
     assert.ok(rawUser.passwordHash.startsWith('$2'));
-    assert.notEqual(rawUser.passwordHash, 'Admin@123!');
+    assert.notEqual(rawUser.passwordHash, TEST_ADMIN_PASS);
+
+    // Public unrestricted signup is blocked
+    const publicSignup = await request(app)
+      .post('/api/auth/register')
+      .send({
+        email: 'stranger@outside.test',
+        full_name: 'Uninvited Stranger',
+        password: 'StrangerPass#2026',
+      });
+    assert.equal(publicSignup.status, 403);
 
     const badLogin = await request(app)
       .post('/api/auth/login')
-      .send({ email: 'admin@planner.studio', password: 'WrongPassword' });
+      .send({ email: TEST_ADMIN_EMAIL, password: 'WrongPassword' });
     assert.equal(badLogin.status, 401);
 
     const adminLogin = await request(app)
       .post('/api/auth/login')
-      .send({ email: 'admin@planner.studio', password: 'Admin@123!' });
+      .send({ email: TEST_ADMIN_EMAIL, password: TEST_ADMIN_PASS });
     assert.equal(adminLogin.status, 200);
     assert.ok(adminLogin.body.token);
+    assert.equal(adminLogin.body.user.full_name, 'Manvi');
     assert.equal(adminLogin.body.user.passwordHash, undefined);
     adminToken = adminLogin.body.token;
+  });
 
-    const creatorLogin = await request(app)
+  it('allows only Super Admin Manvi to create individual users, prevents duplicate emails, and supports invite activation', async () => {
+    // 1. Create Company Manager
+    const mgrRes = await request(app)
+      .post('/api/users')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        email: 'manager.real@planner.test',
+        full_name: 'Priya Sharma',
+        role: 'company_manager',
+        assigned_company_ids: ['comp-visa-nation', 'comp-finemark'],
+        password: 'ManagerUnique#2026',
+      });
+    assert.equal(mgrRes.status, 201);
+    assert.equal(mgrRes.body.user.created_by_admin, true);
+
+    // 2. Create Team Member (invited without password -> activates via /api/auth/register)
+    const teamInviteRes = await request(app)
+      .post('/api/users')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        email: 'member.real@planner.test',
+        full_name: 'Rohan Verma',
+        role: 'team_member',
+        assigned_company_ids: ['comp-visa-nation', 'comp-finemark'],
+      });
+    assert.equal(teamInviteRes.status, 201);
+    assert.equal(teamInviteRes.body.user.status, 'invited');
+
+    const activateRes = await request(app)
+      .post('/api/auth/register')
+      .send({
+        email: 'member.real@planner.test',
+        full_name: 'Rohan Verma',
+        password: 'MemberPersonal#2026',
+      });
+    assert.equal(activateRes.status, 200);
+    assert.equal(activateRes.body.user.status, 'active');
+    creatorToken = activateRes.body.token;
+
+    // 3. Create Visa Nation Client & FineMark Client with distinct credentials
+    const visaRes = await request(app)
+      .post('/api/users')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        email: 'visa.client@visanation.test',
+        full_name: 'Visa Nation Client',
+        role: 'client',
+        assigned_company_ids: ['comp-visa-nation'],
+        password: 'VisaClientPass#2026',
+      });
+    assert.equal(visaRes.status, 201);
+
+    const fmRes = await request(app)
+      .post('/api/users')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        email: 'finemark.client@finemark.test',
+        full_name: 'FineMark Client',
+        role: 'client',
+        assigned_company_ids: ['comp-finemark'],
+        password: 'FineMarkClient#2026',
+      });
+    assert.equal(fmRes.status, 201);
+
+    // Duplicate email rejected cleanly
+    const dupRes = await request(app)
+      .post('/api/users')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        email: 'visa.client@visanation.test',
+        full_name: 'Duplicate User',
+        role: 'client',
+        assigned_company_ids: ['comp-visa-nation'],
+        password: 'AnotherPass#2026',
+      });
+    assert.equal(dupRes.status, 409);
+
+    // Non-admins blocked from creating or modifying user accounts
+    const mgrLogin = await request(app)
       .post('/api/auth/login')
-      .send({ email: 'creator@planner.studio', password: 'Team@123!' });
-    assert.equal(creatorLogin.status, 200);
-    creatorToken = creatorLogin.body.token;
+      .send({ email: 'manager.real@planner.test', password: 'ManagerUnique#2026' });
+    assert.equal(mgrLogin.status, 200);
+    managerToken = mgrLogin.body.token;
+
+    const mgrAttempt = await request(app)
+      .post('/api/users')
+      .set('Authorization', `Bearer ${managerToken}`)
+      .send({
+        email: 'rogue2@planner.test',
+        full_name: 'Unauthorized Create',
+        role: 'team_member',
+        password: 'RoguePass#2026',
+      });
+    assert.equal(mgrAttempt.status, 403);
 
     const visaLogin = await request(app)
       .post('/api/auth/login')
-      .send({ email: 'client.visa@planner.studio', password: 'Client@123!' });
+      .send({ email: 'visa.client@visanation.test', password: 'VisaClientPass#2026' });
     assert.equal(visaLogin.status, 200);
     visaClientToken = visaLogin.body.token;
 
     const fmLogin = await request(app)
       .post('/api/auth/login')
-      .send({ email: 'client.finemark@planner.studio', password: 'Client@123!' });
+      .send({ email: 'finemark.client@finemark.test', password: 'FineMarkClient#2026' });
     assert.equal(fmLogin.status, 200);
     finemarkClientToken = fmLogin.body.token;
-  });
 
-  it('enforces Admin-created user accounts and blocks non-admins from creating users', async () => {
     const clientAttempt = await request(app)
       .post('/api/users')
       .set('Authorization', `Bearer ${visaClientToken}`)
@@ -78,28 +189,9 @@ describe('PLANNER MERN Stack Integration & Security Suite', () => {
         email: 'rogue@planner.studio',
         full_name: 'Rogue User',
         role: 'super_admin',
+        password: 'RoguePass#2026',
       });
     assert.equal(clientAttempt.status, 403);
-
-    const createdRes = await request(app)
-      .post('/api/users')
-      .set('Authorization', `Bearer ${adminToken}`)
-      .send({
-        email: 'new.client@visanation.test',
-        full_name: 'Meera Nair',
-        role: 'client',
-        assigned_company_ids: ['comp-visa-nation'],
-        password: 'CustomPass@2026',
-      });
-    assert.equal(createdRes.status, 201);
-    assert.equal(createdRes.body.user.role, 'client');
-    assert.equal(createdRes.body.user.passwordHash, undefined);
-
-    const newClientLogin = await request(app)
-      .post('/api/auth/login')
-      .send({ email: 'new.client@visanation.test', password: 'CustomPass@2026' });
-    assert.equal(newClientLogin.status, 200);
-    assert.ok(newClientLogin.body.token);
   });
 
   it('enforces strict client-specific data isolation across bootstrap and REST routes', async () => {
@@ -182,7 +274,7 @@ describe('PLANNER MERN Stack Integration & Security Suite', () => {
     const approveRes = await request(app)
       .post(`/api/posts/${createdPostId}/review`)
       .set('Authorization', `Bearer ${visaClientToken}`)
-      .send({ decision: 'approved', comment: 'Approved by Aarav' });
+      .send({ decision: 'approved', comment: 'Approved by Visa Nation Client' });
     assert.equal(approveRes.status, 200);
     assert.equal(approveRes.body.post.status, 'scheduled');
     assert.ok(approveRes.body.post.approval_history.length >= 2);
@@ -218,7 +310,7 @@ describe('PLANNER MERN Stack Integration & Security Suite', () => {
   it('supports password reset flow and honest Cloudinary/AI config responses', async () => {
     const forgotRes = await request(app)
       .post('/api/auth/forgot-password')
-      .send({ email: 'creator@planner.studio' });
+      .send({ email: 'member.real@planner.test' });
     assert.equal(forgotRes.status, 200);
     const resetToken = forgotRes.body.reset_token_preview as string;
     assert.ok(resetToken);
@@ -230,7 +322,7 @@ describe('PLANNER MERN Stack Integration & Security Suite', () => {
 
     const loginNew = await request(app)
       .post('/api/auth/login')
-      .send({ email: 'creator@planner.studio', password: 'NewTeamPassword@2026' });
+      .send({ email: 'member.real@planner.test', password: 'NewTeamPassword@2026' });
     assert.equal(loginNew.status, 200);
 
     // AI status endpoint

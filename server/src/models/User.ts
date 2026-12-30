@@ -12,6 +12,7 @@ export interface UserDoc {
   role: ServerRole;
   assigned_company_ids: string[];
   status: 'active' | 'invited' | 'deactivated';
+  created_by_admin?: boolean;
   avatar_url?: string | null;
   job_title?: string | null;
   timezone: string;
@@ -41,6 +42,7 @@ const userSchema = new Schema<UserDoc>(
       enum: ['active', 'invited', 'deactivated'],
       default: 'active',
     },
+    created_by_admin: { type: Boolean, default: false },
     avatar_url: { type: String, default: null },
     job_title: { type: String, default: '' },
     timezone: { type: String, default: 'UTC' },

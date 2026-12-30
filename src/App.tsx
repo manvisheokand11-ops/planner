@@ -77,6 +77,13 @@ const AuthenticatedShell: React.FC = () => {
   }
 
   const renderPage = () => {
+    if (
+      isClientPortal &&
+      !['client-portal', 'planner', 'approvals', 'content-library', 'reports', 'analytics', 'notifications', 'billing', 'settings'].includes(activeRoute)
+    ) {
+      return <ClientPortalPage />;
+    }
+
     switch (activeRoute) {
       case 'client-portal':
         return <ClientPortalPage />;

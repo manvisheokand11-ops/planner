@@ -214,7 +214,6 @@ interface AppContextValue {
   signUp: (fullName: string, email: string, password: string) => Promise<{ error?: string; message?: string }>;
   requestPasswordReset: (email: string) => Promise<{ error?: string; resetTokenPreview?: string }>;
   completePasswordReset: (newPassword: string, resetToken?: string) => Promise<{ error?: string }>;
-  enterPreviewMode: (role?: TeamRole, companyId?: string) => Promise<void>;
   signOut: () => Promise<void>;
   updateUserProfile: (updates: Partial<UserProfile>) => Promise<void>;
 
@@ -363,11 +362,13 @@ interface AppContextValue {
     assignedCompanyIds?: string[],
     avatarUrl?: string | null,
     initialPassword?: string
-  ) => Promise<void>;
+  ) => Promise<{ error?: string }>;
   updateTeamMember: (
     id: string,
-    updates: Partial<Pick<TeamMember, 'full_name' | 'email' | 'role' | 'assigned_company_ids' | 'status' | 'avatar_url'>>
-  ) => Promise<void>;
+    updates: Partial<Pick<TeamMember, 'full_name' | 'email' | 'role' | 'assigned_company_ids' | 'status' | 'avatar_url'>> & {
+      password?: string;
+    }
+  ) => Promise<{ error?: string }>;
   updateTeamMemberRole: (id: string, role: TeamRole) => Promise<void>;
   removeTeamMember: (id: string) => Promise<void>;
 
@@ -601,10 +602,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       });
       setAuthToken(res.token);
       await hydrateFromServer();
-      pushToast('Workspace created', 'Account authenticated with MongoDB.', 'success');
-      return { message: 'Account created and authenticated.' };
+      pushToast('Account Activated', 'Welcome to PLANNER.', 'success');
+      return { message: 'Invited account activated and signed in.' };
     } catch (err) {
-      return { error: err instanceof Error ? err.message : 'Registration failed.' };
+      return { error: err instanceof Error ? err.message : 'Account activation failed.' };
     }
   };
 
@@ -641,26 +642,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return {};
     } catch (err) {
       return { error: err instanceof Error ? err.message : 'Password update failed.' };
-    }
-  };
-
-  const enterPreviewMode = async (role: TeamRole = 'super_admin', companyId?: string) => {
-    // Authenticates through real Express JWT + bcrypt login using seeded demo accounts
-    const accountCreds: Record<TeamRole, { email: string; password: string }> = {
-      super_admin: { email: 'admin@planner.studio', password: 'Admin@123!' },
-      company_manager: { email: 'ops@planner.studio', password: 'Team@123!' },
-      team_member: { email: 'creator@planner.studio', password: 'Team@123!' },
-      client:
-        companyId === 'comp-finemark'
-          ? { email: 'client.finemark@planner.studio', password: 'Client@123!' }
-          : { email: 'client.visa@planner.studio', password: 'Client@123!' },
-    };
-    const creds = accountCreds[role];
-    const result = await signIn(creds.email, creds.password);
-    if (result.error) {
-      pushToast('Sign in failed', result.error, 'error');
-    } else if (companyId && role !== 'client') {
-      setActiveClientId(companyId);
     }
   };
 
@@ -1327,43 +1308,63 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     assignedCompanyIds: string[] = [],
     avatarUrl?: string | null,
     initialPassword?: string
-  ) => {
-    const res = await apiRequest<{ user: TeamMember }>('/api/users', {
-      method: 'POST',
-      body: {
-        full_name: fullName,
-        email,
-        role: normalizeRole(role),
-        assigned_company_ids: assignedCompanyIds,
-        avatar_url: avatarUrl ?? null,
-        ...(initialPassword ? { password: initialPassword } : {}),
-      },
-    });
-    setData((prev) => ({
-      ...prev,
-      teamMembers: [...prev.teamMembers, { ...res.user, role: normalizeRole(res.user.role) }],
-    }));
-    pushToast('Account Created', `${res.user.full_name} added (${res.user.role}).`, 'success');
+  ): Promise<{ error?: string }> => {
+    try {
+      const res = await apiRequest<{ user: TeamMember }>('/api/users', {
+        method: 'POST',
+        body: {
+          full_name: fullName,
+          email,
+          role: normalizeRole(role),
+          assigned_company_ids: assignedCompanyIds,
+          avatar_url: avatarUrl ?? null,
+          ...(initialPassword ? { password: initialPassword } : {}),
+        },
+      });
+      setData((prev) => ({
+        ...prev,
+        teamMembers: [...prev.teamMembers, { ...res.user, role: normalizeRole(res.user.role) }],
+      }));
+      pushToast('Account Created', `${res.user.full_name} added (${res.user.role.replace('_', ' ')}).`, 'success');
+      return {};
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unable to create account.';
+      pushToast('Account Creation Failed', msg, 'error');
+      return { error: msg };
+    }
   };
 
   const updateTeamMember = async (
     id: string,
-    updates: Partial<Pick<TeamMember, 'full_name' | 'email' | 'role' | 'assigned_company_ids' | 'status' | 'avatar_url'>>
-  ) => {
-    const res = await apiRequest<{ user: TeamMember }>(`/api/users/${id}`, {
-      method: 'PATCH',
-      body: {
-        ...updates,
-        ...(updates.role ? { role: normalizeRole(updates.role) } : {}),
-      },
-    });
-    setData((prev) => ({
-      ...prev,
-      teamMembers: prev.teamMembers.map((m) =>
-        m.id === id ? { ...res.user, role: normalizeRole(res.user.role) } : m
-      ),
-    }));
-    pushToast('Account Updated', res.user.full_name, 'success');
+    updates: Partial<Pick<TeamMember, 'full_name' | 'email' | 'role' | 'assigned_company_ids' | 'status' | 'avatar_url'>> & {
+      password?: string;
+    }
+  ): Promise<{ error?: string }> => {
+    try {
+      const res = await apiRequest<{ user: TeamMember }>(`/api/users/${id}`, {
+        method: 'PATCH',
+        body: {
+          ...updates,
+          ...(updates.role ? { role: normalizeRole(updates.role) } : {}),
+        },
+      });
+      setData((prev) => ({
+        ...prev,
+        teamMembers: prev.teamMembers.map((m) =>
+          m.id === id ? { ...res.user, role: normalizeRole(res.user.role) } : m
+        ),
+      }));
+      pushToast(
+        updates.password ? 'Password Reset' : 'Account Updated',
+        updates.password ? `Updated password for ${res.user.full_name}.` : res.user.full_name,
+        'success'
+      );
+      return {};
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unable to update account.';
+      pushToast('Update Failed', msg, 'error');
+      return { error: msg };
+    }
   };
 
   const updateTeamMemberRole = async (id: string, role: TeamRole) => {
@@ -1371,9 +1372,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const removeTeamMember = async (id: string) => {
-    await apiRequest(`/api/users/${id}`, { method: 'DELETE' });
-    setData((prev) => ({ ...prev, teamMembers: prev.teamMembers.filter((m) => m.id !== id) }));
-    pushToast('Account Removed', 'User removed from workspace.', 'info');
+    try {
+      await apiRequest(`/api/users/${id}`, { method: 'DELETE' });
+      setData((prev) => ({ ...prev, teamMembers: prev.teamMembers.filter((m) => m.id !== id) }));
+      pushToast('Account Removed', 'User access revoked and removed.', 'info');
+    } catch (err) {
+      pushToast('Remove Failed', err instanceof Error ? err.message : 'Unable to remove account.', 'error');
+    }
   };
 
   // -------------------- SUPPORT & ANNOUNCEMENTS --------------------
@@ -1573,7 +1578,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         signUp,
         requestPasswordReset,
         completePasswordReset,
-        enterPreviewMode,
         signOut,
         updateUserProfile,
         activeRoute,

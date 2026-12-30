@@ -1,4 +1,6 @@
+import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
+import { env } from '../config/env.js';
 import {
   ActivityLogModel,
   AnalyticsPointModel,
@@ -45,15 +47,14 @@ export async function ensureSeedData(): Promise<void> {
   const existingWorkspace = await WorkspaceModel.findById('ws-atelier-main');
   if (existingWorkspace) return;
 
-  const passwordHashAdmin = await bcrypt.hash('Admin@123!', 10);
-  const passwordHashTeam = await bcrypt.hash('Team@123!', 10);
-  const passwordHashClient = await bcrypt.hash('Client@123!', 10);
+  const adminEmail = (process.env.SUPER_ADMIN_EMAIL || env.superAdminEmail).toLowerCase();
+  const adminRawPassword =
+    process.env.SUPER_ADMIN_PASSWORD ||
+    env.superAdminPassword ||
+    crypto.randomBytes(24).toString('hex');
+  const passwordHashAdmin = await bcrypt.hash(adminRawPassword, 10);
 
   const adminId = 'usr-super-admin';
-  const opsLeadId = 'usr-ops-lead';
-  const creatorId = 'usr-creator-1';
-  const visaClientId = 'usr-client-visa';
-  const finemarkClientId = 'usr-client-finemark';
 
   await WorkspaceModel.create({
     _id: 'ws-atelier-main',
@@ -64,73 +65,20 @@ export async function ensureSeedData(): Promise<void> {
     enable_billing: true,
   });
 
-  await UserModel.insertMany([
-    {
-      _id: adminId,
-      workspace_id: 'ws-atelier-main',
-      email: 'admin@planner.studio',
-      passwordHash: passwordHashAdmin,
-      full_name: 'Agency Director',
-      role: 'super_admin',
-      assigned_company_ids: [],
-      status: 'active',
-      job_title: 'Super Admin',
-      timezone: 'Australia/Melbourne',
-      last_active_at: dayOffset(0, 9, 0),
-    },
-    {
-      _id: opsLeadId,
-      workspace_id: 'ws-atelier-main',
-      email: 'ops@planner.studio',
-      passwordHash: passwordHashTeam,
-      full_name: 'Hannah Reid',
-      role: 'company_manager',
-      assigned_company_ids: ['comp-visa-nation', 'comp-finemark'],
-      status: 'active',
-      job_title: 'Operations Lead',
-      timezone: 'Australia/Melbourne',
-      last_active_at: dayOffset(0, 8, 30),
-    },
-    {
-      _id: creatorId,
-      workspace_id: 'ws-atelier-main',
-      email: 'creator@planner.studio',
-      passwordHash: passwordHashTeam,
-      full_name: 'Samir Patel',
-      role: 'team_member',
-      assigned_company_ids: ['comp-visa-nation', 'comp-finemark'],
-      status: 'active',
-      job_title: 'Creative Specialist',
-      timezone: 'Australia/Melbourne',
-      last_active_at: dayOffset(-1, 16, 15),
-    },
-    {
-      _id: visaClientId,
-      workspace_id: 'ws-atelier-main',
-      email: 'client.visa@planner.studio',
-      passwordHash: passwordHashClient,
-      full_name: 'Aarav Mehta (Visa Nation)',
-      role: 'client',
-      assigned_company_ids: ['comp-visa-nation'],
-      status: 'active',
-      job_title: 'Client Reviewer',
-      timezone: 'Australia/Melbourne',
-      last_active_at: dayOffset(-1, 14, 0),
-    },
-    {
-      _id: finemarkClientId,
-      workspace_id: 'ws-atelier-main',
-      email: 'client.finemark@planner.studio',
-      passwordHash: passwordHashClient,
-      full_name: 'Daniel Brooks (FineMark)',
-      role: 'client',
-      assigned_company_ids: ['comp-finemark'],
-      status: 'active',
-      job_title: 'Client Reviewer',
-      timezone: 'Australia/Melbourne',
-      last_active_at: dayOffset(-1, 11, 20),
-    },
-  ]);
+  await UserModel.create({
+    _id: adminId,
+    workspace_id: 'ws-atelier-main',
+    email: adminEmail,
+    passwordHash: passwordHashAdmin,
+    full_name: 'Manvi',
+    role: 'super_admin',
+    assigned_company_ids: [],
+    status: 'active',
+    created_by_admin: false,
+    job_title: 'Super Admin',
+    timezone: 'Asia/Kolkata',
+    last_active_at: dayOffset(0, 9, 0),
+  });
 
   await CompanyModel.insertMany([
     {
@@ -155,19 +103,19 @@ export async function ensureSeedData(): Promise<void> {
       ],
       target_audience:
         'People interested in overseas travel, education, work opportunities and visa consultancy services.',
-      brand_colors: ['#171717', '#525252', '#F5F5F5'],
+      brand_colors: ['#49372F', '#EAE1D2', '#806451'],
       brand_fonts: ['Inter', 'DM Sans'],
       brand_guidelines:
         'Use clean layouts, clear visa checklists, and verified regulatory disclaimers on every educational asset.',
       client_notes:
         'All regulatory numbers must be verified before client sign-off. Never promise guaranteed approvals.',
       is_billable_client: true,
-      contact_name: 'Aarav Mehta',
-      contact_email: 'client.visa@planner.studio',
-      contact_phone: '+61 3 9012 4400',
-      website: 'https://visanationoverseas.example.com',
+      contact_name: 'Visa Nation Overseas',
+      contact_email: '',
+      contact_phone: '',
+      website: 'https://visanationoverseas.com',
       brand_voice: 'Professional, trustworthy, transparent, informative and compliance-conscious.',
-      manager_id: opsLeadId,
+      manager_id: adminId,
       status: 'active',
       onboarding_checklist: [
         {
@@ -175,14 +123,14 @@ export async function ensureSeedData(): Promise<void> {
           label: 'Brand Guidelines & Logo Kit Uploaded',
           completed: true,
           completed_at: dayOffset(-30),
-          completed_by: 'Hannah Reid',
+          completed_by: 'Manvi',
         },
         {
           id: 'chk-vn-2',
           label: 'Compliance & Disclaimer Rules Verified',
           completed: true,
           completed_at: dayOffset(-25),
-          completed_by: 'Agency Director',
+          completed_by: 'Manvi',
         },
         {
           id: 'chk-vn-3',
@@ -212,18 +160,18 @@ export async function ensureSeedData(): Promise<void> {
       ],
       target_audience:
         'Homeowners, property owners, landlords, and businesses in Melbourne.',
-      brand_colors: ['#171717', '#737373', '#FAFAFA'],
+      brand_colors: ['#49372F', '#806451', '#F5F0E6'],
       brand_fonts: ['Inter', 'DM Sans'],
       brand_guidelines:
         'Feature crisp before-and-after transformation frames and Australian English copy.',
       client_notes: 'Client prefers Tuesday and Thursday mornings for approval batches.',
       is_billable_client: true,
-      contact_name: 'Daniel Brooks',
-      contact_email: 'client.finemark@planner.studio',
-      contact_phone: '+61 3 9844 7710',
-      website: 'https://finemarkmaintenance.example.com.au',
+      contact_name: 'FineMark Maintenance',
+      contact_email: '',
+      contact_phone: '',
+      website: 'https://finemarkmaintenance.com.au',
       brand_voice: 'Approachable, reliable, detail-focused and natural Australian English.',
-      manager_id: opsLeadId,
+      manager_id: adminId,
       status: 'active',
       onboarding_checklist: [
         {
@@ -231,39 +179,16 @@ export async function ensureSeedData(): Promise<void> {
           label: 'Melbourne Project Photo Folder Synced',
           completed: true,
           completed_at: dayOffset(-18),
-          completed_by: 'Samir Patel',
+          completed_by: 'Manvi',
         },
         {
           id: 'chk-fm-2',
           label: 'Monthly Retainer Schedule Confirmed',
           completed: true,
           completed_at: dayOffset(-14),
-          completed_by: 'Hannah Reid',
+          completed_by: 'Manvi',
         },
       ],
-    },
-  ]);
-
-  await CompanyCommunicationModel.insertMany([
-    {
-      _id: 'comm-vn-1',
-      workspace_id: 'ws-atelier-main',
-      company_id: 'comp-visa-nation',
-      author_id: opsLeadId,
-      author_name: 'Hannah Reid',
-      author_role: 'company_manager',
-      visibility: 'client',
-      message: 'Shared the May intake student visa checklist carousel for final compliance review.',
-    },
-    {
-      _id: 'comm-fm-1',
-      workspace_id: 'ws-atelier-main',
-      company_id: 'comp-finemark',
-      author_id: finemarkClientId,
-      author_name: 'Daniel Brooks (FineMark)',
-      author_role: 'client',
-      visibility: 'client',
-      message: 'Please prioritize the South Yarra weatherboard before-and-after reel this Friday.',
     },
   ]);
 
@@ -400,7 +325,7 @@ export async function ensureSeedData(): Promise<void> {
       objective: 'Educate prospective students on early document verification.',
       description: 'Weekly carousel and reel series covering official checklists.',
       platforms: ['instagram', 'linkedin'],
-      assigned_member_ids: [opsLeadId, creatorId],
+      assigned_member_ids: [],
       budget: 2400,
       currency: 'INR',
       start_date: dayOffset(-10).slice(0, 10),
@@ -416,7 +341,7 @@ export async function ensureSeedData(): Promise<void> {
       objective: 'Showcase completed heritage weatherboard repaints.',
       description: 'Before-and-after reels + colour palette tips across Bayside suburbs.',
       platforms: ['instagram', 'facebook'],
-      assigned_member_ids: [creatorId],
+      assigned_member_ids: [],
       budget: 1800,
       currency: 'INR',
       start_date: dayOffset(-7).slice(0, 10),
@@ -473,18 +398,18 @@ export async function ensureSeedData(): Promise<void> {
       status: 'pending_approval',
       scheduled_at: dayOffset(2, 10, 0),
       timezone: 'Australia/Melbourne',
-      author_id: creatorId,
-      assigned_to: creatorId,
+      author_id: adminId,
+      assigned_to: null,
       internal_notes: 'Compliance verified against DFAT checklist.',
       requires_client_approval: true,
-      submitted_by_name: 'Samir Patel',
+      submitted_by_name: 'Manvi',
       submitted_at: dayOffset(-1, 16, 0),
       approval_history: [
         {
           id: 'ah-vn-1',
           action: 'sent_to_client',
-          actor_name: 'Hannah Reid',
-          actor_role: 'company_manager',
+          actor_name: 'Manvi',
+          actor_role: 'super_admin',
           comment: 'Ready for client compliance review.',
           version: 1,
           created_at: dayOffset(-1, 16, 0),
@@ -502,8 +427,8 @@ export async function ensureSeedData(): Promise<void> {
           hashtags: ['#VisaNationOverseas', '#StudyAbroad', '#VisaChecklist'],
           media_urls: [vnMediaUrl],
           content_format: 'carousel',
-          author_name: 'Samir Patel',
-          author_role: 'team_member',
+          author_name: 'Manvi',
+          author_role: 'super_admin',
           comment: 'Initial draft uploaded.',
           created_at: dayOffset(-1, 16, 0),
         },
@@ -525,17 +450,17 @@ export async function ensureSeedData(): Promise<void> {
       status: 'scheduled',
       scheduled_at: dayOffset(5, 11, 30),
       timezone: 'Australia/Melbourne',
-      author_id: opsLeadId,
+      author_id: adminId,
       requires_client_approval: true,
-      reviewed_by_name: 'Aarav Mehta (Visa Nation)',
+      reviewed_by_name: 'Manvi',
       reviewed_at: dayOffset(-1, 9, 0),
       approval_history: [
         {
           id: 'ah-vn-2',
           action: 'approved',
-          actor_name: 'Aarav Mehta (Visa Nation)',
-          actor_role: 'client',
-          comment: 'Approved as written.',
+          actor_name: 'Manvi',
+          actor_role: 'super_admin',
+          comment: 'Approved for schedule.',
           version: 1,
           created_at: dayOffset(-1, 9, 0),
         },
@@ -558,16 +483,16 @@ export async function ensureSeedData(): Promise<void> {
       status: 'pending_approval',
       scheduled_at: dayOffset(3, 9, 30),
       timezone: 'Australia/Melbourne',
-      author_id: creatorId,
+      author_id: adminId,
       requires_client_approval: true,
-      submitted_by_name: 'Samir Patel',
+      submitted_by_name: 'Manvi',
       submitted_at: dayOffset(-1, 11, 0),
       approval_history: [
         {
           id: 'ah-fm-1',
           action: 'sent_to_client',
-          actor_name: 'Hannah Reid',
-          actor_role: 'company_manager',
+          actor_name: 'Manvi',
+          actor_role: 'super_admin',
           comment: 'Sent for Friday slot sign-off.',
           version: 1,
           created_at: dayOffset(-1, 11, 0),
@@ -591,7 +516,7 @@ export async function ensureSeedData(): Promise<void> {
       published_at: dayOffset(-3, 10, 0),
       scheduled_at: dayOffset(-3, 10, 0),
       timezone: 'Australia/Melbourne',
-      author_id: creatorId,
+      author_id: adminId,
       requires_client_approval: true,
       metrics: {
         reach: 1840,
@@ -627,8 +552,8 @@ export async function ensureSeedData(): Promise<void> {
       client_id: 'comp-visa-nation',
       title: 'Finalize Skilled Migration FAQ Slides',
       description: 'Update slide 3 with general documentation note and submit for client approval.',
-      assigned_to: creatorId,
-      assigned_by: opsLeadId,
+      assigned_to: null,
+      assigned_by: adminId,
       due_date: dayOffset(2).slice(0, 10),
       priority: 'high',
       status: 'in_progress',
@@ -636,8 +561,8 @@ export async function ensureSeedData(): Promise<void> {
         {
           id: 'tc-1',
           task_id: 'tsk-vn-1',
-          author_id: opsLeadId,
-          author_name: 'Hannah Reid',
+          author_id: adminId,
+          author_name: 'Manvi',
           body: 'Keep the tone informational without quoting unverified processing durations.',
           created_at: dayOffset(-1, 10, 0),
         },
@@ -647,8 +572,8 @@ export async function ensureSeedData(): Promise<void> {
         {
           id: 'ta-1',
           task_id: 'tsk-vn-1',
-          actor_name: 'Hannah Reid',
-          action: 'Assigned task to Samir Patel',
+          actor_name: 'Manvi',
+          action: 'Created task',
           created_at: dayOffset(-2, 9, 0),
         },
       ],
@@ -659,8 +584,8 @@ export async function ensureSeedData(): Promise<void> {
       client_id: 'comp-finemark',
       title: 'Export South Yarra Exterior Before/After Clips',
       description: 'Trim vertical reel cuts for Instagram & Facebook.',
-      assigned_to: creatorId,
-      assigned_by: opsLeadId,
+      assigned_to: null,
+      assigned_by: adminId,
       due_date: dayOffset(4).slice(0, 10),
       priority: 'medium',
       status: 'todo',
@@ -731,7 +656,7 @@ export async function ensureSeedData(): Promise<void> {
       open_tasks: 1,
     },
     visible_to_client: true,
-    generated_by_name: 'Agency Director',
+    generated_by_name: 'Manvi',
   });
 
   await InvoiceModel.insertMany([
@@ -784,7 +709,7 @@ export async function ensureSeedData(): Promise<void> {
       post_id: 'post-vn-1',
       route: 'client_portal',
       title: 'Approval needed: Student Visa Document Checklist',
-      description: 'Submitted by Samir Patel for Visa Nation Overseas review.',
+      description: 'Ready for Visa Nation Overseas client review.',
       type: 'warning',
       read: false,
     },
@@ -801,39 +726,6 @@ export async function ensureSeedData(): Promise<void> {
     },
   ]);
 
-  await ActivityLogModel.insertMany([
-    {
-      _id: 'act-1',
-      workspace_id: 'ws-atelier-main',
-      client_id: 'comp-visa-nation',
-      actor_name: 'Samir Patel',
-      action: 'Submitted post for client approval',
-      entity_type: 'post',
-      entity_label: 'Student Visa Document Checklist',
-    },
-    {
-      _id: 'act-2',
-      workspace_id: 'ws-atelier-main',
-      client_id: 'comp-finemark',
-      actor_name: 'Hannah Reid',
-      action: 'Updated campaign schedule',
-      entity_type: 'campaign',
-      entity_label: 'Autumn Exterior Refresh Melbourne',
-    },
-  ]);
-
-  await SupportRequestModel.create({
-    _id: 'sup-1',
-    workspace_id: 'ws-atelier-main',
-    company_id: 'comp-finemark',
-    submitted_by_id: finemarkClientId,
-    submitted_by_name: 'Daniel Brooks (FineMark)',
-    subject: 'Upload high-res Brighton photos folder',
-    description: 'Can we create a separate folder for our Brighton exterior job photos?',
-    priority: 'medium',
-    status: 'open',
-  });
-
   await AnnouncementModel.create({
     _id: 'ann-1',
     workspace_id: 'ws-atelier-main',
@@ -842,7 +734,7 @@ export async function ensureSeedData(): Promise<void> {
     message:
       'All posts, client approvals, media assets, tasks, and invoices now persist in MongoDB with strict role-based workspace isolation.',
     priority: 'medium',
-    created_by_name: 'Agency Director',
+    created_by_name: 'Manvi',
   });
 
   await SavedContentIdeaModel.create({

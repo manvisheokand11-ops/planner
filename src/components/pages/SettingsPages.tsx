@@ -92,8 +92,8 @@ export const WorkspaceSettingsPage: React.FC = () => {
 
   const handleUpdatePassword = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (newPassword.length < 6) {
-      pushToast('Invalid password', 'Password must be at least 6 characters.', 'error');
+    if (newPassword.length < 8) {
+      pushToast('Invalid password', 'Password must be at least 8 characters.', 'error');
       return;
     }
     const res = await completePasswordReset(newPassword);
@@ -406,7 +406,7 @@ export const WorkspaceSettingsPage: React.FC = () => {
               type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="Minimum 6 characters"
+              placeholder="Minimum 8 characters"
               className="sf-input w-full px-3 py-2 text-xs"
             />
           </div>

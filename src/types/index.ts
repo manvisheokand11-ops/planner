@@ -463,6 +463,7 @@ export interface TeamMember {
   avatar_url?: string | null;
   assigned_company_ids: string[];
   status: TeamAccountStatus;
+  created_by_admin?: boolean;
   last_active_at?: string | null;
   created_at: string;
 }

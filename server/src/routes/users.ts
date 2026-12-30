@@ -15,7 +15,7 @@ usersRouter.use(requireAuth);
 const createUserSchema = z.object({
   email: z.string().email(),
   full_name: z.string().min(2),
-  password: z.string().min(6, 'Initial password must be at least 6 characters.').optional(),
+  password: z.string().min(8, 'Password must be at least 8 characters.').optional(),
   role: z.enum(['super_admin', 'company_manager', 'team_member', 'client']),
   assigned_company_ids: z.array(z.string()).optional(),
   job_title: z.string().optional(),
@@ -24,11 +24,12 @@ const createUserSchema = z.object({
 
 const updateUserSchema = z.object({
   full_name: z.string().min(2).optional(),
+  email: z.string().email().optional(),
   role: z.enum(['super_admin', 'company_manager', 'team_member', 'client']).optional(),
   assigned_company_ids: z.array(z.string()).optional(),
   job_title: z.string().optional(),
   status: z.enum(['active', 'invited', 'deactivated']).optional(),
-  password: z.string().min(6).optional(),
+  password: z.string().min(8, 'Password must be at least 8 characters.').optional(),
 });
 
 usersRouter.get('/', async (req: AuthenticatedRequest, res, next) => {
@@ -52,19 +53,15 @@ usersRouter.get('/', async (req: AuthenticatedRequest, res, next) => {
   }
 });
 
-// Admin-created Team Member and Client accounts
+// Super Admin creates individual Team Member, Company Manager, Client, or Admin accounts
 usersRouter.post(
   '/',
-  requireRole('super_admin', 'company_manager'),
+  requireRole('super_admin'),
   validateBody(createUserSchema),
   async (req: AuthenticatedRequest, res, next) => {
     try {
       const actor = req.user!;
       const body = req.body as z.infer<typeof createUserSchema>;
-
-      if (actor.role === 'company_manager' && body.role === 'super_admin') {
-        throw new HttpError(403, 'Only Super Admin can create Super Admin accounts.');
-      }
 
       const normalizedEmail = body.email.toLowerCase();
       const existing = await UserModel.findOne({ email: normalizedEmail });
@@ -72,10 +69,19 @@ usersRouter.post(
         throw new HttpError(409, 'A user with this email already exists.');
       }
 
-      const initialPassword =
-        body.password?.trim() ||
-        (body.role === 'client' ? 'Client@123!' : 'Team@123!');
-      const passwordHash = await bcrypt.hash(initialPassword, 10);
+      const explicitPassword = body.password?.trim() || '';
+      const isInviteMode = !explicitPassword;
+      // Never use a shared default password; invited users get a unique random unguessable secret until activated
+      const rawPassword = explicitPassword || crypto.randomBytes(32).toString('hex');
+      const passwordHash = await bcrypt.hash(rawPassword, 10);
+
+      let resetTokenHash: string | null = null;
+      let resetTokenExpiresAt: Date | null = null;
+      if (isInviteMode) {
+        const inviteToken = crypto.randomBytes(24).toString('hex');
+        resetTokenHash = crypto.createHash('sha256').update(inviteToken).digest('hex');
+        resetTokenExpiresAt = new Date(Date.now() + 72 * 60 * 60 * 1000);
+      }
 
       const newUser = await UserModel.create({
         _id: `usr-${crypto.randomUUID().slice(0, 10)}`,
@@ -84,8 +90,11 @@ usersRouter.post(
         passwordHash,
         full_name: body.full_name.trim(),
         role: body.role,
-        assigned_company_ids: body.assigned_company_ids ?? [],
-        status: body.status ?? 'active',
+        assigned_company_ids: body.role === 'super_admin' ? [] : (body.assigned_company_ids ?? []),
+        status: isInviteMode ? 'invited' : (body.status ?? 'active'),
+        created_by_admin: true,
+        resetTokenHash,
+        resetTokenExpiresAt,
         job_title:
           body.job_title?.trim() ||
           (body.role === 'client'
@@ -101,7 +110,9 @@ usersRouter.post(
       await ActivityLogModel.create({
         workspace_id: actor.workspace_id,
         actor_name: actor.full_name,
-        action: `Created ${body.role.replace('_', ' ')} account`,
+        action: isInviteMode
+          ? `Invited ${body.role.replace('_', ' ')} account`
+          : `Created ${body.role.replace('_', ' ')} account`,
         entity_type: 'team',
         entity_label: newUser.full_name,
       });
@@ -123,7 +134,7 @@ usersRouter.post(
 
 usersRouter.patch(
   '/:id',
-  requireRole('super_admin', 'company_manager'),
+  requireRole('super_admin'),
   validateBody(updateUserSchema),
   async (req: AuthenticatedRequest, res, next) => {
     try {
@@ -133,21 +144,50 @@ usersRouter.patch(
         _id: req.params.id,
         workspace_id: actor.workspace_id,
       });
-      if (!target) throw new HttpError(404, 'Team member or client account not found.');
+      if (!target) throw new HttpError(404, 'User account not found.');
 
-      if (actor.role !== 'super_admin' && (target.role === 'super_admin' || body.role === 'super_admin')) {
-        throw new HttpError(403, 'Only Super Admin can modify Super Admin accounts.');
+      if (target._id === actor.id) {
+        if (body.role && body.role !== 'super_admin') {
+          throw new HttpError(400, 'You cannot downgrade your own active Super Admin role.');
+        }
+        if (body.status === 'deactivated') {
+          throw new HttpError(400, 'You cannot deactivate your own active Super Admin account.');
+        }
+      }
+
+      if (body.email !== undefined) {
+        const nextEmail = body.email.toLowerCase();
+        if (nextEmail !== target.email) {
+          const duplicate = await UserModel.findOne({
+            email: nextEmail,
+            _id: { $ne: target._id },
+          });
+          if (duplicate) {
+            throw new HttpError(409, 'Another account with this email already exists.');
+          }
+          target.email = nextEmail;
+        }
       }
 
       if (body.full_name !== undefined) target.full_name = body.full_name.trim();
-      if (body.role !== undefined) target.role = body.role;
-      if (body.assigned_company_ids !== undefined) {
+      if (body.role !== undefined) {
+        target.role = body.role;
+        if (body.role === 'super_admin') {
+          target.assigned_company_ids = [];
+        }
+      }
+      if (body.assigned_company_ids !== undefined && target.role !== 'super_admin') {
         target.assigned_company_ids = body.assigned_company_ids;
       }
       if (body.job_title !== undefined) target.job_title = body.job_title;
       if (body.status !== undefined) target.status = body.status;
       if (body.password) {
         target.passwordHash = await bcrypt.hash(body.password, 10);
+        target.resetTokenHash = null;
+        target.resetTokenExpiresAt = null;
+        if (target.status === 'invited') {
+          target.status = 'active';
+        }
       }
 
       await target.save();
@@ -155,7 +195,9 @@ usersRouter.patch(
       await ActivityLogModel.create({
         workspace_id: actor.workspace_id,
         actor_name: actor.full_name,
-        action: 'Updated user account / permissions',
+        action: body.password
+          ? 'Reset user password'
+          : 'Updated user account / permissions',
         entity_type: 'team',
         entity_label: target.full_name,
       });
