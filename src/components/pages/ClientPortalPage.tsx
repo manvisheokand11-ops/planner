@@ -193,10 +193,10 @@ export const ClientPortalPage: React.FC = () => {
             <img
               src={company.logo_url}
               alt={company.name}
-              className="w-12 h-12 rounded-xl object-cover border border-[#E5E5E5]"
+              className="w-12 h-12 rounded-xl object-cover border border-[#D8CCBB]"
             />
           ) : (
-            <div className="w-12 h-12 rounded-xl bg-[#171717] text-[#FFFFFF] flex items-center justify-center text-sm font-semibold">
+            <div className="w-12 h-12 rounded-xl bg-[#49372F] text-[#FFFDF7] flex items-center justify-center text-sm font-semibold">
               {company.name
                 .split(' ')
                 .map((w) => w[0])
@@ -210,7 +210,7 @@ export const ClientPortalPage: React.FC = () => {
               <h2 className="sf-page-title">{company.name}</h2>
               <Badge variant="beige">Client Portal</Badge>
             </div>
-            <p className="text-xs text-[#525252] mt-1">
+            <p className="text-xs text-[#81766B] mt-1">
               {company.industry}
               {company.location ? ` • ${company.location}` : ''}
             </p>
@@ -218,12 +218,12 @@ export const ClientPortalPage: React.FC = () => {
         </div>
 
         {accountManager && (
-          <div className="px-4 py-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs space-y-1 min-w-[240px]">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#737373]">
+          <div className="px-4 py-3 rounded-xl bg-[#EAE1D2] border border-[#D8CCBB] text-xs space-y-1 min-w-[240px]">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#81766B]">
               Assigned Account Manager
             </p>
-            <p className="font-semibold text-[#171717]">{accountManager.full_name}</p>
-            <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#525252]">
+            <p className="font-semibold text-[#302720]">{accountManager.full_name}</p>
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#81766B]">
               <span className="inline-flex items-center gap-1">
                 <Mail className="w-3 h-3" />
                 {accountManager.email}
@@ -240,7 +240,7 @@ export const ClientPortalPage: React.FC = () => {
       </div>
 
       {/* Portal Tabs */}
-      <div className="flex flex-wrap items-center gap-1.5 border-b border-[#E5E5E5] pb-3">
+      <div className="flex flex-wrap items-center gap-1.5 border-b border-[#D8CCBB] pb-3">
         {(
           [
             ['overview', 'Overview'],
@@ -260,8 +260,8 @@ export const ClientPortalPage: React.FC = () => {
             onClick={() => setTab(id)}
             className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors ${
               tab === id
-                ? 'bg-[#171717] text-[#FFFFFF]'
-                : 'bg-[#FFFFFF] border border-[#E5E5E5] text-[#525252] hover:bg-[#F5F5F5] hover:text-[#171717]'
+                ? 'bg-[#49372F] text-[#FFFDF7]'
+                : 'bg-[#FFFDF7] border border-[#D8CCBB] text-[#81766B] hover:bg-[#F5F0E6] hover:text-[#302720]'
             }`}
           >
             {label}
@@ -274,39 +274,39 @@ export const ClientPortalPage: React.FC = () => {
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="sf-card p-5">
-              <p className="text-xs text-[#525252] font-medium">Awaiting Your Approval</p>
-              <p className="text-2xl font-semibold text-[#171717] mt-2">{pendingApprovals.length}</p>
+              <p className="text-xs text-[#81766B] font-medium">Awaiting Your Approval</p>
+              <p className="text-2xl font-semibold text-[#302720] mt-2">{pendingApprovals.length}</p>
               <button
                 type="button"
                 onClick={() => setTab('approvals')}
-                className="text-[11px] font-medium text-[#171717] underline mt-2"
+                className="text-[11px] font-medium text-[#302720] underline mt-2"
               >
                 Review requests
               </button>
             </div>
             <div className="sf-card p-5">
-              <p className="text-xs text-[#525252] font-medium">Approved & Scheduled</p>
-              <p className="text-2xl font-semibold text-[#171717] mt-2">
+              <p className="text-xs text-[#81766B] font-medium">Approved & Scheduled</p>
+              <p className="text-2xl font-semibold text-[#302720] mt-2">
                 {companyPosts.filter((p) => ['approved', 'ready_to_publish', 'scheduled'].includes(p.status)).length}
               </p>
-              <p className="text-[11px] text-[#737373] mt-2">Queued in your content calendar</p>
+              <p className="text-[11px] text-[#81766B] mt-2">Queued in your content calendar</p>
             </div>
             <div className="sf-card p-5">
-              <p className="text-xs text-[#525252] font-medium">Published Posts</p>
-              <p className="text-2xl font-semibold text-[#171717] mt-2">
+              <p className="text-xs text-[#81766B] font-medium">Published Posts</p>
+              <p className="text-2xl font-semibold text-[#302720] mt-2">
                 {companyPosts.filter((p) => p.status === 'published').length}
               </p>
-              <p className="text-[11px] text-[#737373] mt-2">Live across connected channels</p>
+              <p className="text-[11px] text-[#81766B] mt-2">Live across connected channels</p>
             </div>
             <div className="sf-card p-5">
-              <p className="text-xs text-[#525252] font-medium">Unread Notifications</p>
-              <p className="text-2xl font-semibold text-[#171717] mt-2">
+              <p className="text-xs text-[#81766B] font-medium">Unread Notifications</p>
+              <p className="text-2xl font-semibold text-[#302720] mt-2">
                 {notifications.filter((n) => !n.read).length}
               </p>
               <button
                 type="button"
                 onClick={() => navigate('notifications')}
-                className="text-[11px] font-medium text-[#171717] underline mt-2"
+                className="text-[11px] font-medium text-[#302720] underline mt-2"
               >
                 Open notifications
               </button>
@@ -320,25 +320,25 @@ export const ClientPortalPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTab('approvals')}
-                  className="text-xs font-medium text-[#171717] underline"
+                  className="text-xs font-medium text-[#302720] underline"
                 >
                   View all
                 </button>
               </div>
               {pendingApprovals.length === 0 ? (
-                <p className="text-xs text-[#525252]">No posts are waiting on your review right now.</p>
+                <p className="text-xs text-[#81766B]">No posts are waiting on your review right now.</p>
               ) : (
                 <div className="space-y-3">
                   {pendingApprovals.slice(0, 4).map((post) => (
                     <div
                       key={post.id}
-                      className="p-3.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] flex items-center justify-between gap-3"
+                      className="p-3.5 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-[#171717] truncate">
+                        <p className="text-xs font-semibold text-[#302720] truncate">
                           {post.title || post.caption.slice(0, 45)}
                         </p>
-                        <p className="text-[11px] text-[#525252] mt-0.5 truncate">{post.caption}</p>
+                        <p className="text-[11px] text-[#81766B] mt-0.5 truncate">{post.caption}</p>
                       </div>
                       <button
                         type="button"
@@ -357,23 +357,23 @@ export const ClientPortalPage: React.FC = () => {
               <div className="flex items-center justify-between">
                 <h3 className="sf-section-title">Brand Profile & Guidelines</h3>
               </div>
-              <p className="text-xs text-[#525252] leading-relaxed">
+              <p className="text-xs text-[#81766B] leading-relaxed">
                 {company.brand_guidelines || company.description || 'Your workspace brand guidelines are synced with your agency team.'}
               </p>
               <div className="flex flex-wrap gap-2">
                 {(company.brand_colors ?? []).map((hex) => (
                   <span
                     key={hex}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#E5E5E5] bg-[#FFFFFF] text-[11px] text-[#171717]"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#D8CCBB] bg-[#FFFDF7] text-[11px] text-[#302720]"
                   >
-                    <span className="w-3 h-3 rounded-sm border border-[#E5E5E5]" style={{ backgroundColor: hex }} />
+                    <span className="w-3 h-3 rounded-sm border border-[#D8CCBB]" style={{ backgroundColor: hex }} />
                     {hex}
                   </span>
                 ))}
                 {(company.brand_fonts ?? []).map((f) => (
                   <span
                     key={f}
-                    className="px-2.5 py-1 rounded-md border border-[#E5E5E5] bg-[#FAFAFA] text-[11px] text-[#525252]"
+                    className="px-2.5 py-1 rounded-md border border-[#D8CCBB] bg-[#EAE1D2] text-[11px] text-[#81766B]"
                   >
                     Font: {f}
                   </span>
@@ -399,7 +399,7 @@ export const ClientPortalPage: React.FC = () => {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="text-sm font-semibold text-[#171717]">
+                      <h4 className="text-sm font-semibold text-[#302720]">
                         {post.title || 'Scheduled Post'}
                       </h4>
                       <PostStatusBadge status={post.status} />
@@ -407,9 +407,9 @@ export const ClientPortalPage: React.FC = () => {
                         <Badge variant="neutral">{post.content_format.replace('_', ' ')}</Badge>
                       )}
                     </div>
-                    <p className="text-xs text-[#525252] mt-1 whitespace-pre-line">{post.caption}</p>
+                    <p className="text-xs text-[#81766B] mt-1 whitespace-pre-line">{post.caption}</p>
                     {post.hashtags.length > 0 && (
-                      <p className="text-[11px] text-[#737373] mt-1">{post.hashtags.join(' ')}</p>
+                      <p className="text-[11px] text-[#81766B] mt-1">{post.hashtags.join(' ')}</p>
                     )}
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -426,28 +426,28 @@ export const ClientPortalPage: React.FC = () => {
                         key={idx}
                         src={url}
                         alt="Creative preview"
-                        className="w-24 h-24 rounded-lg object-cover border border-[#E5E5E5]"
+                        className="w-24 h-24 rounded-lg object-cover border border-[#D8CCBB]"
                       />
                     ))}
                   </div>
                 )}
 
                 {post.approval_history && post.approval_history.length > 0 && (
-                  <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] space-y-1">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-[#737373]">
+                  <div className="p-3 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] space-y-1">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-[#81766B]">
                       Decision History
                     </p>
                     {post.approval_history.slice(-3).map((item) => (
-                      <p key={item.id} className="text-[11px] text-[#525252]">
-                        <strong className="text-[#171717]">{item.actor_name}</strong> ({item.action.replace(/_/g, ' ')})
+                      <p key={item.id} className="text-[11px] text-[#81766B]">
+                        <strong className="text-[#302720]">{item.actor_name}</strong> ({item.action.replace(/_/g, ' ')})
                         {item.comment ? `: "${item.comment}"` : ''} • {new Date(item.created_at).toLocaleString()}
                       </p>
                     ))}
                   </div>
                 )}
 
-                <div className="pt-2 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] text-[#737373]">
+                <div className="pt-2 border-t border-[#D8CCBB] flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] text-[#81766B]">
                     {post.scheduled_at
                       ? `Target publish: ${new Date(post.scheduled_at).toLocaleString()}`
                       : 'No target publish time assigned yet'}
@@ -482,7 +482,7 @@ export const ClientPortalPage: React.FC = () => {
             <tbody>
               {scheduledAndPublished.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="text-center text-xs text-[#525252] py-8">
+                  <td colSpan={5} className="text-center text-xs text-[#81766B] py-8">
                     No approved or scheduled content yet.
                   </td>
                 </tr>
@@ -490,8 +490,8 @@ export const ClientPortalPage: React.FC = () => {
                 scheduledAndPublished.map((post) => (
                   <tr key={post.id}>
                     <td>
-                      <p className="font-medium text-[#171717]">{post.title || post.caption.slice(0, 42)}</p>
-                      <p className="text-[11px] text-[#525252] truncate max-w-md">{post.caption}</p>
+                      <p className="font-medium text-[#302720]">{post.title || post.caption.slice(0, 42)}</p>
+                      <p className="text-[11px] text-[#81766B] truncate max-w-md">{post.caption}</p>
                     </td>
                     <td>
                       <div className="flex flex-wrap gap-1">
@@ -500,7 +500,7 @@ export const ClientPortalPage: React.FC = () => {
                         ))}
                       </div>
                     </td>
-                    <td className="text-xs text-[#525252]">
+                    <td className="text-xs text-[#81766B]">
                       {post.scheduled_at ? new Date(post.scheduled_at).toLocaleString() : '—'}
                     </td>
                     <td>
@@ -529,7 +529,7 @@ export const ClientPortalPage: React.FC = () => {
           <div className="sf-card p-5 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="sf-section-title">Client Brand Assets & Documents</h3>
-              <p className="text-xs text-[#525252] mt-0.5">
+              <p className="text-xs text-[#81766B] mt-0.5">
                 Upload logos, brand kits, banners, videos, or reference documents directly for your team.
               </p>
             </div>
@@ -555,13 +555,13 @@ export const ClientPortalPage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {companyAssets.map((asset) => (
                 <div key={asset.id} className="sf-card p-4 space-y-3">
-                  <div className="aspect-video rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] overflow-hidden flex items-center justify-center">
+                  <div className="aspect-video rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] overflow-hidden flex items-center justify-center">
                     {asset.media_type === 'video' || asset.media_type === 'reel' ? (
                       <video src={asset.file_url} controls className="w-full h-full object-cover" />
                     ) : asset.media_type === 'document' ? (
                       <div className="text-center p-4">
-                        <FileText className="w-8 h-8 text-[#525252] mx-auto" />
-                        <p className="text-xs text-[#525252] mt-1 truncate max-w-[180px]">{asset.name}</p>
+                        <FileText className="w-8 h-8 text-[#81766B] mx-auto" />
+                        <p className="text-xs text-[#81766B] mt-1 truncate max-w-[180px]">{asset.name}</p>
                       </div>
                     ) : (
                       <img src={asset.file_url} alt={asset.name} className="w-full h-full object-cover" />
@@ -569,8 +569,8 @@ export const ClientPortalPage: React.FC = () => {
                   </div>
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-xs font-medium text-[#171717] truncate">{asset.name}</p>
-                      <p className="text-[11px] text-[#737373] capitalize">{asset.media_type}</p>
+                      <p className="text-xs font-medium text-[#302720] truncate">{asset.name}</p>
+                      <p className="text-[11px] text-[#81766B] capitalize">{asset.media_type}</p>
                     </div>
                     <a
                       href={asset.file_url}
@@ -595,7 +595,7 @@ export const ClientPortalPage: React.FC = () => {
           <div className="sf-card p-5 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="sf-section-title">Monthly Performance & Operations Reports</h3>
-              <p className="text-xs text-[#525252] mt-0.5">
+              <p className="text-xs text-[#81766B] mt-0.5">
                 Download summary reports shared with {company.name}.
               </p>
             </div>
@@ -638,8 +638,8 @@ export const ClientPortalPage: React.FC = () => {
                 <div key={rep.id} className="sf-card p-5 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h4 className="text-sm font-semibold text-[#171717]">{rep.title}</h4>
-                      <p className="text-[11px] text-[#525252] mt-0.5">
+                      <h4 className="text-sm font-semibold text-[#302720]">{rep.title}</h4>
+                      <p className="text-[11px] text-[#81766B] mt-0.5">
                         Period: {rep.period_start} to {rep.period_end}
                       </p>
                     </div>
@@ -651,18 +651,18 @@ export const ClientPortalPage: React.FC = () => {
                           : 'Demonstration Summary'}
                     </Badge>
                   </div>
-                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#E5E5E5] text-xs">
+                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#D8CCBB] text-xs">
                     <div>
-                      <p className="text-[#737373]">Published</p>
-                      <p className="font-semibold text-[#171717]">{rep.summary_json.published_posts}</p>
+                      <p className="text-[#81766B]">Published</p>
+                      <p className="font-semibold text-[#302720]">{rep.summary_json.published_posts}</p>
                     </div>
                     <div>
-                      <p className="text-[#737373]">Approved</p>
-                      <p className="font-semibold text-[#171717]">{rep.summary_json.approved_posts}</p>
+                      <p className="text-[#81766B]">Approved</p>
+                      <p className="font-semibold text-[#302720]">{rep.summary_json.approved_posts}</p>
                     </div>
                     <div>
-                      <p className="text-[#737373]">Tasks Done</p>
-                      <p className="font-semibold text-[#171717]">{rep.summary_json.completed_tasks}</p>
+                      <p className="text-[#81766B]">Tasks Done</p>
+                      <p className="font-semibold text-[#302720]">{rep.summary_json.completed_tasks}</p>
                     </div>
                   </div>
                 </div>
@@ -677,7 +677,7 @@ export const ClientPortalPage: React.FC = () => {
         <div className="sf-card p-6 space-y-4">
           <div>
             <h3 className="sf-section-title">Client & Team Communication</h3>
-            <p className="text-xs text-[#525252] mt-0.5">
+            <p className="text-xs text-[#81766B] mt-0.5">
               Direct communication thread with your assigned agency team for {company.name}.
             </p>
           </div>
@@ -696,17 +696,17 @@ export const ClientPortalPage: React.FC = () => {
           </form>
           <div className="space-y-2.5">
             {companyComms.length === 0 ? (
-              <p className="text-xs text-[#525252]">No messages yet.</p>
+              <p className="text-xs text-[#81766B]">No messages yet.</p>
             ) : (
               companyComms.map((item) => (
-                <div key={item.id} className="p-3.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
+                <div key={item.id} className="p-3.5 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB]">
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-semibold text-[#171717]">
-                      {item.author_name} • <span className="font-normal text-[#525252] capitalize">{item.author_role}</span>
+                    <span className="font-semibold text-[#302720]">
+                      {item.author_name} • <span className="font-normal text-[#81766B] capitalize">{item.author_role}</span>
                     </span>
-                    <span className="text-[#737373]">{new Date(item.created_at).toLocaleString()}</span>
+                    <span className="text-[#81766B]">{new Date(item.created_at).toLocaleString()}</span>
                   </div>
-                  <p className="text-xs text-[#171717] mt-1">{item.message}</p>
+                  <p className="text-xs text-[#302720] mt-1">{item.message}</p>
                 </div>
               ))
             )}
@@ -730,19 +730,19 @@ export const ClientPortalPage: React.FC = () => {
             <tbody>
               {companyInvoices.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="text-center text-xs text-[#525252] py-8">
+                  <td colSpan={5} className="text-center text-xs text-[#81766B] py-8">
                     No invoices linked to your account.
                   </td>
                 </tr>
               ) : (
                 companyInvoices.map((inv) => (
                   <tr key={inv.id}>
-                    <td className="font-medium text-[#171717]">{inv.invoice_number}</td>
-                    <td className="text-xs text-[#525252]">{inv.notes || 'Retainer'}</td>
-                    <td className="font-medium text-[#171717]">
+                    <td className="font-medium text-[#302720]">{inv.invoice_number}</td>
+                    <td className="text-xs text-[#81766B]">{inv.notes || 'Retainer'}</td>
+                    <td className="font-medium text-[#302720]">
                       {formatCurrency(inv.amount, inv.currency)}
                     </td>
-                    <td className="text-xs text-[#525252]">{inv.due_date}</td>
+                    <td className="text-xs text-[#81766B]">{inv.due_date}</td>
                     <td>
                       <Badge
                         variant={
@@ -784,28 +784,28 @@ export const ClientPortalPage: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {previewPost.media_urls.map((url, idx) =>
                   previewPost.media_type === 'video' || previewPost.media_type === 'reel' ? (
-                    <video key={idx} src={url} controls className="w-full rounded-lg border border-[#E5E5E5]" />
+                    <video key={idx} src={url} controls className="w-full rounded-lg border border-[#D8CCBB]" />
                   ) : (
                     <img
                       key={idx}
                       src={url}
                       alt="Post attachment"
-                      className="w-full rounded-lg border border-[#E5E5E5] object-cover max-h-60"
+                      className="w-full rounded-lg border border-[#D8CCBB] object-cover max-h-60"
                     />
                   )
                 )}
               </div>
             )}
 
-            <div className="p-4 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
-              <p className="text-xs text-[#171717] whitespace-pre-line">{previewPost.caption}</p>
+            <div className="p-4 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] space-y-2">
+              <p className="text-xs text-[#302720] whitespace-pre-line">{previewPost.caption}</p>
               {previewPost.hashtags.length > 0 && (
-                <p className="text-xs text-[#525252]">{previewPost.hashtags.join(' ')}</p>
+                <p className="text-xs text-[#81766B]">{previewPost.hashtags.join(' ')}</p>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1.5">
+              <label className="block text-xs font-medium text-[#302720] mb-1.5">
                 <MessageSquare className="w-3.5 h-3.5 inline mr-1" />
                 Client Approval Comment or Revision Feedback
               </label>
@@ -818,7 +818,7 @@ export const ClientPortalPage: React.FC = () => {
               />
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#D8CCBB]">
               <button
                 type="button"
                 onClick={() => handleApprovalDecision(previewPost.id, 'rejected')}

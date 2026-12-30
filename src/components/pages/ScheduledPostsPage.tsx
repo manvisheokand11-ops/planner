@@ -109,7 +109,7 @@ export const ScheduledPostsPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="sf-page-title">Scheduled Posts & Publishing Queue</h2>
-          <p className="text-xs text-[#525252] mt-1">
+          <p className="text-xs text-[#81766B] mt-1">
             Timezone-aware queue with idempotency protection, retries, and official API publishing logs.
           </p>
         </div>
@@ -149,8 +149,8 @@ export const ScheduledPostsPage: React.FC = () => {
               onClick={() => setViewTab(id)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 viewTab === id
-                  ? 'bg-[#171717] text-[#FFFFFF]'
-                  : 'bg-[#FFFFFF] border border-[#E5E5E5] text-[#525252] hover:bg-[#F5F5F5]'
+                  ? 'bg-[#49372F] text-[#FFFDF7]'
+                  : 'bg-[#FFFDF7] border border-[#D8CCBB] text-[#81766B] hover:bg-[#F5F0E6]'
               }`}
             >
               {label}
@@ -210,20 +210,20 @@ export const ScheduledPostsPage: React.FC = () => {
                               <img
                                 src={post.media_urls[0]}
                                 alt=""
-                                className="w-10 h-10 rounded-lg object-cover border border-[#E5E5E5] shrink-0"
+                                className="w-10 h-10 rounded-lg object-cover border border-[#D8CCBB] shrink-0"
                               />
                             ) : (
-                              <div className="w-10 h-10 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] shrink-0" />
+                              <div className="w-10 h-10 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] shrink-0" />
                             )}
                             <div className="min-w-0">
-                              <p className="font-medium text-[#171717] truncate">
+                              <p className="font-medium text-[#302720] truncate">
                                 {post.title || post.caption.slice(0, 42)}
                               </p>
-                              <p className="text-[11px] text-[#525252] line-clamp-1">{post.caption}</p>
+                              <p className="text-[11px] text-[#81766B] line-clamp-1">{post.caption}</p>
                             </div>
                           </div>
                         </td>
-                        <td className="text-xs text-[#525252]">{client?.name || 'Agency'}</td>
+                        <td className="text-xs text-[#81766B]">{client?.name || 'Agency'}</td>
                         <td>
                           <div className="flex flex-wrap gap-1">
                             {post.platforms.map((pl) => (
@@ -231,12 +231,12 @@ export const ScheduledPostsPage: React.FC = () => {
                             ))}
                           </div>
                         </td>
-                        <td className="text-xs text-[#525252] whitespace-nowrap">
+                        <td className="text-xs text-[#81766B] whitespace-nowrap">
                           {post.scheduled_at ? (
                             <div>
                               <p>{new Date(post.scheduled_at).toLocaleString()}</p>
                               {post.timezone && (
-                                <p className="text-[10px] text-[#737373]">{post.timezone}</p>
+                                <p className="text-[10px] text-[#81766B]">{post.timezone}</p>
                               )}
                             </div>
                           ) : (
@@ -251,7 +251,7 @@ export const ScheduledPostsPage: React.FC = () => {
                                 href={post.published_url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-[10px] text-[#171717] underline inline-flex items-center gap-1"
+                                className="text-[10px] text-[#302720] underline inline-flex items-center gap-1"
                               >
                                 <ExternalLink className="w-3 h-3" />
                                 <span>Live URL</span>
@@ -266,7 +266,7 @@ export const ScheduledPostsPage: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => openReschedule(post)}
-                                  className="p-1.5 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#F5F5F5]"
+                                  className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#F5F0E6]"
                                   title="Reschedule"
                                 >
                                   <Clock className="w-3.5 h-3.5" />
@@ -293,21 +293,21 @@ export const ScheduledPostsPage: React.FC = () => {
                                     requires_client_approval: post.requires_client_approval,
                                   })
                                 }
-                                className="p-1.5 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#F5F5F5]"
+                                className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#F5F0E6]"
                                 title="Edit"
                               >
                                 <Edit3 className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 onClick={() => duplicatePost(post.id)}
-                                className="p-1.5 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#F5F5F5]"
+                                className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#F5F0E6]"
                                 title="Duplicate as draft"
                               >
                                 <Copy className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 onClick={() => deletePost(post.id)}
-                                className="p-1.5 rounded-lg text-[#525252] hover:text-[#991B1B] hover:bg-[#F5ECEC]"
+                                className="p-1.5 rounded-lg text-[#81766B] hover:text-[#9E4738] hover:bg-[#F5E4E1]"
                                 title="Delete"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -328,7 +328,7 @@ export const ScheduledPostsPage: React.FC = () => {
       {viewTab === 'queue' && (
         <div className="sf-card overflow-hidden">
           {publishingJobs.length === 0 ? (
-            <div className="p-8 text-center text-xs text-[#525252]">
+            <div className="p-8 text-center text-xs text-[#81766B]">
               No jobs queued yet. Queue an approved post to enqueue timezone-aware auto-publishing.
             </div>
           ) : (
@@ -349,20 +349,20 @@ export const ScheduledPostsPage: React.FC = () => {
                   return (
                     <tr key={job.id}>
                       <td>
-                        <p className="font-medium text-[#171717]">
+                        <p className="font-medium text-[#302720]">
                           {post?.title || post?.caption.slice(0, 42) || 'Post'}
                         </p>
                         {job.error_message && (
-                          <p className="text-[11px] text-[#991B1B] mt-0.5">{job.error_message}</p>
+                          <p className="text-[11px] text-[#9E4738] mt-0.5">{job.error_message}</p>
                         )}
                       </td>
-                      <td className="text-xs text-[#525252]">
+                      <td className="text-xs text-[#81766B]">
                         {new Date(job.scheduled_for).toLocaleString()} ({job.timezone})
                       </td>
-                      <td className="text-[11px] font-mono text-[#737373] truncate max-w-[160px]">
+                      <td className="text-[11px] font-mono text-[#81766B] truncate max-w-[160px]">
                         {job.idempotency_key}
                       </td>
-                      <td className="text-xs text-[#525252]">{job.attempts}</td>
+                      <td className="text-xs text-[#81766B]">{job.attempts}</td>
                       <td>
                         <Badge
                           variant={
@@ -391,7 +391,7 @@ export const ScheduledPostsPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => cancelPublishingJob(job.id)}
-                            className="sf-btn-secondary px-2.5 py-1 text-[11px] text-[#991B1B]"
+                            className="sf-btn-secondary px-2.5 py-1 text-[11px] text-[#9E4738]"
                           >
                             <XCircle className="w-3 h-3" />
                             <span>Cancel</span>
@@ -411,7 +411,7 @@ export const ScheduledPostsPage: React.FC = () => {
       {viewTab === 'logs' && (
         <div className="sf-card overflow-hidden">
           {apiErrorLogs.filter((l) => l.action === 'publish').length === 0 ? (
-            <div className="p-8 text-center text-xs text-[#525252]">
+            <div className="p-8 text-center text-xs text-[#81766B]">
               No publishing API events recorded yet.
             </div>
           ) : (
@@ -429,7 +429,7 @@ export const ScheduledPostsPage: React.FC = () => {
                   .filter((l) => l.action === 'publish')
                   .map((log) => (
                     <tr key={log.id}>
-                      <td className="capitalize font-medium text-[#171717]">{log.platform}</td>
+                      <td className="capitalize font-medium text-[#302720]">{log.platform}</td>
                       <td>
                         <Badge
                           variant={
@@ -443,8 +443,8 @@ export const ScheduledPostsPage: React.FC = () => {
                           {log.status}
                         </Badge>
                       </td>
-                      <td className="text-xs text-[#525252]">{log.message}</td>
-                      <td className="text-xs text-[#737373]">
+                      <td className="text-xs text-[#81766B]">{log.message}</td>
+                      <td className="text-xs text-[#81766B]">
                         {new Date(log.created_at).toLocaleString()}
                       </td>
                     </tr>
@@ -465,7 +465,7 @@ export const ScheduledPostsPage: React.FC = () => {
         <form onSubmit={handleConfirmReschedule} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">New Date</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">New Date</label>
               <input
                 type="date"
                 value={reschedDate}
@@ -474,7 +474,7 @@ export const ScheduledPostsPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">New Time</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">New Time</label>
               <input
                 type="time"
                 value={reschedTime}

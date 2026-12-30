@@ -56,7 +56,7 @@ export function buildBrandProfileForCompany(
     content_focus: c.content_focus ?? [],
     target_audience: c.target_audience || '',
     preferred_tone: c.brand_voice || 'Professional, trustworthy, and clear',
-    brand_colors: c.brand_colors ?? ['#171717', '#F5F5F5', '#737373'],
+    brand_colors: c.brand_colors ?? ['#49372F', '#F5F0E6', '#806451'],
     brand_fonts: c.brand_fonts ?? ['Inter'],
     brand_guidelines: c.brand_guidelines || '',
     ai_system_instructions: `Act as a senior social media strategist for ${c.name} (${c.industry}${

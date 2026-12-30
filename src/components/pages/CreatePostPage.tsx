@@ -328,7 +328,7 @@ export const CreatePostPage: React.FC = () => {
                   </h2>
                   {editingPost && <PostStatusBadge status={editingPost.status} />}
                 </div>
-                <p className="text-xs text-[#525252] mt-1">
+                <p className="text-xs text-[#81766B] mt-1">
                   Compose multi-channel content, attach creatives, and route through approvals.
                 </p>
               </div>
@@ -390,16 +390,16 @@ export const CreatePostPage: React.FC = () => {
             </div>
 
             {editingPost?.client_feedback && (
-              <div className="p-3.5 rounded-lg bg-[#F4F2ED] border border-[#DDD8CE] text-xs text-[#44403C]">
+              <div className="p-3.5 rounded-lg bg-[#F3E4DB] border border-[#DFC4B6] text-xs text-[#7D4E38]">
                 <p className="font-semibold text-[11px] uppercase tracking-wider mb-0.5">Client Feedback</p>
                 <p>{editingPost.client_feedback}</p>
               </div>
             )}
 
             {validationErrors.length > 0 && (
-              <div className="p-3.5 rounded-xl bg-[#F5ECEC] border border-[#E5D0D0] space-y-1">
+              <div className="p-3.5 rounded-xl bg-[#F5E4E1] border border-[#DFBFB9] space-y-1">
                 {validationErrors.map((err) => (
-                  <p key={err} className="text-xs text-[#991B1B] flex items-center gap-1.5">
+                  <p key={err} className="text-xs text-[#9E4738] flex items-center gap-1.5">
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                     <span>{err}</span>
                   </p>
@@ -410,7 +410,7 @@ export const CreatePostPage: React.FC = () => {
             {/* Company, Campaign, Format, Assignee */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-medium text-[#171717] mb-1">Company Workspace</label>
+                <label className="block text-xs font-medium text-[#302720] mb-1">Company Workspace</label>
                 <select
                   value={clientId}
                   onChange={(e) => {
@@ -427,7 +427,7 @@ export const CreatePostPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#171717] mb-1">Campaign (Optional)</label>
+                <label className="block text-xs font-medium text-[#302720] mb-1">Campaign (Optional)</label>
                 <select
                   value={campaignId}
                   onChange={(e) => setCampaignId(e.target.value)}
@@ -444,7 +444,7 @@ export const CreatePostPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#171717] mb-1">Post Title</label>
+                <label className="block text-xs font-medium text-[#302720] mb-1">Post Title</label>
                 <input
                   type="text"
                   value={title}
@@ -455,7 +455,7 @@ export const CreatePostPage: React.FC = () => {
               </div>
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-xs font-medium text-[#171717] mb-1">Content Format</label>
+                  <label className="block text-xs font-medium text-[#302720] mb-1">Content Format</label>
                   <select
                     value={contentFormat}
                     onChange={(e) => setContentFormat(e.target.value as ContentFormat)}
@@ -469,7 +469,7 @@ export const CreatePostPage: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#171717] mb-1">Assigned Member</label>
+                  <label className="block text-xs font-medium text-[#302720] mb-1">Assigned Member</label>
                   <select
                     value={assignedTo}
                     onChange={(e) => setAssignedTo(e.target.value)}
@@ -490,7 +490,7 @@ export const CreatePostPage: React.FC = () => {
 
             {/* Platform Selector */}
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-2">Target Platforms</label>
+              <label className="block text-xs font-medium text-[#302720] mb-2">Target Platforms</label>
               <div className="flex flex-wrap gap-2">
                 {PLATFORM_LIST.map((pl) => {
                   const selected = selectedPlatforms.includes(pl.id);
@@ -501,8 +501,8 @@ export const CreatePostPage: React.FC = () => {
                       onClick={() => togglePlatform(pl.id)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                         selected
-                          ? 'bg-[#171717] border-[#171717] text-[#FFFFFF]'
-                          : 'bg-[#FFFFFF] border-[#E5E5E5] text-[#525252] hover:bg-[#F5F5F5]'
+                          ? 'bg-[#49372F] border-[#49372F] text-[#FFFDF7]'
+                          : 'bg-[#FFFDF7] border-[#D8CCBB] text-[#81766B] hover:bg-[#F5F0E6]'
                       }`}
                     >
                       {pl.label}
@@ -515,7 +515,7 @@ export const CreatePostPage: React.FC = () => {
             {/* Caption Editor */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-medium text-[#171717]">Caption & Copy</label>
+                <label className="text-xs font-medium text-[#302720]">Caption & Copy</label>
                 {savedCaptions.length > 0 && (
                   <select
                     defaultValue=""
@@ -523,7 +523,7 @@ export const CreatePostPage: React.FC = () => {
                       const found = savedCaptions.find((c) => c.id === e.target.value);
                       if (found) setCaption((prev) => (prev ? `${prev}\n\n${found.content}` : found.content));
                     }}
-                    className="text-[11px] text-[#171717] bg-transparent border border-[#E5E5E5] rounded-lg px-2 py-1"
+                    className="text-[11px] text-[#302720] bg-transparent border border-[#D8CCBB] rounded-lg px-2 py-1"
                   >
                     <option value="" disabled>
                       Insert saved caption...
@@ -552,8 +552,8 @@ export const CreatePostPage: React.FC = () => {
                       key={pl}
                       className={`text-[11px] px-2 py-0.5 rounded-md border ${
                         over
-                          ? 'bg-[#F5ECEC] border-[#E5D0D0] text-[#991B1B]'
-                          : 'bg-[#F5F5F5] border-[#E5E5E5] text-[#525252]'
+                          ? 'bg-[#F5E4E1] border-[#DFBFB9] text-[#9E4738]'
+                          : 'bg-[#F5F0E6] border-[#D8CCBB] text-[#81766B]'
                       }`}
                     >
                       {PLATFORMS[pl].shortLabel}: {fullTextLength}/{limit}
@@ -566,8 +566,8 @@ export const CreatePostPage: React.FC = () => {
             {/* Manual Hashtags */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-medium text-[#171717] flex items-center gap-1.5">
-                  <Hash className="w-3.5 h-3.5 text-[#525252]" />
+                <label className="text-xs font-medium text-[#302720] flex items-center gap-1.5">
+                  <Hash className="w-3.5 h-3.5 text-[#81766B]" />
                   <span>Hashtags (manual entry · {parsedHashtags.length})</span>
                 </label>
                 {hashtagCollections.length > 0 && (
@@ -577,7 +577,7 @@ export const CreatePostPage: React.FC = () => {
                       const col = hashtagCollections.find((h) => h.id === e.target.value);
                       if (col) setHashtagText((prev) => `${prev} ${col.hashtags.join(' ')}`.trim());
                     }}
-                    className="text-[11px] text-[#171717] bg-transparent border border-[#E5E5E5] rounded-lg px-2 py-1"
+                    className="text-[11px] text-[#302720] bg-transparent border border-[#D8CCBB] rounded-lg px-2 py-1"
                   >
                     <option value="" disabled>
                       Insert hashtag set...
@@ -602,8 +602,8 @@ export const CreatePostPage: React.FC = () => {
             {/* Multiple Media Attachments */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-medium text-[#171717] flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-[#525252]" />
+                <label className="text-xs font-medium text-[#302720] flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5 text-[#81766B]" />
                   <span>Media Attachments ({mediaUrls.length})</span>
                 </label>
                 {mediaUrls.length > 0 && (
@@ -613,7 +613,7 @@ export const CreatePostPage: React.FC = () => {
                       setMediaUrls([]);
                       setMediaType('text');
                     }}
-                    className="text-xs text-[#991B1B] hover:underline"
+                    className="text-xs text-[#9E4738] hover:underline"
                   >
                     Clear all media
                   </button>
@@ -647,19 +647,19 @@ export const CreatePostPage: React.FC = () => {
                   {mediaUrls.map((url, idx) => (
                     <div
                       key={`${url}-${idx}`}
-                      className="relative w-24 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] overflow-hidden"
+                      className="relative w-24 rounded-lg border border-[#D8CCBB] bg-[#EAE1D2] overflow-hidden"
                     >
                       {mediaType === 'video' || mediaType === 'reel' ? (
                         <video src={url} className="w-full h-16 object-cover" />
                       ) : (
                         <img src={url} alt="" className="w-full h-16 object-cover" />
                       )}
-                      <div className="flex items-center justify-between px-1 py-0.5 bg-[#FFFFFF] border-t border-[#E5E5E5] text-[10px]">
+                      <div className="flex items-center justify-between px-1 py-0.5 bg-[#FFFDF7] border-t border-[#D8CCBB] text-[10px]">
                         <button
                           type="button"
                           onClick={() => moveMedia(idx, -1)}
                           disabled={idx === 0}
-                          className="text-[#525252] disabled:opacity-30"
+                          className="text-[#81766B] disabled:opacity-30"
                         >
                           ←
                         </button>
@@ -667,14 +667,14 @@ export const CreatePostPage: React.FC = () => {
                           type="button"
                           onClick={() => moveMedia(idx, 1)}
                           disabled={idx === mediaUrls.length - 1}
-                          className="text-[#525252] disabled:opacity-30"
+                          className="text-[#81766B] disabled:opacity-30"
                         >
                           →
                         </button>
                         <button
                           type="button"
                           onClick={() => removeMediaAt(idx)}
-                          className="text-[#991B1B]"
+                          className="text-[#9E4738]"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -688,7 +688,7 @@ export const CreatePostPage: React.FC = () => {
             {/* First Comment & Internal Notes */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-medium text-[#171717] mb-1">First Comment</label>
+                <label className="block text-xs font-medium text-[#302720] mb-1">First Comment</label>
                 <input
                   type="text"
                   value={firstComment}
@@ -698,7 +698,7 @@ export const CreatePostPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#171717] mb-1">Internal Team Notes</label>
+                <label className="block text-xs font-medium text-[#302720] mb-1">Internal Team Notes</label>
                 <input
                   type="text"
                   value={internalNotes}
@@ -710,9 +710,9 @@ export const CreatePostPage: React.FC = () => {
             </div>
 
             {/* Schedule Date, Time, Timezone & Approval Gate */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2 border-t border-[#E5E5E5]">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2 border-t border-[#D8CCBB]">
               <div>
-                <label className="block text-xs font-medium text-[#171717] mb-1">Schedule Date</label>
+                <label className="block text-xs font-medium text-[#302720] mb-1">Schedule Date</label>
                 <input
                   type="date"
                   value={scheduleDate}
@@ -721,7 +721,7 @@ export const CreatePostPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#171717] mb-1">Schedule Time</label>
+                <label className="block text-xs font-medium text-[#302720] mb-1">Schedule Time</label>
                 <input
                   type="time"
                   value={scheduleTime}
@@ -730,7 +730,7 @@ export const CreatePostPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#171717] mb-1">Timezone</label>
+                <label className="block text-xs font-medium text-[#302720] mb-1">Timezone</label>
                 <select
                   value={timezone}
                   onChange={(e) => setTimezone(e.target.value)}
@@ -745,7 +745,7 @@ export const CreatePostPage: React.FC = () => {
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-xs text-[#171717] cursor-pointer">
+            <label className="flex items-center gap-2 text-xs text-[#302720] cursor-pointer">
               <input
                 type="checkbox"
                 checked={requiresClientApproval}
@@ -755,7 +755,7 @@ export const CreatePostPage: React.FC = () => {
             </label>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#D8CCBB]">
               <button
                 type="button"
                 disabled={saving}
@@ -806,15 +806,15 @@ export const CreatePostPage: React.FC = () => {
         <div className="xl:col-span-5 space-y-4">
           <div className="sf-card p-6">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <h3 className="text-sm font-semibold text-[#171717]">Live Channel Preview</h3>
-              <div className="flex flex-wrap rounded-lg bg-[#FAFAFA] p-1 border border-[#E5E5E5] gap-0.5">
+              <h3 className="text-sm font-semibold text-[#302720]">Live Channel Preview</h3>
+              <div className="flex flex-wrap rounded-lg bg-[#EAE1D2] p-1 border border-[#D8CCBB] gap-0.5">
                 {PLATFORM_LIST.map((pl) => (
                   <button
                     key={pl.id}
                     type="button"
                     onClick={() => setPreviewTab(pl.id)}
                     className={`px-2 py-1 rounded-md text-[11px] font-medium transition-colors ${
-                      previewTab === pl.id ? 'bg-[#171717] text-[#FFFFFF]' : 'text-[#525252]'
+                      previewTab === pl.id ? 'bg-[#49372F] text-[#FFFDF7]' : 'text-[#81766B]'
                     }`}
                   >
                     {pl.shortLabel}
@@ -823,15 +823,15 @@ export const CreatePostPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] overflow-hidden">
-              <div className="p-3.5 flex items-center justify-between border-b border-[#E5E5E5]">
+            <div className="rounded-xl border border-[#D8CCBB] bg-[#FFFDF7] overflow-hidden">
+              <div className="p-3.5 flex items-center justify-between border-b border-[#D8CCBB]">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-full bg-[#EEEEEE] text-[#171717] flex items-center justify-center text-xs font-semibold">
+                  <div className="w-8 h-8 rounded-full bg-[#EAE1D2] text-[#302720] flex items-center justify-center text-xs font-semibold">
                     {previewBrandName.slice(0, 2).toUpperCase()}
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-[#171717]">{previewBrandName}</p>
-                    <p className="text-[10px] text-[#525252]">
+                    <p className="text-xs font-semibold text-[#302720]">{previewBrandName}</p>
+                    <p className="text-[10px] text-[#81766B]">
                       {previewTab === 'linkedin'
                         ? `${activeClient?.industry || 'Agency'} • Sponsored`
                         : `${previewHandle} • ${contentFormat.replace('_', ' ')}`}
@@ -842,10 +842,10 @@ export const CreatePostPage: React.FC = () => {
               </div>
 
               {previewTab !== 'instagram' && (
-                <div className="p-3.5 text-xs text-[#171717] whitespace-pre-wrap leading-relaxed">
+                <div className="p-3.5 text-xs text-[#302720] whitespace-pre-wrap leading-relaxed">
                   {caption || 'Your post caption preview will appear here as you compose...'}
                   {parsedHashtags.length > 0 && (
-                    <p className="mt-2 text-[#525252]">{parsedHashtags.join(' ')}</p>
+                    <p className="mt-2 text-[#81766B]">{parsedHashtags.join(' ')}</p>
                   )}
                 </div>
               )}
@@ -858,7 +858,7 @@ export const CreatePostPage: React.FC = () => {
                     <img src={currentMedia} alt="" className="w-full max-h-72 object-cover" />
                   )}
                   {mediaUrls.length > 1 && (
-                    <div className="absolute bottom-2 right-2 flex items-center gap-1 bg-[#171717]/80 text-[#FFFFFF] px-2 py-1 rounded-md text-[10px]">
+                    <div className="absolute bottom-2 right-2 flex items-center gap-1 bg-[#49372F]/80 text-[#FFFDF7] px-2 py-1 rounded-md text-[10px]">
                       <button
                         type="button"
                         onClick={() => setPreviewSlideIdx((i) => Math.max(0, i - 1))}
@@ -878,13 +878,13 @@ export const CreatePostPage: React.FC = () => {
                   )}
                 </div>
               ) : (
-                <div className="h-48 bg-[#FAFAFA] flex flex-col items-center justify-center text-[#737373] border-y border-[#E5E5E5]">
+                <div className="h-48 bg-[#EAE1D2] flex flex-col items-center justify-center text-[#81766B] border-y border-[#D8CCBB]">
                   <ImageIcon className="w-6 h-6 mb-1" />
                   <span className="text-xs">No visual attached yet</span>
                 </div>
               )}
 
-              <div className="px-3.5 py-2.5 border-t border-[#E5E5E5] flex items-center justify-between text-[#525252]">
+              <div className="px-3.5 py-2.5 border-t border-[#D8CCBB] flex items-center justify-between text-[#81766B]">
                 {previewTab === 'instagram' || previewTab === 'tiktok' ? (
                   <>
                     <div className="flex items-center gap-3.5">
@@ -904,20 +904,20 @@ export const CreatePostPage: React.FC = () => {
               </div>
 
               {previewTab === 'instagram' && (
-                <div className="px-3.5 pb-3.5 text-xs text-[#171717] space-y-1.5">
+                <div className="px-3.5 pb-3.5 text-xs text-[#302720] space-y-1.5">
                   <p className="whitespace-pre-wrap leading-relaxed">
                     <span className="font-semibold mr-1.5">{previewHandle}</span>
                     {caption || 'Your Instagram caption preview appears here...'}
                   </p>
                   {parsedHashtags.length > 0 && (
-                    <p className="text-[#525252]">{parsedHashtags.join(' ')}</p>
+                    <p className="text-[#81766B]">{parsedHashtags.join(' ')}</p>
                   )}
                 </div>
               )}
 
               {firstComment && (
-                <div className="px-3.5 py-2.5 bg-[#FAFAFA] border-t border-[#E5E5E5] text-[11px] text-[#525252]">
-                  <span className="font-semibold text-[#171717]">First Comment: </span>
+                <div className="px-3.5 py-2.5 bg-[#EAE1D2] border-t border-[#D8CCBB] text-[11px] text-[#81766B]">
+                  <span className="font-semibold text-[#302720]">First Comment: </span>
                   {firstComment}
                 </div>
               )}
@@ -947,8 +947,8 @@ export const CreatePostPage: React.FC = () => {
                   setMediaType(next.length > 1 ? 'carousel' : asset.media_type);
                   setLibraryModalOpen(false);
                 }}
-                className={`rounded-xl border overflow-hidden text-left bg-[#FFFFFF] ${
-                  added ? 'border-[#171717] opacity-60' : 'border-[#E5E5E5] hover:border-[#171717]'
+                className={`rounded-xl border overflow-hidden text-left bg-[#FFFDF7] ${
+                  added ? 'border-[#49372F] opacity-60' : 'border-[#D8CCBB] hover:border-[#49372F]'
                 }`}
               >
                 {asset.media_type === 'video' || asset.media_type === 'reel' ? (
@@ -956,7 +956,7 @@ export const CreatePostPage: React.FC = () => {
                 ) : (
                   <img src={asset.file_url} alt={asset.name} className="w-full h-28 object-cover" />
                 )}
-                <p className="p-2 text-[11px] text-[#171717] truncate">
+                <p className="p-2 text-[11px] text-[#302720] truncate">
                   {asset.name} {added ? '(Attached)' : ''}
                 </p>
               </button>
@@ -969,7 +969,7 @@ export const CreatePostPage: React.FC = () => {
       <Modal open={templateModalOpen} onClose={() => setTemplateModalOpen(false)} title="Save Reusable Post Template">
         <form onSubmit={handleSaveAsTemplate} className="space-y-3">
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">Template Name *</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1">Template Name *</label>
             <input
               type="text"
               value={templateName}

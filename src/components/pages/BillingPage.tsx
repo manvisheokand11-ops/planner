@@ -140,7 +140,7 @@ export const BillingPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="sf-page-title">Billing & Invoices</h2>
-          <p className="text-xs text-[#525252] mt-1">
+          <p className="text-xs text-[#81766B] mt-1">
             Linked to billable client records with payment history, due reminders, PDF invoices, and CSV exports.
           </p>
         </div>
@@ -173,24 +173,24 @@ export const BillingPage: React.FC = () => {
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="sf-card p-5">
-          <p className="text-xs text-[#525252]">Collected (Paid)</p>
-          <p className="text-2xl font-semibold text-[#2F3E34] mt-1.5">
+          <p className="text-xs text-[#81766B]">Collected (Paid)</p>
+          <p className="text-2xl font-semibold text-[#465740] mt-1.5">
             {totals.currencyLabel === 'Mixed'
               ? `${totals.paid.toLocaleString('en-IN')} Mixed`
               : formatCurrency(totals.paid, totals.currencyLabel)}
           </p>
         </div>
         <div className="sf-card p-5">
-          <p className="text-xs text-[#525252]">Awaiting Payment (Pending)</p>
-          <p className="text-2xl font-semibold text-[#171717] mt-1.5">
+          <p className="text-xs text-[#81766B]">Awaiting Payment (Pending)</p>
+          <p className="text-2xl font-semibold text-[#302720] mt-1.5">
             {totals.currencyLabel === 'Mixed'
               ? `${totals.pending.toLocaleString('en-IN')} Mixed`
               : formatCurrency(totals.pending, totals.currencyLabel)}
           </p>
         </div>
         <div className="sf-card p-5">
-          <p className="text-xs text-[#525252]">Overdue Balance</p>
-          <p className="text-2xl font-semibold text-[#991B1B] mt-1.5">
+          <p className="text-xs text-[#81766B]">Overdue Balance</p>
+          <p className="text-2xl font-semibold text-[#9E4738] mt-1.5">
             {totals.currencyLabel === 'Mixed'
               ? `${totals.overdue.toLocaleString('en-IN')} Mixed`
               : formatCurrency(totals.overdue, totals.currencyLabel)}
@@ -207,8 +207,8 @@ export const BillingPage: React.FC = () => {
             onClick={() => setStatusFilter(st)}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-medium capitalize border transition-colors ${
               statusFilter === st
-                ? 'bg-[#171717] border-[#171717] text-[#FFFFFF]'
-                : 'bg-[#FFFFFF] border-[#E5E5E5] text-[#525252] hover:bg-[#F5F5F5]'
+                ? 'bg-[#49372F] border-[#49372F] text-[#FFFDF7]'
+                : 'bg-[#FFFDF7] border-[#D8CCBB] text-[#81766B] hover:bg-[#F5F0E6]'
             }`}
           >
             {st}
@@ -245,24 +245,24 @@ export const BillingPage: React.FC = () => {
                   const paidSum = (inv.payments ?? []).reduce((s, p) => s + Number(p.amount), 0);
                   return (
                     <tr key={inv.id}>
-                      <td className="font-semibold text-[#171717] whitespace-nowrap">
+                      <td className="font-semibold text-[#302720] whitespace-nowrap">
                         {inv.invoice_number}
                       </td>
-                      <td className="text-[#525252] whitespace-nowrap">
+                      <td className="text-[#81766B] whitespace-nowrap">
                         {comp?.name || 'Client Record'}
                       </td>
-                      <td className="text-[#171717]">
+                      <td className="text-[#302720]">
                         <p>{inv.notes || 'Retainer Invoice'}</p>
                         {paidSum > 0 && (
-                          <p className="text-[10px] text-[#737373]">
+                          <p className="text-[10px] text-[#81766B]">
                             Payments logged: {formatCurrency(paidSum, inv.currency)} ({inv.payments?.length} tx)
                           </p>
                         )}
                       </td>
-                      <td className="font-medium text-[#171717] whitespace-nowrap">
+                      <td className="font-medium text-[#302720] whitespace-nowrap">
                         {formatCurrency(inv.amount, inv.currency)}
                       </td>
-                      <td className="text-xs text-[#525252] whitespace-nowrap">
+                      <td className="text-xs text-[#81766B] whitespace-nowrap">
                         <p>Issued: {inv.issue_date}</p>
                         <p>Due: {inv.due_date}</p>
                       </td>
@@ -275,7 +275,7 @@ export const BillingPage: React.FC = () => {
                           onClick={() =>
                             exportInvoiceToPDF(inv, comp?.name || 'Client', activeWorkspace?.name || 'PLANNER')
                           }
-                          className="p-1.5 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#F5F5F5] inline-flex align-middle"
+                          className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#F5F0E6] inline-flex align-middle"
                           title="Download Invoice PDF"
                         >
                           <Download className="w-3.5 h-3.5" />
@@ -288,7 +288,7 @@ export const BillingPage: React.FC = () => {
                                 setPaymentModalInv(inv);
                                 setPayAmount(inv.amount);
                               }}
-                              className="p-1.5 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#F5F5F5] inline-flex align-middle"
+                              className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#F5F0E6] inline-flex align-middle"
                               title="Payment history & record payment"
                             >
                               <CreditCard className="w-3.5 h-3.5" />
@@ -297,7 +297,7 @@ export const BillingPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => sendInvoiceReminder(inv.id)}
-                                className="p-1.5 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#F5F5F5] inline-flex align-middle"
+                                className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#F5F0E6] inline-flex align-middle"
                                 title="Send payment reminder"
                               >
                                 <Bell className="w-3.5 h-3.5" />
@@ -318,7 +318,7 @@ export const BillingPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => setDeleteTargetId(inv.id)}
-                              className="p-1.5 rounded-lg text-[#525252] hover:text-[#991B1B] hover:bg-[#F5ECEC] inline-flex align-middle"
+                              className="p-1.5 rounded-lg text-[#81766B] hover:text-[#9E4738] hover:bg-[#F5E4E1] inline-flex align-middle"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -339,7 +339,7 @@ export const BillingPage: React.FC = () => {
         <form onSubmit={handleCreate} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Invoice Number</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Invoice Number</label>
               <input
                 type="text"
                 required
@@ -349,7 +349,7 @@ export const BillingPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Billable Client *</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Billable Client *</label>
               <select
                 value={form.company_id}
                 onChange={(e) => setForm({ ...form, company_id: e.target.value })}
@@ -369,7 +369,7 @@ export const BillingPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">Description *</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1">Description *</label>
             <input
               type="text"
               required
@@ -382,7 +382,7 @@ export const BillingPage: React.FC = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Amount</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Amount</label>
               <input
                 type="number"
                 required
@@ -393,7 +393,7 @@ export const BillingPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Currency</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Currency</label>
               <select
                 value={form.currency}
                 onChange={(e) => setForm({ ...form, currency: e.target.value })}
@@ -407,7 +407,7 @@ export const BillingPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Issue Date</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Issue Date</label>
               <input
                 type="date"
                 required
@@ -417,7 +417,7 @@ export const BillingPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Due Date</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Due Date</label>
               <input
                 type="date"
                 required
@@ -429,7 +429,7 @@ export const BillingPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">Initial Status</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1">Initial Status</label>
             <select
               value={form.status}
               onChange={(e) => setForm({ ...form, status: e.target.value as InvoiceStatus })}
@@ -463,19 +463,19 @@ export const BillingPage: React.FC = () => {
           <div className="space-y-4">
             <div className="space-y-2 max-h-40 overflow-y-auto">
               {(paymentModalInv.payments ?? []).length === 0 ? (
-                <p className="text-xs text-[#525252]">No payments recorded yet for this invoice.</p>
+                <p className="text-xs text-[#81766B]">No payments recorded yet for this invoice.</p>
               ) : (
                 (paymentModalInv.payments ?? []).map((tx) => (
-                  <div key={tx.id} className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] flex items-center justify-between text-xs">
+                  <div key={tx.id} className="p-2.5 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] flex items-center justify-between text-xs">
                     <div>
-                      <p className="font-medium text-[#171717]">
+                      <p className="font-medium text-[#302720]">
                         {tx.method} {tx.reference ? `(${tx.reference})` : ''}
                       </p>
-                      <p className="text-[11px] text-[#737373]">
+                      <p className="text-[11px] text-[#81766B]">
                         {new Date(tx.paid_at).toLocaleDateString()}
                       </p>
                     </div>
-                    <span className="font-semibold text-[#171717]">
+                    <span className="font-semibold text-[#302720]">
                       {formatCurrency(tx.amount, tx.currency)}
                     </span>
                   </div>
@@ -483,8 +483,8 @@ export const BillingPage: React.FC = () => {
               )}
             </div>
 
-            <form onSubmit={handleRecordPayment} className="space-y-3 pt-3 border-t border-[#E5E5E5]">
-              <p className="text-xs font-semibold text-[#171717]">Record New Payment</p>
+            <form onSubmit={handleRecordPayment} className="space-y-3 pt-3 border-t border-[#D8CCBB]">
+              <p className="text-xs font-semibold text-[#302720]">Record New Payment</p>
               <div className="grid grid-cols-3 gap-2.5">
                 <input
                   type="number"

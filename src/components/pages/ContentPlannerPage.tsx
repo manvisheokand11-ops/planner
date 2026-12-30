@@ -156,15 +156,15 @@ export const ContentPlannerPage: React.FC = () => {
       {/* Toolbar */}
       <div className="sf-card p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex rounded-xl bg-[#FAFAFA] p-1 border border-[#E5E5E5]">
+          <div className="inline-flex rounded-xl bg-[#EAE1D2] p-1 border border-[#D8CCBB]">
             {(['month', 'week', 'day', 'list'] as CalendarViewMode[]).map((m) => (
               <button
                 key={m}
                 onClick={() => setViewMode(m)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors ${
                   viewMode === m
-                    ? 'bg-[#FFFFFF] text-[#171717] shadow-xs'
-                    : 'text-[#525252] hover:text-[#171717]'
+                    ? 'bg-[#FFFDF7] text-[#302720] shadow-xs'
+                    : 'text-[#81766B] hover:text-[#302720]'
                 }`}
               >
                 {m}
@@ -185,13 +185,13 @@ export const ContentPlannerPage: React.FC = () => {
             <button onClick={() => shiftDate(1)} className="sf-btn-secondary p-1.5">
               <ChevronRight className="w-4 h-4" />
             </button>
-            <h2 className="text-sm font-semibold text-[#171717] ml-2">{headerTitle}</h2>
+            <h2 className="text-sm font-semibold text-[#302720] ml-2">{headerTitle}</h2>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-[#525252] absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-[#81766B] absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={localSearch}
@@ -248,14 +248,14 @@ export const ContentPlannerPage: React.FC = () => {
       {/* MONTHLY VIEW */}
       {viewMode === 'month' && (
         <div className="sf-card overflow-hidden">
-          <div className="grid grid-cols-7 border-b border-[#E5E5E5] bg-[#F5F5F5]">
+          <div className="grid grid-cols-7 border-b border-[#D8CCBB] bg-[#F5F0E6]">
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
-              <div key={d} className="py-2.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-[#525252]">
+              <div key={d} className="py-2.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-[#81766B]">
                 {d}
               </div>
             ))}
           </div>
-          <div className="grid grid-cols-7 divide-x divide-y divide-[#E5E5E5]">
+          <div className="grid grid-cols-7 divide-x divide-y divide-[#D8CCBB]">
             {monthDays.map((day) => {
               const key = toDateKey(day);
               const isCurrentMonth = day.getMonth() === cursorDate.getMonth();
@@ -268,24 +268,24 @@ export const ContentPlannerPage: React.FC = () => {
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={() => handleDropOnDay(day)}
                   className={`min-h-[126px] p-2 transition-colors group ${
-                    isCurrentMonth ? 'bg-[#FFFFFF]' : 'bg-[#F5F5F5]/55'
-                  } hover:bg-[#EEEEEE]/20`}
+                    isCurrentMonth ? 'bg-[#FFFDF7]' : 'bg-[#F5F0E6]/55'
+                  } hover:bg-[#EAE1D2]/20`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
                     <span
                       className={`w-6 h-6 rounded-full text-xs flex items-center justify-center font-medium ${
                         isToday
-                          ? 'bg-[#171717] text-[#FFFFFF]'
+                          ? 'bg-[#49372F] text-[#FFFDF7]'
                           : isCurrentMonth
-                            ? 'text-[#171717]'
-                            : 'text-[#525252]'
+                            ? 'text-[#302720]'
+                            : 'text-[#81766B]'
                       }`}
                     >
                       {day.getDate()}
                     </span>
                     <button
                       onClick={() => openCreateForDate(day)}
-                      className="opacity-0 group-hover:opacity-100 p-1 rounded-md hover:bg-[#FAFAFA] text-[#525252] transition-opacity"
+                      className="opacity-0 group-hover:opacity-100 p-1 rounded-md hover:bg-[#EAE1D2] text-[#81766B] transition-opacity"
                       title="Schedule post on this date"
                     >
                       <Plus className="w-3 h-3" />
@@ -303,13 +303,13 @@ export const ContentPlannerPage: React.FC = () => {
                           onDragStart={() => setDraggedPostId(post.id)}
                           onClick={() => setPreviewPost(post)}
                           style={{ borderLeft: `3px solid ${statusStyle.dot}` }}
-                          className="p-2 rounded-lg bg-[#FFFFFF] border border-[#E5E5E5] hover:border-[#171717] cursor-grab active:cursor-grabbing text-[11px] transition-colors shadow-[0_1px_2px_rgba(52,53,47,0.03)]"
+                          className="p-2 rounded-lg bg-[#FFFDF7] border border-[#D8CCBB] hover:border-[#49372F] cursor-grab active:cursor-grabbing text-[11px] transition-colors shadow-[0_1px_2px_rgba(52,53,47,0.03)]"
                         >
                           <div className="flex items-center justify-between gap-1 mb-1">
-                            <span className="font-medium text-[#333333] uppercase text-[9px] tracking-wider truncate">
+                            <span className="font-medium text-[#806451] uppercase text-[9px] tracking-wider truncate">
                               {post.platforms[0]}
                             </span>
-                            <span className="text-[9px] text-[#525252] shrink-0">
+                            <span className="text-[9px] text-[#81766B] shrink-0">
                               {post.scheduled_at
                                 ? new Date(post.scheduled_at).toLocaleTimeString([], {
                                     hour: '2-digit',
@@ -319,9 +319,9 @@ export const ContentPlannerPage: React.FC = () => {
                             </span>
                           </div>
                           {comp && (
-                            <p className="text-[10px] text-[#525252] truncate mb-0.5">{comp.name}</p>
+                            <p className="text-[10px] text-[#81766B] truncate mb-0.5">{comp.name}</p>
                           )}
-                          <p className="text-[#171717] font-medium line-clamp-2 leading-snug mb-1.5">
+                          <p className="text-[#302720] font-medium line-clamp-2 leading-snug mb-1.5">
                             {post.title || post.caption}
                           </p>
                           <PostStatusBadge status={post.status} compact />
@@ -350,18 +350,18 @@ export const ContentPlannerPage: React.FC = () => {
                 onDrop={() => handleDropOnDay(day)}
                 className="sf-card p-3.5 min-h-[360px] flex flex-col"
               >
-                <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#E5E5E5]">
+                <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#D8CCBB]">
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-[#525252]">
+                    <p className="text-[11px] uppercase tracking-wider text-[#81766B]">
                       {day.toLocaleDateString('en-US', { weekday: 'short' })}
                     </p>
-                    <p className={`text-sm font-semibold ${isToday ? 'text-[#171717]' : 'text-[#171717]'}`}>
+                    <p className={`text-sm font-semibold ${isToday ? 'text-[#302720]' : 'text-[#302720]'}`}>
                       {day.getDate()} {day.toLocaleDateString('en-US', { month: 'short' })}
                     </p>
                   </div>
                   <button
                     onClick={() => openCreateForDate(day)}
-                    className="p-1.5 rounded-lg bg-[#F5F5F5] hover:bg-[#EEEEEE] text-[#171717]"
+                    className="p-1.5 rounded-lg bg-[#F5F0E6] hover:bg-[#EAE1D2] text-[#302720]"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -377,18 +377,18 @@ export const ContentPlannerPage: React.FC = () => {
                         onDragStart={() => setDraggedPostId(post.id)}
                         onClick={() => setPreviewPost(post)}
                         style={{ borderLeft: `3px solid ${statusStyle.dot}` }}
-                        className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E5E5E5] hover:border-[#171717] cursor-grab text-xs space-y-1.5 shadow-[0_1px_2px_rgba(52,53,47,0.03)]"
+                        className="p-2.5 rounded-xl bg-[#FFFDF7] border border-[#D8CCBB] hover:border-[#49372F] cursor-grab text-xs space-y-1.5 shadow-[0_1px_2px_rgba(52,53,47,0.03)]"
                       >
                         <div className="flex items-center justify-between gap-1 flex-wrap">
                           {post.platforms[0] && <PlatformPill platform={post.platforms[0]} compact />}
                           <PostStatusBadge status={post.status} compact />
                         </div>
-                        <p className="text-[#171717] line-clamp-3">{post.caption}</p>
+                        <p className="text-[#302720] line-clamp-3">{post.caption}</p>
                       </div>
                     );
                   })}
                   {dayPosts.length === 0 && (
-                    <p className="text-[11px] text-[#525252] text-center py-8">Drop post here</p>
+                    <p className="text-[11px] text-[#81766B] text-center py-8">Drop post here</p>
                   )}
                 </div>
               </div>
@@ -399,7 +399,7 @@ export const ContentPlannerPage: React.FC = () => {
 
       {/* DAILY VIEW */}
       {viewMode === 'day' && (
-        <div className="sf-card divide-y divide-[#E5E5E5]">
+        <div className="sf-card divide-y divide-[#D8CCBB]">
           {[8, 10, 12, 14, 16, 18, 20].map((hr) => {
             const key = toDateKey(cursorDate);
             const slotPosts = (postsByDay[key] || []).filter((p) => {
@@ -411,10 +411,10 @@ export const ContentPlannerPage: React.FC = () => {
                 key={hr}
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={() => handleDropOnDay(cursorDate, hr)}
-                className="p-4 flex flex-col sm:flex-row sm:items-center gap-4 hover:bg-[#F5F5F5]/50"
+                className="p-4 flex flex-col sm:flex-row sm:items-center gap-4 hover:bg-[#F5F0E6]/50"
               >
-                <div className="w-24 shrink-0 flex items-center gap-1.5 text-xs font-medium text-[#525252]">
-                  <Clock className="w-3.5 h-3.5 text-[#525252]" />
+                <div className="w-24 shrink-0 flex items-center gap-1.5 text-xs font-medium text-[#81766B]">
+                  <Clock className="w-3.5 h-3.5 text-[#81766B]" />
                   <span>{String(hr).padStart(2, '0')}:00</span>
                 </div>
                 <div className="flex-1 flex flex-wrap gap-3">
@@ -427,7 +427,7 @@ export const ContentPlannerPage: React.FC = () => {
                         onDragStart={() => setDraggedPostId(post.id)}
                         onClick={() => setPreviewPost(post)}
                         style={{ borderLeft: `3px solid ${statusStyle.dot}` }}
-                        className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E5E5E5] hover:border-[#171717] cursor-pointer max-w-md space-y-1.5 shadow-[0_1px_2px_rgba(52,53,47,0.03)]"
+                        className="p-3 rounded-xl bg-[#FFFDF7] border border-[#D8CCBB] hover:border-[#49372F] cursor-pointer max-w-md space-y-1.5 shadow-[0_1px_2px_rgba(52,53,47,0.03)]"
                       >
                         <div className="flex items-center gap-1.5 flex-wrap">
                           {post.platforms.map((pl) => (
@@ -435,14 +435,14 @@ export const ContentPlannerPage: React.FC = () => {
                           ))}
                           <PostStatusBadge status={post.status} compact />
                         </div>
-                        <p className="text-xs text-[#171717]">{post.caption}</p>
+                        <p className="text-xs text-[#302720]">{post.caption}</p>
                       </div>
                     );
                   })}
                   {slotPosts.length === 0 && (
                     <button
                       onClick={() => openCreateForDate(cursorDate, hr)}
-                      className="text-xs text-[#525252] hover:text-[#171717] flex items-center gap-1"
+                      className="text-xs text-[#81766B] hover:text-[#302720] flex items-center gap-1"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Schedule at {String(hr).padStart(2, '0')}:00</span>
@@ -459,12 +459,12 @@ export const ContentPlannerPage: React.FC = () => {
       {viewMode === 'list' && (
         <div className="sf-card overflow-hidden">
           {filteredPosts.length === 0 ? (
-            <p className="p-8 text-center text-xs text-[#525252]">No posts match your current filters.</p>
+            <p className="p-8 text-center text-xs text-[#81766B]">No posts match your current filters.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F5F5F5] border-b border-[#E5E5E5] text-[11px] text-[#525252]">
+                  <tr className="bg-[#F5F0E6] border-b border-[#D8CCBB] text-[11px] text-[#81766B]">
                     <th className="py-3 px-4 font-medium">Content</th>
                     <th className="py-3 px-4 font-medium">Company</th>
                     <th className="py-3 px-4 font-medium">Platforms</th>
@@ -473,14 +473,14 @@ export const ContentPlannerPage: React.FC = () => {
                     <th className="py-3 px-4 font-medium text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E5E5]">
+                <tbody className="divide-y divide-[#D8CCBB]">
                   {filteredPosts.map((post) => {
                     const comp = clients.find((c) => c.id === post.client_id);
                     return (
                       <tr
                         key={post.id}
                         onClick={() => setPreviewPost(post)}
-                        className="hover:bg-[#F5F5F5]/70 cursor-pointer"
+                        className="hover:bg-[#F5F0E6]/70 cursor-pointer"
                       >
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-3 min-w-0">
@@ -488,18 +488,18 @@ export const ContentPlannerPage: React.FC = () => {
                               <img
                                 src={post.media_urls[0]}
                                 alt=""
-                                className="w-9 h-9 rounded-lg object-cover border border-[#E5E5E5] shrink-0"
+                                className="w-9 h-9 rounded-lg object-cover border border-[#D8CCBB] shrink-0"
                               />
                             )}
                             <div className="min-w-0 max-w-xs">
-                              <p className="font-medium text-[#171717] truncate">
+                              <p className="font-medium text-[#302720] truncate">
                                 {post.title || post.caption}
                               </p>
-                              <p className="text-[11px] text-[#525252] truncate">{post.caption}</p>
+                              <p className="text-[11px] text-[#81766B] truncate">{post.caption}</p>
                             </div>
                           </div>
                         </td>
-                        <td className="py-3 px-4 text-[#525252] whitespace-nowrap">
+                        <td className="py-3 px-4 text-[#81766B] whitespace-nowrap">
                           {comp?.name || 'Workspace'}
                         </td>
                         <td className="py-3 px-4">
@@ -509,7 +509,7 @@ export const ContentPlannerPage: React.FC = () => {
                             ))}
                           </div>
                         </td>
-                        <td className="py-3 px-4 text-[#525252] whitespace-nowrap">
+                        <td className="py-3 px-4 text-[#81766B] whitespace-nowrap">
                           {post.scheduled_at
                             ? new Date(post.scheduled_at).toLocaleString()
                             : 'Unscheduled'}
@@ -559,17 +559,17 @@ export const ContentPlannerPage: React.FC = () => {
               <img
                 src={previewPost.media_urls[0]}
                 alt=""
-                className="w-full max-h-60 object-cover rounded-xl border border-[#E5E5E5]"
+                className="w-full max-h-60 object-cover rounded-xl border border-[#D8CCBB]"
               />
             )}
-            <p className="text-sm text-[#171717] whitespace-pre-wrap">{previewPost.caption}</p>
+            <p className="text-sm text-[#302720] whitespace-pre-wrap">{previewPost.caption}</p>
             {previewPost.hashtags.length > 0 && (
-              <p className="text-xs text-[#171717]">{previewPost.hashtags.join(' ')}</p>
+              <p className="text-xs text-[#302720]">{previewPost.hashtags.join(' ')}</p>
             )}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E5E5E5]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#D8CCBB]">
               <button
                 onClick={() => setDeleteTargetId(previewPost.id)}
-                className="px-3 py-2 rounded-lg text-xs text-[#991B1B] hover:bg-[#F5ECEC] flex items-center gap-1.5"
+                className="px-3 py-2 rounded-lg text-xs text-[#9E4738] hover:bg-[#F5E4E1] flex items-center gap-1.5"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Delete</span>

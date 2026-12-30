@@ -190,8 +190,8 @@ export const WorkspaceSettingsPage: React.FC = () => {
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <h2 className="text-2xl font-semibold text-[#171717] tracking-tight">Settings & Support</h2>
-        <p className="text-xs sm:text-[13px] text-[#525252] mt-1">
+        <h2 className="text-2xl font-semibold text-[#302720] tracking-tight">Settings & Support</h2>
+        <p className="text-xs sm:text-[13px] text-[#81766B] mt-1">
           Manage your profile, workspace preferences, announcements, and internal support requests.
         </p>
       </div>
@@ -199,17 +199,17 @@ export const WorkspaceSettingsPage: React.FC = () => {
       {/* Team Announcements */}
       {announcements.length > 0 && (
         <div className="sf-card p-6 space-y-3">
-          <h3 className="text-base font-semibold text-[#171717]">Team Announcements</h3>
+          <h3 className="text-base font-semibold text-[#302720]">Team Announcements</h3>
           <div className="space-y-2.5">
             {announcements.slice(0, 4).map((ann) => (
-              <div key={ann.id} className="p-3.5 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5] space-y-1">
+              <div key={ann.id} className="p-3.5 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB] space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-semibold text-[#171717]">{ann.title}</p>
+                  <p className="text-xs font-semibold text-[#302720]">{ann.title}</p>
                   <Badge variant={ann.priority === 'urgent' || ann.priority === 'high' ? 'error' : 'beige'}>
                     {ann.priority}
                   </Badge>
                 </div>
-                <p className="text-xs text-[#525252]">{ann.message}</p>
+                <p className="text-xs text-[#81766B]">{ann.message}</p>
               </div>
             ))}
           </div>
@@ -219,7 +219,7 @@ export const WorkspaceSettingsPage: React.FC = () => {
       {/* Submit Internal Support Request */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <form onSubmit={handleSubmitSupport} className="lg:col-span-6 sf-card p-6 space-y-4">
-          <h3 className="text-base font-semibold text-[#171717]">Submit Support Request</h3>
+          <h3 className="text-base font-semibold text-[#302720]">Submit Support Request</h3>
           <input
             type="text"
             value={supSubject}
@@ -265,14 +265,14 @@ export const WorkspaceSettingsPage: React.FC = () => {
         </form>
 
         <div className="lg:col-span-6 sf-card p-6 space-y-3">
-          <h3 className="text-sm font-semibold text-[#171717]">
+          <h3 className="text-sm font-semibold text-[#302720]">
             Recent Support Requests ({supportRequests.length})
           </h3>
           <div className="space-y-2.5 max-h-64 overflow-y-auto">
             {supportRequests.map((req) => (
-              <div key={req.id} className="p-3 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5] space-y-1">
+              <div key={req.id} className="p-3 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB] space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-medium text-[#171717] truncate">{req.subject}</p>
+                  <p className="text-xs font-medium text-[#302720] truncate">{req.subject}</p>
                   <Badge
                     variant={
                       req.status === 'resolved'
@@ -286,12 +286,12 @@ export const WorkspaceSettingsPage: React.FC = () => {
                   </Badge>
                 </div>
                 {req.admin_response && (
-                  <p className="text-[11px] text-[#525252]">Response: {req.admin_response}</p>
+                  <p className="text-[11px] text-[#81766B]">Response: {req.admin_response}</p>
                 )}
               </div>
             ))}
             {supportRequests.length === 0 && (
-              <p className="text-xs text-[#525252] py-6 text-center">No support requests submitted.</p>
+              <p className="text-xs text-[#81766B] py-6 text-center">No support requests submitted.</p>
             )}
           </div>
         </div>
@@ -299,10 +299,10 @@ export const WorkspaceSettingsPage: React.FC = () => {
 
       {/* Profile Information */}
       <form onSubmit={handleSaveProfile} className="sf-card p-6 space-y-4">
-        <h3 className="text-base font-semibold text-[#171717]">Profile Information</h3>
+        <h3 className="text-base font-semibold text-[#302720]">Profile Information</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">Display Name</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1">Display Name</label>
             <input
               type="text"
               value={fullName}
@@ -311,16 +311,16 @@ export const WorkspaceSettingsPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">Email</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1">Email</label>
             <input
               type="email"
               value={user.email}
               disabled
-              className="sf-input w-full px-3 py-2 text-xs bg-[#F5F5F5] text-[#525252]"
+              className="sf-input w-full px-3 py-2 text-xs bg-[#F5F0E6] text-[#81766B]"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">Role / Title</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1">Role / Title</label>
             <input
               type="text"
               value={jobTitle}
@@ -329,7 +329,7 @@ export const WorkspaceSettingsPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">Timezone</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1">Timezone</label>
             <input
               type="text"
               value={timezone}
@@ -348,10 +348,10 @@ export const WorkspaceSettingsPage: React.FC = () => {
       {/* Workspace Settings (Super Admin) */}
       {isSuperAdmin && (
         <form onSubmit={handleSaveWorkspace} className="sf-card p-6 space-y-4">
-          <h3 className="text-base font-semibold text-[#171717]">Workspace</h3>
+          <h3 className="text-base font-semibold text-[#302720]">Workspace</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Workspace Name</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Workspace Name</label>
               <input
                 type="text"
                 value={wsName}
@@ -360,19 +360,19 @@ export const WorkspaceSettingsPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Plan</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Plan</label>
               <input
                 type="text"
                 value={activeWorkspace.plan}
                 disabled
-                className="sf-input w-full px-3 py-2 text-xs bg-[#F5F5F5] text-[#525252]"
+                className="sf-input w-full px-3 py-2 text-xs bg-[#F5F0E6] text-[#81766B]"
               />
             </div>
           </div>
-          <div className="pt-2 border-t border-[#E5E5E5] flex items-center justify-between gap-4">
+          <div className="pt-2 border-t border-[#D8CCBB] flex items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-medium text-[#171717]">Billing & Invoices Module</p>
-              <p className="text-[11px] text-[#525252] mt-0.5">
+              <p className="text-xs font-medium text-[#302720]">Billing & Invoices Module</p>
+              <p className="text-[11px] text-[#81766B] mt-0.5">
                 Show the optional Billing & Invoices section under Administration in the sidebar.
               </p>
             </div>
@@ -381,8 +381,8 @@ export const WorkspaceSettingsPage: React.FC = () => {
               onClick={() => toggleBillingModule(!activeWorkspace.enable_billing)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-medium border transition-colors ${
                 activeWorkspace.enable_billing
-                  ? 'bg-[#EDF3EF] border-[#5C6F63] text-[#5C6F63]'
-                  : 'bg-[#F5F5F5] border-[#E5E5E5] text-[#525252]'
+                  ? 'bg-[#E7ECE4] border-[#82947B] text-[#82947B]'
+                  : 'bg-[#F5F0E6] border-[#D8CCBB] text-[#81766B]'
               }`}
             >
               {activeWorkspace.enable_billing ? 'Enabled' : 'Disabled'}
@@ -399,9 +399,9 @@ export const WorkspaceSettingsPage: React.FC = () => {
       {/* Password & Backend Status */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <form onSubmit={handleUpdatePassword} className="sf-card p-6 space-y-4">
-          <h3 className="text-base font-semibold text-[#171717]">Password & Security</h3>
+          <h3 className="text-base font-semibold text-[#302720]">Password & Security</h3>
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">New Password</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1">New Password</label>
             <input
               type="password"
               value={newPassword}
@@ -416,20 +416,20 @@ export const WorkspaceSettingsPage: React.FC = () => {
         </form>
 
         <div className="sf-card p-6 space-y-3">
-          <h3 className="text-base font-semibold text-[#171717]">Backend & Storage Status</h3>
+          <h3 className="text-base font-semibold text-[#302720]">Backend & Storage Status</h3>
           <div className="space-y-2.5 text-xs">
             <div className="flex items-center justify-between">
-              <span className="text-[#525252]">MongoDB Atlas & Express API</span>
+              <span className="text-[#81766B]">MongoDB Atlas & Express API</span>
               <Badge variant="sage">Connected</Badge>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[#525252]">Firebase Admin & Storage</span>
+              <span className="text-[#81766B]">Firebase Admin & Storage</span>
               <Badge variant={fbStatus?.authReady ? 'sage' : 'beige'}>
                 {fbStatus?.authReady ? (fbStatus.storageReady ? 'Auth + Storage Ready' : 'Auth Ready') : 'Not Connected'}
               </Badge>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[#525252]">Google OAuth Web SDK</span>
+              <span className="text-[#81766B]">Google OAuth Web SDK</span>
               <Badge variant={isFirebaseClientConfigured ? 'sage' : 'neutral'}>
                 {isFirebaseClientConfigured ? 'Configured' : 'Needs VITE_FIREBASE_*'}
               </Badge>
@@ -443,12 +443,12 @@ export const WorkspaceSettingsPage: React.FC = () => {
         <form onSubmit={handleConnectFirebase} className="sf-card p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center">
-                <Flame className="w-4 h-4 text-[#171717]" />
+              <div className="w-8 h-8 rounded-lg bg-[#F5F0E6] border border-[#D8CCBB] flex items-center justify-center">
+                <Flame className="w-4 h-4 text-[#302720]" />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-[#171717]">Firebase Integration (Auth & Storage)</h3>
-                <p className="text-xs text-[#525252]">
+                <h3 className="text-base font-semibold text-[#302720]">Firebase Integration (Auth & Storage)</h3>
+                <p className="text-xs text-[#81766B]">
                   Connect Firebase Admin SDK for verified Google/Email login and Firebase Storage media uploads alongside MongoDB Atlas.
                 </p>
               </div>
@@ -459,14 +459,14 @@ export const WorkspaceSettingsPage: React.FC = () => {
           </div>
 
           {fbStatus?.error && (
-            <div className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#525252]">
+            <div className="p-3 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] text-xs text-[#81766B]">
               {fbStatus.error}
             </div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Firebase Project ID *</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Firebase Project ID *</label>
               <input
                 type="text"
                 value={fbProjectId}
@@ -476,7 +476,7 @@ export const WorkspaceSettingsPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Storage Bucket</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Storage Bucket</label>
               <input
                 type="text"
                 value={fbBucket}
@@ -486,7 +486,7 @@ export const WorkspaceSettingsPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Service Account Client Email *</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Service Account Client Email *</label>
               <input
                 type="email"
                 value={fbClientEmail}
@@ -496,7 +496,7 @@ export const WorkspaceSettingsPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Service Account Private Key</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Service Account Private Key</label>
               <input
                 type="password"
                 value={fbPrivateKey}
@@ -508,7 +508,7 @@ export const WorkspaceSettingsPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">
+            <label className="block text-xs font-medium text-[#302720] mb-1">
               Or Paste Full Service Account JSON (optional)
             </label>
             <textarea
@@ -520,10 +520,10 @@ export const WorkspaceSettingsPage: React.FC = () => {
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E5E5E5]">
-            <div className="text-[11px] text-[#525252]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#D8CCBB]">
+            <div className="text-[11px] text-[#81766B]">
               {fbStatus?.authReady ? (
-                <span className="inline-flex items-center gap-1.5 text-[#171717]">
+                <span className="inline-flex items-center gap-1.5 text-[#302720]">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Verified ({fbStatus.source}) {fbStatus.clientEmailMasked ? `• ${fbStatus.clientEmailMasked}` : ''}
                 </span>

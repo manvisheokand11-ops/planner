@@ -150,8 +150,8 @@ export const TeamPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-semibold text-[#171717] tracking-tight">Team Members</h2>
-          <p className="text-xs text-[#525252] mt-1">
+          <h2 className="text-2xl font-semibold text-[#302720] tracking-tight">Team Members</h2>
+          <p className="text-xs text-[#81766B] mt-1">
             Role-based access control, company assignments, and factual task delivery metrics.
           </p>
         </div>
@@ -177,14 +177,14 @@ export const TeamPage: React.FC = () => {
 
       {/* Team Members Table */}
       <div className="sf-card overflow-hidden">
-        <div className="px-6 py-3.5 border-b border-[#E5E5E5] flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-[#171717]">
+        <div className="px-6 py-3.5 border-b border-[#D8CCBB] flex items-center justify-between">
+          <h3 className="text-sm font-semibold text-[#302720]">
             Team Directory ({teamMembers.length})
           </h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
-            <thead className="bg-[#F5F5F5] border-b border-[#E5E5E5] text-[11px] uppercase tracking-wider text-[#525252]">
+            <thead className="bg-[#F5F0E6] border-b border-[#D8CCBB] text-[11px] uppercase tracking-wider text-[#81766B]">
               <tr>
                 <th className="py-3 px-5 font-medium">Member</th>
                 <th className="py-3 px-5 font-medium">Role</th>
@@ -193,17 +193,17 @@ export const TeamPage: React.FC = () => {
                 {canManageCompany && <th className="py-3 px-5 font-medium text-right">Actions</th>}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E5E5]">
+            <tbody className="divide-y divide-[#D8CCBB]">
               {teamMembers.map((member) => {
                 const companyNames = (member.assigned_company_ids || [])
                   .map((cid) => clients.find((c) => c.id === cid)?.name)
                   .filter(Boolean);
 
                 return (
-                  <tr key={member.id} className="hover:bg-[#F5F5F5]/50">
+                  <tr key={member.id} className="hover:bg-[#F5F0E6]/50">
                     <td className="py-3.5 px-5">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-[#EEEEEE] border border-[#D4D4D4] text-[#333333] flex items-center justify-center text-xs font-semibold overflow-hidden shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-[#EAE1D2] border border-[#D8CCBB] text-[#806451] flex items-center justify-center text-xs font-semibold overflow-hidden shrink-0">
                           {member.avatar_url ? (
                             <img src={member.avatar_url} alt="" className="w-full h-full object-cover" />
                           ) : (
@@ -211,8 +211,8 @@ export const TeamPage: React.FC = () => {
                           )}
                         </div>
                         <div>
-                          <p className="font-medium text-[#171717]">{member.full_name}</p>
-                          <p className="text-[11px] text-[#525252]">{member.email}</p>
+                          <p className="font-medium text-[#302720]">{member.full_name}</p>
+                          <p className="text-[11px] text-[#81766B]">{member.email}</p>
                         </div>
                       </div>
                     </td>
@@ -241,7 +241,7 @@ export const TeamPage: React.FC = () => {
                           ))}
                         </div>
                       ) : (
-                        <span className="text-[#525252]">None assigned</span>
+                        <span className="text-[#81766B]">None assigned</span>
                       )}
                     </td>
                     <td className="py-3.5 px-5">
@@ -260,12 +260,12 @@ export const TeamPage: React.FC = () => {
                     {canManageCompany && (
                       <td className="py-3.5 px-5 text-right whitespace-nowrap">
                         {(!isSuperAdmin && member.role === 'super_admin') ? (
-                          <span className="text-[11px] text-[#737373]">Protected</span>
+                          <span className="text-[11px] text-[#81766B]">Protected</span>
                         ) : (
                           <div className="inline-flex items-center gap-1">
                             <button
                               onClick={() => openEditModal(member)}
-                              className="p-1.5 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#FAFAFA]"
+                              className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#EAE1D2]"
                               title="Edit member"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
@@ -290,7 +290,7 @@ export const TeamPage: React.FC = () => {
                                     }),
                                 })
                               }
-                              className="p-1.5 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#FAFAFA]"
+                              className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#EAE1D2]"
                               title="Activate / Deactivate"
                             >
                               <Power className="w-3.5 h-3.5" />
@@ -305,7 +305,7 @@ export const TeamPage: React.FC = () => {
                                   onConfirm: () => removeTeamMember(member.id),
                                 })
                               }
-                              className="p-1.5 rounded-lg text-[#525252] hover:text-[#991B1B] hover:bg-[#F5ECEC]"
+                              className="p-1.5 rounded-lg text-[#81766B] hover:text-[#9E4738] hover:bg-[#F5E4E1]"
                               title="Remove member"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -326,11 +326,11 @@ export const TeamPage: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {(['super_admin', 'company_manager', 'team_member', 'client'] as TeamRole[]).map((r) => (
           <div key={r} className="sf-card p-5 space-y-2.5">
-            <h4 className="text-sm font-semibold text-[#171717]">{ROLE_LABELS[r]}</h4>
-            <ul className="space-y-1.5 text-[11px] text-[#525252]">
+            <h4 className="text-sm font-semibold text-[#302720]">{ROLE_LABELS[r]}</h4>
+            <ul className="space-y-1.5 text-[11px] text-[#81766B]">
               {ROLE_PERMISSIONS[r].map((perm) => (
                 <li key={perm} className="flex items-start gap-2">
-                  <span className="w-1 h-1 rounded-full bg-[#171717] mt-1.5 shrink-0" />
+                  <span className="w-1 h-1 rounded-full bg-[#49372F] mt-1.5 shrink-0" />
                   <span>{perm}</span>
                 </li>
               ))}
@@ -342,27 +342,27 @@ export const TeamPage: React.FC = () => {
       {/* Individual Team Performance & Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 sf-card p-6 space-y-4">
-          <h3 className="text-base font-semibold text-[#171717]">Team Performance</h3>
+          <h3 className="text-base font-semibold text-[#302720]">Team Performance</h3>
           <div className="space-y-3">
             {memberPerformance.map(({ member, total, completed, overdue, rate }) => (
               <div
                 key={member.id}
-                className="p-3.5 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5] space-y-2"
+                className="p-3.5 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB] space-y-2"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-semibold text-[#171717]">{member.full_name}</p>
-                    <p className="text-[11px] text-[#525252]">{ROLE_LABELS[member.role]}</p>
+                    <p className="text-xs font-semibold text-[#302720]">{member.full_name}</p>
+                    <p className="text-[11px] text-[#81766B]">{ROLE_LABELS[member.role]}</p>
                   </div>
                   <div className="flex items-center gap-2 text-xs">
-                    <span className="text-[#171717]">{completed}/{total} completed</span>
+                    <span className="text-[#302720]">{completed}/{total} completed</span>
                     {overdue > 0 && <Badge variant="error">{overdue} overdue</Badge>}
                     <Badge variant="sage">{rate}%</Badge>
                   </div>
                 </div>
-                <div className="w-full h-1.5 rounded-full bg-[#E5E5E5] overflow-hidden">
+                <div className="w-full h-1.5 rounded-full bg-[#D8CCBB] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#171717] transition-all"
+                    className="h-full rounded-full bg-[#49372F] transition-all"
                     style={{ width: `${rate}%` }}
                   />
                 </div>
@@ -372,17 +372,17 @@ export const TeamPage: React.FC = () => {
         </div>
 
         <div className="lg:col-span-5 sf-card p-6 space-y-4">
-          <h3 className="text-base font-semibold text-[#171717]">Recent Team Activity</h3>
+          <h3 className="text-base font-semibold text-[#302720]">Recent Team Activity</h3>
           <div className="space-y-3 max-h-80 overflow-y-auto">
             {activityLogs.map((log) => (
               <div key={log.id} className="flex items-start gap-2.5 text-xs">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#171717] mt-1.5 shrink-0" />
+                <div className="w-1.5 h-1.5 rounded-full bg-[#49372F] mt-1.5 shrink-0" />
                 <div>
-                  <p className="text-[#171717]">
+                  <p className="text-[#302720]">
                     <span className="font-medium">{log.actor_name}</span> {log.action}{' '}
-                    <span className="text-[#333333] font-medium">{log.entity_label}</span>
+                    <span className="text-[#806451] font-medium">{log.entity_label}</span>
                   </p>
-                  <p className="text-[10px] text-[#525252]">
+                  <p className="text-[10px] text-[#81766B]">
                     {new Date(log.created_at).toLocaleString()}
                   </p>
                 </div>
@@ -402,7 +402,7 @@ export const TeamPage: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Full Name *</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Full Name *</label>
               <input
                 type="text"
                 value={fullName}
@@ -412,7 +412,7 @@ export const TeamPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Email Address *</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Email Address *</label>
               <input
                 type="email"
                 value={email}
@@ -425,7 +425,7 @@ export const TeamPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Role</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Role</label>
               <select
                 value={role}
                 onChange={(e) => setRole(e.target.value as TeamRole)}
@@ -438,19 +438,19 @@ export const TeamPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Profile Image</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Profile Image</label>
               <input
                 type="file"
                 accept="image/*"
                 onChange={handleAvatarFile}
-                className="text-xs text-[#525252] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border file:border-[#E5E5E5] file:bg-[#F5F5F5] file:text-[11px]"
+                className="text-xs text-[#81766B] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border file:border-[#D8CCBB] file:bg-[#F5F0E6] file:text-[11px]"
               />
             </div>
           </div>
 
           {!editingMember && (
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">
+              <label className="block text-xs font-medium text-[#302720] mb-1">
                 Initial Password (min. 6 characters, optional default applies if blank)
               </label>
               <input
@@ -464,18 +464,18 @@ export const TeamPage: React.FC = () => {
           )}
 
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-2">
+            <label className="block text-xs font-medium text-[#302720] mb-2">
               Assigned Companies {role === 'super_admin' && '(Super Admins access all companies)'}
             </label>
-            <div className="space-y-1.5 max-h-40 overflow-y-auto p-3 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5]">
+            <div className="space-y-1.5 max-h-40 overflow-y-auto p-3 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB]">
               {clients.map((c) => (
-                <label key={c.id} className="flex items-center gap-2.5 text-xs text-[#171717] cursor-pointer">
+                <label key={c.id} className="flex items-center gap-2.5 text-xs text-[#302720] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={role === 'super_admin' || assignedCompanies.includes(c.id)}
                     disabled={role === 'super_admin'}
                     onChange={() => toggleCompany(c.id)}
-                    className="accent-[#171717]"
+                    className="accent-[#49372F]"
                   />
                   <span>{c.name}</span>
                 </label>

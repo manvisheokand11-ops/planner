@@ -21,10 +21,10 @@ type TaskViewFilter = 'all' | 'my' | 'assigned_by_me' | 'overdue' | 'completed' 
 type TaskSortBy = 'due_date' | 'priority' | 'created_at';
 
 const COLUMNS: { id: TaskStatus; label: string; dot: string; bg: string; text: string }[] = [
-  { id: 'todo', label: 'To Do', dot: '#737373', bg: '#F5F5F5', text: '#404040' },
-  { id: 'in_progress', label: 'In Progress', dot: '#6B7280', bg: '#EEF2F6', text: '#374151' },
-  { id: 'review', label: 'In Review', dot: '#78716C', bg: '#F4F2ED', text: '#44403C' },
-  { id: 'done', label: 'Completed', dot: '#5C6F63', bg: '#EDF3EF', text: '#2F3E34' },
+  { id: 'todo', label: 'To Do', dot: '#81766B', bg: '#F5F0E6', text: '#806451' },
+  { id: 'in_progress', label: 'In Progress', dot: '#B99A72', bg: '#EDE4D6', text: '#49372F' },
+  { id: 'review', label: 'In Review', dot: '#C18A70', bg: '#F3E4DB', text: '#7D4E38' },
+  { id: 'done', label: 'Completed', dot: '#82947B', bg: '#E7ECE4', text: '#465740' },
 ];
 
 const PRIORITY_STYLE: Record<TaskPriority, { label: string; variant: 'neutral' | 'beige' | 'blush' | 'error'; rank: number }> = {
@@ -255,20 +255,20 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
         draggable
         onDragStart={() => setDraggedTaskId(task.id)}
         onClick={() => setSelectedTaskId(task.id)}
-        className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E5E5E5] hover:border-[#171717] cursor-grab active:cursor-grabbing space-y-2.5 shadow-[0_1px_2px_rgba(52,53,47,0.03)] transition-colors"
+        className="p-3.5 rounded-xl bg-[#FFFDF7] border border-[#D8CCBB] hover:border-[#49372F] cursor-grab active:cursor-grabbing space-y-2.5 shadow-[0_1px_2px_rgba(52,53,47,0.03)] transition-colors"
       >
         <div className="flex items-center justify-between gap-2">
           <Badge variant={pr.variant}>{pr.label}</Badge>
           {isOverdue && <Badge variant="error">Overdue</Badge>}
         </div>
 
-        <p className="text-xs font-semibold text-[#171717] leading-snug">{task.title}</p>
+        <p className="text-xs font-semibold text-[#302720] leading-snug">{task.title}</p>
 
         {company && (
-          <p className="text-[11px] text-[#171717] font-medium truncate">{company.name}</p>
+          <p className="text-[11px] text-[#302720] font-medium truncate">{company.name}</p>
         )}
 
-        <div className="pt-2 border-t border-[#E5E5E5] flex items-center justify-between text-[11px] text-[#525252]">
+        <div className="pt-2 border-t border-[#D8CCBB] flex items-center justify-between text-[11px] text-[#81766B]">
           <span className="flex items-center gap-1 truncate">
             <User className="w-3 h-3 shrink-0" />
             <span className="truncate">{assignee ? assignee.full_name.split(' ')[0] : 'Unassigned'}</span>
@@ -298,14 +298,14 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-semibold text-[#171717] tracking-tight">Task Management & Kanban</h2>
-          <p className="text-xs text-[#525252] mt-1">
+          <h2 className="text-2xl font-semibold text-[#302720] tracking-tight">Task Management & Kanban</h2>
+          <p className="text-xs text-[#81766B] mt-1">
             Assign company deliverables, drag tasks across stages, track deadlines, and collaborate with comments.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex rounded-xl bg-[#FAFAFA] p-1 border border-[#E5E5E5]">
+          <div className="inline-flex rounded-xl bg-[#EAE1D2] p-1 border border-[#D8CCBB]">
             {([
               ['kanban', 'Kanban', Kanban],
               ['list', 'List', List],
@@ -315,7 +315,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
                 key={id}
                 onClick={() => setDisplayMode(id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors ${
-                  displayMode === id ? 'bg-[#FFFFFF] text-[#171717] shadow-xs' : 'text-[#525252]'
+                  displayMode === id ? 'bg-[#FFFDF7] text-[#302720] shadow-xs' : 'text-[#81766B]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -350,8 +350,8 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
               onClick={() => setViewFilter(id)}
               className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors ${
                 viewFilter === id
-                  ? 'bg-[#EEEEEE] border-[#171717] text-[#171717]'
-                  : 'bg-[#FFFFFF] border-[#E5E5E5] text-[#525252] hover:bg-[#F5F5F5]'
+                  ? 'bg-[#EAE1D2] border-[#49372F] text-[#302720]'
+                  : 'bg-[#FFFDF7] border-[#D8CCBB] text-[#81766B] hover:bg-[#F5F0E6]'
               }`}
             >
               {label}
@@ -359,7 +359,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[#E5E5E5]">
+        <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[#D8CCBB]">
           <input
             type="text"
             value={localSearch}
@@ -424,7 +424,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
                 key={col.id}
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={() => handleDropOnColumn(col.id)}
-                className="rounded-2xl bg-[#FAFAFA]/80 border border-[#E5E5E5] p-3.5 min-h-[420px] flex flex-col"
+                className="rounded-2xl bg-[#EAE1D2]/80 border border-[#D8CCBB] p-3.5 min-h-[420px] flex flex-col"
               >
                 <div className="flex items-center justify-between mb-3 px-1">
                   <div className="flex items-center gap-2">
@@ -432,7 +432,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
                       className="w-2.5 h-2.5 rounded-full"
                       style={{ backgroundColor: col.dot }}
                     />
-                    <h3 className="text-xs font-semibold text-[#171717]">{col.label}</h3>
+                    <h3 className="text-xs font-semibold text-[#302720]">{col.label}</h3>
                   </div>
                   <span
                     className="px-2 py-0.5 rounded-full text-[10px] font-semibold"
@@ -445,7 +445,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
                 <div className="space-y-2.5 flex-1">
                   {colTasks.map(renderTaskCard)}
                   {colTasks.length === 0 && (
-                    <div className="h-24 rounded-xl border border-dashed border-[#D4D4D4] flex items-center justify-center text-[11px] text-[#525252]">
+                    <div className="h-24 rounded-xl border border-dashed border-[#D8CCBB] flex items-center justify-center text-[11px] text-[#81766B]">
                       Drop task here
                     </div>
                   )}
@@ -473,7 +473,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
           <div className="sf-card overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
-                <thead className="bg-[#F5F5F5] border-b border-[#E5E5E5] text-[11px] uppercase tracking-wider text-[#525252]">
+                <thead className="bg-[#F5F0E6] border-b border-[#D8CCBB] text-[11px] uppercase tracking-wider text-[#81766B]">
                   <tr>
                     <th className="py-3 px-4 font-medium">Task</th>
                     <th className="py-3 px-4 font-medium">Company</th>
@@ -483,7 +483,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
                     <th className="py-3 px-4 font-medium">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E5E5]">
+                <tbody className="divide-y divide-[#D8CCBB]">
                   {filteredTasks.map((t) => {
                     const comp = clients.find((c) => c.id === t.client_id);
                     const member = teamMembers.find((m) => m.id === t.assigned_to);
@@ -492,17 +492,17 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
                       <tr
                         key={t.id}
                         onClick={() => setSelectedTaskId(t.id)}
-                        className="hover:bg-[#F5F5F5]/60 cursor-pointer"
+                        className="hover:bg-[#F5F0E6]/60 cursor-pointer"
                       >
-                        <td className="py-3.5 px-4 font-medium text-[#171717]">{t.title}</td>
-                        <td className="py-3.5 px-4 text-[#525252]">{comp?.name || 'General'}</td>
-                        <td className="py-3.5 px-4 text-[#171717]">{member?.full_name || 'Unassigned'}</td>
+                        <td className="py-3.5 px-4 font-medium text-[#302720]">{t.title}</td>
+                        <td className="py-3.5 px-4 text-[#81766B]">{comp?.name || 'General'}</td>
+                        <td className="py-3.5 px-4 text-[#302720]">{member?.full_name || 'Unassigned'}</td>
                         <td className="py-3.5 px-4">
                           <Badge variant={PRIORITY_STYLE[t.priority].variant}>
                             {PRIORITY_STYLE[t.priority].label}
                           </Badge>
                         </td>
-                        <td className={`py-3.5 px-4 ${isOverdue ? 'text-[#991B1B] font-semibold' : 'text-[#525252]'}`}>
+                        <td className={`py-3.5 px-4 ${isOverdue ? 'text-[#9E4738] font-semibold' : 'text-[#81766B]'}`}>
                           {t.due_date || '—'} {isOverdue ? '(Overdue)' : ''}
                         </td>
                         <td className="py-3.5 px-4" onClick={(e) => e.stopPropagation()}>
@@ -530,7 +530,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
       {/* TASK CALENDAR VIEW */}
       {displayMode === 'calendar' && (
         <div className="sf-card overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-[#E5E5E5] flex items-center justify-between bg-[#F5F5F5]/60">
+          <div className="px-5 py-3.5 border-b border-[#D8CCBB] flex items-center justify-between bg-[#F5F0E6]/60">
             <div className="flex items-center gap-2">
               <button
                 onClick={() => {
@@ -558,22 +558,22 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
-              <h3 className="text-sm font-semibold text-[#171717] ml-2">
+              <h3 className="text-sm font-semibold text-[#302720] ml-2">
                 {calendarCursor.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
               </h3>
             </div>
-            <span className="text-xs text-[#525252]">Showing task deadlines</span>
+            <span className="text-xs text-[#81766B]">Showing task deadlines</span>
           </div>
 
-          <div className="grid grid-cols-7 border-b border-[#E5E5E5] bg-[#F5F5F5]">
+          <div className="grid grid-cols-7 border-b border-[#D8CCBB] bg-[#F5F0E6]">
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
-              <div key={d} className="py-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-[#525252]">
+              <div key={d} className="py-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-[#81766B]">
                 {d}
               </div>
             ))}
           </div>
 
-          <div className="grid grid-cols-7 divide-x divide-y divide-[#E5E5E5]">
+          <div className="grid grid-cols-7 divide-x divide-y divide-[#D8CCBB]">
             {monthDays.map((day) => {
               const key = toDateKey(day);
               const inMonth = day.getMonth() === calendarCursor.getMonth();
@@ -582,11 +582,11 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
               return (
                 <div
                   key={key}
-                  className={`min-h-[118px] p-2 ${inMonth ? 'bg-[#FFFFFF]' : 'bg-[#F5F5F5]/55'}`}
+                  className={`min-h-[118px] p-2 ${inMonth ? 'bg-[#FFFDF7]' : 'bg-[#F5F0E6]/55'}`}
                 >
                   <span
                     className={`inline-flex w-6 h-6 rounded-full text-xs items-center justify-center font-medium mb-1.5 ${
-                      isToday ? 'bg-[#171717] text-[#FFFFFF]' : inMonth ? 'text-[#171717]' : 'text-[#525252]'
+                      isToday ? 'bg-[#49372F] text-[#FFFDF7]' : inMonth ? 'text-[#302720]' : 'text-[#81766B]'
                     }`}
                   >
                     {day.getDate()}
@@ -602,14 +602,14 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
                           key={t.id}
                           onClick={() => setSelectedTaskId(t.id)}
                           style={{ borderLeft: `3px solid ${col.dot}` }}
-                          className="w-full text-left p-1.5 rounded-lg bg-[#F5F5F5] border border-[#E5E5E5] hover:border-[#171717] text-[10px] space-y-0.5"
+                          className="w-full text-left p-1.5 rounded-lg bg-[#F5F0E6] border border-[#D8CCBB] hover:border-[#49372F] text-[10px] space-y-0.5"
                         >
-                          <p className="font-semibold text-[#171717] line-clamp-1">{t.title}</p>
-                          <p className="text-[#525252] truncate">
+                          <p className="font-semibold text-[#302720] line-clamp-1">{t.title}</p>
+                          <p className="text-[#81766B] truncate">
                             {comp?.name || 'General'} • {assignee?.full_name.split(' ')[0] || 'Unassigned'}
                           </p>
                           <div className="flex items-center justify-between pt-0.5">
-                            <span className="uppercase font-medium text-[#333333]">{t.priority}</span>
+                            <span className="uppercase font-medium text-[#806451]">{t.priority}</span>
                             <span
                               className="px-1.5 py-0.2 rounded-full"
                               style={{ backgroundColor: col.bg, color: col.text }}
@@ -637,7 +637,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
       >
         <form onSubmit={handleCreateTask} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">Task Title *</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1">Task Title *</label>
             <input
               type="text"
               value={newTask.title}
@@ -648,7 +648,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">Task Description</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1">Task Description</label>
             <textarea
               rows={3}
               value={newTask.description}
@@ -660,7 +660,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Company</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Company</label>
               <select
                 value={newTask.client_id}
                 onChange={(e) => setNewTask({ ...newTask, client_id: e.target.value })}
@@ -675,7 +675,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Assign To</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Assign To</label>
               <select
                 value={newTask.assigned_to}
                 onChange={(e) => setNewTask({ ...newTask, assigned_to: e.target.value })}
@@ -693,7 +693,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Priority</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Priority</label>
               <select
                 value={newTask.priority}
                 onChange={(e) => setNewTask({ ...newTask, priority: e.target.value as TaskPriority })}
@@ -706,7 +706,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Status</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Status</label>
               <select
                 value={newTask.status}
                 onChange={(e) => setNewTask({ ...newTask, status: e.target.value as TaskStatus })}
@@ -719,7 +719,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Start Date</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Start Date</label>
               <input
                 type="date"
                 value={newTask.start_date}
@@ -728,7 +728,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Due Date</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Due Date</label>
               <input
                 type="date"
                 value={newTask.due_date}
@@ -764,14 +764,14 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
         {activeTask && (
           <div className="space-y-5">
             {activeTask.description && (
-              <p className="text-xs text-[#525252] leading-relaxed bg-[#F5F5F5] p-3.5 rounded-xl border border-[#E5E5E5]">
+              <p className="text-xs text-[#81766B] leading-relaxed bg-[#F5F0E6] p-3.5 rounded-xl border border-[#D8CCBB]">
                 {activeTask.description}
               </p>
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] text-[#525252] mb-1">Task Title</label>
+                <label className="block text-[11px] text-[#81766B] mb-1">Task Title</label>
                 <input
                   type="text"
                   disabled={!canEditContent}
@@ -781,7 +781,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-[#525252] mb-1">Due Date</label>
+                <label className="block text-[11px] text-[#81766B] mb-1">Due Date</label>
                 <input
                   type="date"
                   disabled={!canEditContent}
@@ -794,7 +794,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-[11px] text-[#525252] mb-1">Status</label>
+                <label className="block text-[11px] text-[#81766B] mb-1">Status</label>
                 <select
                   value={activeTask.status}
                   onChange={(e) => updateTask(activeTask.id, { status: e.target.value as TaskStatus })}
@@ -807,7 +807,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
                 </select>
               </div>
               <div>
-                <label className="block text-[11px] text-[#525252] mb-1">Assignee</label>
+                <label className="block text-[11px] text-[#81766B] mb-1">Assignee</label>
                 <select
                   value={activeTask.assigned_to || ''}
                   onChange={(e) => updateTask(activeTask.id, { assigned_to: e.target.value || null })}
@@ -822,7 +822,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
                 </select>
               </div>
               <div>
-                <label className="block text-[11px] text-[#525252] mb-1">Priority</label>
+                <label className="block text-[11px] text-[#81766B] mb-1">Priority</label>
                 <select
                   value={activeTask.priority}
                   onChange={(e) => updateTask(activeTask.id, { priority: e.target.value as TaskPriority })}
@@ -837,13 +837,13 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
             </div>
 
             {/* Attachments */}
-            <div className="space-y-2 pt-2 border-t border-[#E5E5E5]">
+            <div className="space-y-2 pt-2 border-t border-[#D8CCBB]">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#171717] flex items-center gap-1.5">
-                  <Paperclip className="w-3.5 h-3.5 text-[#525252]" />
+                <span className="text-xs font-semibold text-[#302720] flex items-center gap-1.5">
+                  <Paperclip className="w-3.5 h-3.5 text-[#81766B]" />
                   Attachments ({activeTask.attachments.length})
                 </span>
-                <label className="text-xs text-[#171717] hover:text-[#333333] cursor-pointer font-medium">
+                <label className="text-xs text-[#302720] hover:text-[#806451] cursor-pointer font-medium">
                   + Attach File
                   <input type="file" onChange={handleAttachFile} className="hidden" />
                 </label>
@@ -879,7 +879,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
                       href={att.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="px-2.5 py-1 rounded-lg bg-[#F5F5F5] border border-[#E5E5E5] text-[11px] text-[#171717] hover:border-[#171717]"
+                      className="px-2.5 py-1 rounded-lg bg-[#F5F0E6] border border-[#D8CCBB] text-[11px] text-[#302720] hover:border-[#49372F]"
                     >
                       {att.name}
                     </a>
@@ -889,21 +889,21 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
             </div>
 
             {/* Comments */}
-            <div className="space-y-3 pt-2 border-t border-[#E5E5E5]">
-              <span className="text-xs font-semibold text-[#171717] flex items-center gap-1.5">
-                <MessageSquare className="w-3.5 h-3.5 text-[#525252]" />
+            <div className="space-y-3 pt-2 border-t border-[#D8CCBB]">
+              <span className="text-xs font-semibold text-[#302720] flex items-center gap-1.5">
+                <MessageSquare className="w-3.5 h-3.5 text-[#81766B]" />
                 Comments ({activeTask.comments.length})
               </span>
               <div className="space-y-2 max-h-40 overflow-y-auto">
                 {activeTask.comments.map((c) => (
-                  <div key={c.id} className="p-2.5 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5] text-xs">
+                  <div key={c.id} className="p-2.5 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB] text-xs">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="font-semibold text-[#171717]">{c.author_name}</span>
-                      <span className="text-[10px] text-[#525252]">
+                      <span className="font-semibold text-[#302720]">{c.author_name}</span>
+                      <span className="text-[10px] text-[#81766B]">
                         {new Date(c.created_at).toLocaleString()}
                       </span>
                     </div>
-                    <p className="text-[#525252]">{c.body}</p>
+                    <p className="text-[#81766B]">{c.body}</p>
                   </div>
                 ))}
               </div>
@@ -932,8 +932,8 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
             </div>
 
             {/* Activity & Delete */}
-            <div className="pt-3 border-t border-[#E5E5E5] flex items-center justify-between">
-              <div className="text-[11px] text-[#525252]">
+            <div className="pt-3 border-t border-[#D8CCBB] flex items-center justify-between">
+              <div className="text-[11px] text-[#81766B]">
                 {activeTask.activity[0]
                   ? `Latest: ${activeTask.activity[0].actor_name} ${activeTask.activity[0].action}`
                   : `Created ${new Date(activeTask.created_at).toLocaleDateString()}`}
@@ -943,7 +943,7 @@ export const TasksPage: React.FC<{ initialDisplayMode?: TaskDisplayMode }> = ({
                   await deleteTask(activeTask.id);
                   setSelectedTaskId(null);
                 }}
-                className="px-3 py-1.5 rounded-lg text-xs text-[#991B1B] hover:bg-[#F5ECEC] flex items-center gap-1"
+                className="px-3 py-1.5 rounded-lg text-xs text-[#9E4738] hover:bg-[#F5E4E1] flex items-center gap-1"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Delete Task</span>

@@ -88,27 +88,27 @@ export const AuthView: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#F5F0E6] flex flex-col lg:flex-row">
       {/* Left SaaS platform overview */}
-      <div className="lg:w-[46%] bg-[#FFFFFF] border-b lg:border-b-0 lg:border-r border-[#E5E5E5] p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
+      <div className="lg:w-[46%] bg-[#FFFDF7] border-b lg:border-b-0 lg:border-r border-[#D8CCBB] p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
         <div>
           <div className="inline-flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#171717] text-white flex items-center justify-center font-semibold text-sm tracking-tight">
+            <div className="w-8 h-8 rounded-lg bg-[#49372F] text-white flex items-center justify-center font-semibold text-sm tracking-tight">
               P
             </div>
-            <span className="text-base font-semibold tracking-[0.14em] text-[#171717]">
+            <span className="text-base font-semibold tracking-[0.14em] text-[#302720]">
               PLANNER
             </span>
           </div>
 
           <div className="mt-14 max-w-md">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#171717] mb-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#302720] mb-3">
               Multi-Company Social Platform
             </p>
-            <h1 className="text-3xl sm:text-4xl font-semibold text-[#171717] tracking-tight leading-[1.18]">
+            <h1 className="text-3xl sm:text-4xl font-semibold text-[#302720] tracking-tight leading-[1.18]">
               Centralized social media management for modern agencies.
             </h1>
-            <p className="mt-4 text-sm text-[#525252] leading-relaxed">
+            <p className="mt-4 text-sm text-[#81766B] leading-relaxed">
               Orchestrate client calendars, multi-platform publishing, media libraries, campaigns,
               approvals, and executive reporting from one workspace.
             </p>
@@ -116,15 +116,15 @@ export const AuthView: React.FC = () => {
         </div>
 
         <div className="mt-10 grid grid-cols-2 gap-4 max-w-md">
-          <div className="bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl p-4">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-[#525252]">Client Isolation</p>
-            <p className="text-sm font-medium text-[#171717] mt-1">
+          <div className="bg-[#F5F0E6] border border-[#D8CCBB] rounded-xl p-4">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-[#81766B]">Client Isolation</p>
+            <p className="text-sm font-medium text-[#302720] mt-1">
               Dedicated calendars, assets & reports per brand
             </p>
           </div>
-          <div className="bg-[#F5F5F5] border border-[#E5E5E5] rounded-xl p-4">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-[#525252]">MERN + Firebase</p>
-            <p className="text-sm font-medium text-[#171717] mt-1">
+          <div className="bg-[#F5F0E6] border border-[#D8CCBB] rounded-xl p-4">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-[#81766B]">MERN + Firebase</p>
+            <p className="text-sm font-medium text-[#302720] mt-1">
               MongoDB Atlas isolation, Firebase Auth & Storage
             </p>
           </div>
@@ -135,13 +135,13 @@ export const AuthView: React.FC = () => {
       <div className="flex-1 flex items-center justify-center p-6 sm:p-12">
         <div className="w-full max-w-md sf-card p-8 sm:p-10">
           <div className="mb-7">
-            <h2 className="text-2xl font-semibold text-[#171717] tracking-tight">
+            <h2 className="text-2xl font-semibold text-[#302720] tracking-tight">
               {mode === 'login' && 'Sign in to your workspace'}
               {mode === 'signup' && 'Create your agency account'}
               {mode === 'forgot' && 'Reset your password'}
               {mode === 'reset' && 'Set a new password'}
             </h2>
-            <p className="text-sm text-[#525252] mt-1">
+            <p className="text-sm text-[#81766B] mt-1">
               {mode === 'login' && 'Access your workspaces, client calendars, and reports.'}
               {mode === 'signup' && 'Provision a private workspace backed by MongoDB Atlas.'}
               {mode === 'forgot' && 'Enter your email and we will send a recovery link.'}
@@ -150,13 +150,13 @@ export const AuthView: React.FC = () => {
           </div>
 
           {error && (
-            <div className="mb-5 px-3.5 py-2.5 rounded-lg bg-[#F5ECEC] border border-[#E5D0D0] text-xs text-[#991B1B]">
+            <div className="mb-5 px-3.5 py-2.5 rounded-lg bg-[#F5E4E1] border border-[#DFBFB9] text-xs text-[#9E4738]">
               {error}
             </div>
           )}
 
           {info && (
-            <div className="mb-5 px-3.5 py-2.5 rounded-lg bg-[#EDF3EF] border border-[#D1DBD4] text-xs text-[#2F3E34]">
+            <div className="mb-5 px-3.5 py-2.5 rounded-lg bg-[#E7ECE4] border border-[#C8D3C2] text-xs text-[#465740]">
               {info}
             </div>
           )}
@@ -164,11 +164,11 @@ export const AuthView: React.FC = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'signup' && (
               <div>
-                <label className="block text-xs font-medium text-[#171717] mb-1.5">
+                <label className="block text-xs font-medium text-[#302720] mb-1.5">
                   Full Name
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-[#525252] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <User className="w-4 h-4 text-[#81766B] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={fullName}
@@ -182,11 +182,11 @@ export const AuthView: React.FC = () => {
 
             {mode !== 'reset' && (
               <div>
-                <label className="block text-xs font-medium text-[#171717] mb-1.5">
+                <label className="block text-xs font-medium text-[#302720] mb-1.5">
                   Work Email
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-[#525252] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-[#81766B] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     value={email}
@@ -201,7 +201,7 @@ export const AuthView: React.FC = () => {
             {(mode === 'login' || mode === 'signup' || mode === 'reset') && (
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-medium text-[#171717]">
+                  <label className="text-xs font-medium text-[#302720]">
                     {mode === 'reset' ? 'New Password' : 'Password'}
                   </label>
                   {mode === 'login' && (
@@ -211,14 +211,14 @@ export const AuthView: React.FC = () => {
                         setMode('forgot');
                         setError(null);
                       }}
-                      className="text-xs text-[#171717] hover:text-[#333333]"
+                      className="text-xs text-[#302720] hover:text-[#806451]"
                     >
                       Forgot password?
                     </button>
                   )}
                 </div>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[#525252] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-[#81766B] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
                     value={password}
@@ -233,7 +233,7 @@ export const AuthView: React.FC = () => {
             {mode === 'reset' && (
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#171717] mb-1.5">
+                  <label className="block text-xs font-medium text-[#302720] mb-1.5">
                     Reset Token
                   </label>
                   <input
@@ -245,11 +245,11 @@ export const AuthView: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#171717] mb-1.5">
+                  <label className="block text-xs font-medium text-[#302720] mb-1.5">
                     Confirm Password
                   </label>
                   <div className="relative">
-                    <KeyRound className="w-4 h-4 text-[#525252] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <KeyRound className="w-4 h-4 text-[#81766B] absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="password"
                       value={confirmPassword}
@@ -297,26 +297,26 @@ export const AuthView: React.FC = () => {
                 }}
                 className="sf-btn-secondary w-full py-2.5 px-4 text-xs flex items-center justify-center gap-2 disabled:opacity-60"
               >
-                <span className="w-4 h-4 rounded-full border border-[#171717] flex items-center justify-center text-[10px] font-bold">
+                <span className="w-4 h-4 rounded-full border border-[#49372F] flex items-center justify-center text-[10px] font-bold">
                   G
                 </span>
                 <span>Continue with Google (Firebase Auth)</span>
               </button>
               {!isFirebaseClientConfigured && (
-                <p className="text-[11px] text-[#737373] text-center mt-1.5">
+                <p className="text-[11px] text-[#81766B] text-center mt-1.5">
                   Configure VITE_FIREBASE_* keys in .env to enable Google OAuth sign-in.
                 </p>
               )}
             </div>
           )}
 
-          <div className="mt-5 pt-5 border-t border-[#E5E5E5] space-y-2.5">
+          <div className="mt-5 pt-5 border-t border-[#D8CCBB] space-y-2.5">
             <button
               type="button"
               onClick={() => void enterPreviewMode('super_admin')}
               className="sf-btn-secondary w-full py-2.5 px-4 text-xs flex items-center justify-center gap-2"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#525252]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#81766B]" />
               <span>Sign In as Seeded Super Admin</span>
             </button>
             <div className="grid grid-cols-2 gap-1.5">
@@ -349,12 +349,12 @@ export const AuthView: React.FC = () => {
                 Client (FineMark)
               </button>
             </div>
-            <p className="text-[11px] text-[#525252] text-center">
+            <p className="text-[11px] text-[#81766B] text-center">
               Quick role buttons authenticate via JWT + bcrypt against seeded MongoDB accounts.
             </p>
           </div>
 
-          <div className="mt-6 text-center text-xs text-[#525252]">
+          <div className="mt-6 text-center text-xs text-[#81766B]">
             {mode === 'login' ? (
               <>
                 New to PLANNER?{' '}
@@ -363,7 +363,7 @@ export const AuthView: React.FC = () => {
                     setMode('signup');
                     setError(null);
                   }}
-                  className="text-[#171717] font-medium hover:text-[#333333]"
+                  className="text-[#302720] font-medium hover:text-[#806451]"
                 >
                   Create an account
                 </button>
@@ -374,7 +374,7 @@ export const AuthView: React.FC = () => {
                   setMode('login');
                   setError(null);
                 }}
-                className="text-[#171717] font-medium hover:text-[#333333]"
+                className="text-[#302720] font-medium hover:text-[#806451]"
               >
                 Back to sign in
               </button>

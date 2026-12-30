@@ -40,12 +40,12 @@ const AuthenticatedShell: React.FC = () => {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#F5F5F5] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F5F0E6] flex items-center justify-center">
         <div className="sf-card px-8 py-6 text-center space-y-2">
-          <div className="w-8 h-8 rounded-lg bg-[#171717] text-white flex items-center justify-center font-semibold text-xs mx-auto">
+          <div className="w-8 h-8 rounded-lg bg-[#49372F] text-[#FFFDF7] flex items-center justify-center font-semibold text-xs mx-auto">
             P
           </div>
-          <p className="text-xs text-[#525252]">Loading PLANNER...</p>
+          <p className="text-xs text-[#81766B]">Loading PLANNER...</p>
         </div>
       </div>
     );
@@ -62,10 +62,10 @@ const AuthenticatedShell: React.FC = () => {
 
   if (isDeactivated) {
     return (
-      <div className="min-h-screen bg-[#F5F5F5] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[#F5F0E6] flex items-center justify-center p-4">
         <div className="sf-card max-w-md w-full p-6 text-center space-y-3">
           <h2 className="sf-section-title">Account Deactivated</h2>
-          <p className="text-xs text-[#525252]">
+          <p className="text-xs text-[#81766B]">
             Your workspace access has been deactivated by a Super Admin. Contact your administrator to reactivate your account.
           </p>
           <button type="button" onClick={() => signOut()} className="sf-btn-primary text-xs">
@@ -130,12 +130,14 @@ const AuthenticatedShell: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5] text-[#171717] flex">
+    <div className="min-h-screen bg-[#F5F0E6] text-[#302720] flex">
       <Sidebar mobileOpen={mobileMenuOpen} onCloseMobile={() => setMobileMenuOpen(false)} />
       <div className="flex-1 min-w-0 flex flex-col">
         <TopNav onOpenMobileMenu={() => setMobileMenuOpen(true)} />
         <main className="flex-1 p-4 sm:p-7 max-w-[1520px] w-full mx-auto">
-          {renderPage()}
+          <div key={activeRoute} className="sf-page-enter">
+            {renderPage()}
+          </div>
         </main>
       </div>
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />

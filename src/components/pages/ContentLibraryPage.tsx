@@ -146,14 +146,14 @@ export const ContentLibraryPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-semibold text-[#171717] tracking-tight">Content Library</h2>
-          <p className="text-xs text-[#525252] mt-1">
+          <h2 className="text-2xl font-semibold text-[#302720] tracking-tight">Content Library</h2>
+          <p className="text-xs text-[#81766B] mt-1">
             Centralized visual assets, brand folders, reusable captions, and curated hashtag sets.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-xl bg-[#FAFAFA] p-1 border border-[#E5E5E5]">
+          <div className="inline-flex rounded-xl bg-[#EAE1D2] p-1 border border-[#D8CCBB]">
             {([
               ['media', 'Media Gallery'],
               ['captions', 'Saved Captions'],
@@ -163,7 +163,7 @@ export const ContentLibraryPage: React.FC = () => {
                 key={id}
                 onClick={() => setTab(id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                  tab === id ? 'bg-[#FFFFFF] text-[#171717] shadow-xs' : 'text-[#525252]'
+                  tab === id ? 'bg-[#FFFDF7] text-[#302720] shadow-xs' : 'text-[#81766B]'
                 }`}
               >
                 {label}
@@ -177,7 +177,7 @@ export const ContentLibraryPage: React.FC = () => {
                 onClick={() => setFolderModalOpen(true)}
                 className="sf-btn-secondary px-3 py-2 text-xs flex items-center gap-1.5"
               >
-                <FolderPlus className="w-3.5 h-3.5 text-[#525252]" />
+                <FolderPlus className="w-3.5 h-3.5 text-[#81766B]" />
                 <span>New Folder</span>
               </button>
               <select
@@ -240,20 +240,20 @@ export const ContentLibraryPage: React.FC = () => {
                 onClick={() => setSelectedFolderId('all')}
                 className={`px-3 py-1.5 rounded-xl text-xs border transition-colors ${
                   selectedFolderId === 'all'
-                    ? 'bg-[#EEEEEE] border-[#171717] text-[#171717] font-medium'
-                    : 'bg-[#FFFFFF] border-[#E5E5E5] text-[#525252]'
+                    ? 'bg-[#EAE1D2] border-[#49372F] text-[#302720] font-medium'
+                    : 'bg-[#FFFDF7] border-[#D8CCBB] text-[#81766B]'
                 }`}
               >
                 All Assets ({mediaAssets.length})
               </button>
               {mediaFolders.map((f) => (
-                <div key={f.id} className="inline-flex items-center rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] overflow-hidden">
+                <div key={f.id} className="inline-flex items-center rounded-xl border border-[#D8CCBB] bg-[#FFFDF7] overflow-hidden">
                   <button
                     onClick={() => setSelectedFolderId(f.id)}
                     className={`px-3 py-1.5 text-xs transition-colors ${
                       selectedFolderId === f.id
-                        ? 'bg-[#EEEEEE] text-[#171717] font-medium'
-                        : 'text-[#525252] hover:bg-[#FAFAFA]'
+                        ? 'bg-[#EAE1D2] text-[#302720] font-medium'
+                        : 'text-[#81766B] hover:bg-[#EAE1D2]'
                     }`}
                   >
                     {f.name}
@@ -262,7 +262,7 @@ export const ContentLibraryPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setRenameTarget({ kind: 'folder', id: f.id, name: f.name })}
-                      className="px-1.5 py-1.5 text-[#737373] hover:text-[#171717] border-l border-[#E5E5E5]"
+                      className="px-1.5 py-1.5 text-[#81766B] hover:text-[#302720] border-l border-[#D8CCBB]"
                       title="Rename folder"
                     >
                       <Edit3 className="w-3 h-3" />
@@ -300,21 +300,21 @@ export const ContentLibraryPage: React.FC = () => {
                 <div key={asset.id} className="sf-card sf-card-hover overflow-hidden flex flex-col">
                   <div
                     onClick={() => setPreviewAsset(asset)}
-                    className="relative h-48 bg-[#F5F5F5] cursor-pointer group overflow-hidden"
+                    className="relative h-48 bg-[#F5F0E6] cursor-pointer group overflow-hidden"
                   >
                     {asset.media_type === 'video' || asset.media_type === 'reel' ? (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-[#525252]">
-                        <Film className="w-7 h-7 text-[#525252] mb-1" />
+                      <div className="w-full h-full flex flex-col items-center justify-center text-[#81766B]">
+                        <Film className="w-7 h-7 text-[#81766B] mb-1" />
                         <span className="text-xs capitalize">{asset.media_type} Asset</span>
                       </div>
                     ) : asset.media_type === 'document' ? (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-[#525252]">
-                        <FileText className="w-7 h-7 text-[#525252] mb-1" />
+                      <div className="w-full h-full flex flex-col items-center justify-center text-[#81766B]">
+                        <FileText className="w-7 h-7 text-[#81766B] mb-1" />
                         <span className="text-xs">Document</span>
                       </div>
                     ) : asset.media_type === 'design' ? (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-[#525252]">
-                        <Layers className="w-7 h-7 text-[#525252] mb-1" />
+                      <div className="w-full h-full flex flex-col items-center justify-center text-[#81766B]">
+                        <Layers className="w-7 h-7 text-[#81766B] mb-1" />
                         <span className="text-xs">Creative Design</span>
                       </div>
                     ) : (
@@ -330,20 +330,20 @@ export const ContentLibraryPage: React.FC = () => {
                   </div>
                   <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                     <div>
-                      <p className="text-xs font-medium text-[#171717] truncate">{asset.name}</p>
-                      <p className="text-[11px] text-[#525252] mt-0.5 truncate">
+                      <p className="text-xs font-medium text-[#302720] truncate">{asset.name}</p>
+                      <p className="text-[11px] text-[#81766B] mt-0.5 truncate">
                         {clients.find((c) => c.id === asset.client_id)?.name || 'Workspace'} · {formatBytes(asset.file_size)}
                       </p>
-                      <p className="text-[10px] text-[#525252] mt-0.5">
+                      <p className="text-[10px] text-[#81766B] mt-0.5">
                         Uploaded {new Date(asset.created_at).toLocaleDateString()}
                       </p>
                     </div>
-                    <div className="flex items-center justify-between pt-2 border-t border-[#E5E5E5]">
+                    <div className="flex items-center justify-between pt-2 border-t border-[#D8CCBB]">
                       <button
                         onClick={() =>
                           navigate('create-post', { media_urls: [asset.file_url] })
                         }
-                        className="text-[11px] font-medium text-[#171717] hover:text-[#333333] flex items-center gap-1"
+                        className="text-[11px] font-medium text-[#302720] hover:text-[#806451] flex items-center gap-1"
                       >
                         <PenSquare className="w-3 h-3" />
                         <span>Use in Post</span>
@@ -354,28 +354,28 @@ export const ContentLibraryPage: React.FC = () => {
                           download={asset.name}
                           target="_blank"
                           rel="noreferrer"
-                          className="p-1.5 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#FAFAFA]"
+                          className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#EAE1D2]"
                           title="Download"
                         >
                           <Download className="w-3.5 h-3.5" />
                         </a>
                         <button
                           onClick={() => setRenameTarget({ kind: 'asset', id: asset.id, name: asset.name })}
-                          className="p-1.5 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#FAFAFA]"
+                          className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#EAE1D2]"
                           title="Rename"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => setPreviewAsset(asset)}
-                          className="p-1.5 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#FAFAFA]"
+                          className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#EAE1D2]"
                           title="Preview"
                         >
                           <Eye className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => setDeleteTarget({ kind: 'asset', id: asset.id })}
-                          className="p-1.5 rounded-lg text-[#525252] hover:text-[#991B1B] hover:bg-[#F5ECEC]"
+                          className="p-1.5 rounded-lg text-[#81766B] hover:text-[#9E4738] hover:bg-[#F5E4E1]"
                           title="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -400,28 +400,28 @@ export const ContentLibraryPage: React.FC = () => {
                   <Badge variant="beige">{cap.category}</Badge>
                   {cap.platform && <PlatformPill platform={cap.platform} compact />}
                 </div>
-                <h4 className="text-sm font-semibold text-[#171717]">{cap.title}</h4>
-                <p className="text-xs text-[#525252] mt-2 leading-relaxed whitespace-pre-wrap">
+                <h4 className="text-sm font-semibold text-[#302720]">{cap.title}</h4>
+                <p className="text-xs text-[#81766B] mt-2 leading-relaxed whitespace-pre-wrap">
                   {cap.content}
                 </p>
               </div>
-              <div className="flex items-center justify-between pt-3 border-t border-[#E5E5E5]">
+              <div className="flex items-center justify-between pt-3 border-t border-[#D8CCBB]">
                 <button
                   onClick={() => navigate('create-post', { caption: cap.content })}
-                  className="text-xs font-medium text-[#171717] hover:text-[#333333]"
+                  className="text-xs font-medium text-[#302720] hover:text-[#806451]"
                 >
                   Use in Post
                 </button>
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => copyText(cap.id, cap.content)}
-                    className="p-1.5 rounded-lg text-[#525252] hover:bg-[#FAFAFA]"
+                    className="p-1.5 rounded-lg text-[#81766B] hover:bg-[#EAE1D2]"
                   >
-                    {copiedId === cap.id ? <Check className="w-3.5 h-3.5 text-[#5C6F63]" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedId === cap.id ? <Check className="w-3.5 h-3.5 text-[#82947B]" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
                   <button
                     onClick={() => setDeleteTarget({ kind: 'caption', id: cap.id })}
-                    className="p-1.5 rounded-lg text-[#525252] hover:text-[#991B1B] hover:bg-[#F5ECEC]"
+                    className="p-1.5 rounded-lg text-[#81766B] hover:text-[#9E4738] hover:bg-[#F5E4E1]"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -438,35 +438,35 @@ export const ContentLibraryPage: React.FC = () => {
           {hashtagCollections.map((col) => (
             <div key={col.id} className="sf-card p-5 flex flex-col justify-between gap-4">
               <div>
-                <h4 className="text-sm font-semibold text-[#171717] mb-2">{col.name}</h4>
+                <h4 className="text-sm font-semibold text-[#302720] mb-2">{col.name}</h4>
                 <div className="flex flex-wrap gap-1.5 mt-2">
                   {col.hashtags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-1 rounded-lg bg-[#F5F5F5] border border-[#E5E5E5] text-xs text-[#525252]"
+                      className="px-2.5 py-1 rounded-lg bg-[#F5F0E6] border border-[#D8CCBB] text-xs text-[#81766B]"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
               </div>
-              <div className="flex items-center justify-between pt-3 border-t border-[#E5E5E5]">
+              <div className="flex items-center justify-between pt-3 border-t border-[#D8CCBB]">
                 <button
                   onClick={() => navigate('create-post', { hashtags: col.hashtags })}
-                  className="text-xs font-medium text-[#171717] hover:text-[#333333]"
+                  className="text-xs font-medium text-[#302720] hover:text-[#806451]"
                 >
                   Use in Post
                 </button>
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => copyText(col.id, col.hashtags.join(' '))}
-                    className="p-1.5 rounded-lg text-[#525252] hover:bg-[#FAFAFA]"
+                    className="p-1.5 rounded-lg text-[#81766B] hover:bg-[#EAE1D2]"
                   >
-                    {copiedId === col.id ? <Check className="w-3.5 h-3.5 text-[#5C6F63]" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedId === col.id ? <Check className="w-3.5 h-3.5 text-[#82947B]" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
                   <button
                     onClick={() => deleteHashtagCollection(col.id)}
-                    className="p-1.5 rounded-lg text-[#525252] hover:text-[#991B1B] hover:bg-[#F5ECEC]"
+                    className="p-1.5 rounded-lg text-[#81766B] hover:text-[#9E4738] hover:bg-[#F5E4E1]"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -494,22 +494,22 @@ export const ContentLibraryPage: React.FC = () => {
               <iframe
                 src={previewAsset.file_url}
                 title={previewAsset.name}
-                className="w-full h-[420px] rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]"
+                className="w-full h-[420px] rounded-xl border border-[#D8CCBB] bg-[#EAE1D2]"
               />
             ) : previewAsset.media_type === 'document' ? (
-              <div className="p-10 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-center space-y-2">
-                <FileText className="w-10 h-10 text-[#525252] mx-auto" />
-                <p className="text-sm font-medium text-[#171717]">{previewAsset.name}</p>
-                <p className="text-xs text-[#525252]">Document ready for download.</p>
+              <div className="p-10 rounded-xl bg-[#EAE1D2] border border-[#D8CCBB] text-center space-y-2">
+                <FileText className="w-10 h-10 text-[#81766B] mx-auto" />
+                <p className="text-sm font-medium text-[#302720]">{previewAsset.name}</p>
+                <p className="text-xs text-[#81766B]">Document ready for download.</p>
               </div>
             ) : (
               <img
                 src={previewAsset.file_url}
                 alt={previewAsset.name}
-                className="w-full max-h-[420px] object-contain rounded-xl bg-[#F5F5F5] border border-[#E5E5E5]"
+                className="w-full max-h-[420px] object-contain rounded-xl bg-[#F5F0E6] border border-[#D8CCBB]"
               />
             )}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E5E5E5]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#D8CCBB]">
               <select
                 value={previewAsset.folder_id || ''}
                 onChange={async (e) => {

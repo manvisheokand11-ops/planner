@@ -221,7 +221,7 @@ export const AnalyticsPage: React.FC = () => {
               {dataSourceLabel}
             </Badge>
           </div>
-          <p className="text-xs text-[#525252] mt-1">
+          <p className="text-xs text-[#81766B] mt-1">
             Official API insights when connected, manually entered metrics, or clearly labeled demonstration samples.
           </p>
         </div>
@@ -273,7 +273,7 @@ export const AnalyticsPage: React.FC = () => {
             onClick={handleExportCSV}
             className="sf-btn-secondary px-3.5 py-2 text-xs flex items-center gap-1.5"
           >
-            <FileSpreadsheet className="w-3.5 h-3.5 text-[#525252]" />
+            <FileSpreadsheet className="w-3.5 h-3.5 text-[#81766B]" />
             <span>CSV Export</span>
           </button>
 
@@ -298,8 +298,8 @@ export const AnalyticsPage: React.FC = () => {
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
         {metricGrid.map(([label, val]) => (
           <div key={label} className="sf-card p-4">
-            <p className="text-[11px] uppercase tracking-wider text-[#525252]">{label}</p>
-            <p className="text-xl font-semibold text-[#171717] mt-2">{val}</p>
+            <p className="text-[11px] uppercase tracking-wider text-[#81766B]">{label}</p>
+            <p className="text-xl font-semibold text-[#302720] mt-2">{val}</p>
           </div>
         ))}
       </div>
@@ -309,33 +309,33 @@ export const AnalyticsPage: React.FC = () => {
         <div className="sf-card p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-semibold text-[#171717]">Follower Growth</h3>
-              <p className="text-xs text-[#525252]">Net audience trajectory ({dataSourceLabel})</p>
+              <h3 className="text-sm font-semibold text-[#302720]">Follower Growth</h3>
+              <p className="text-xs text-[#81766B]">Net audience trajectory ({dataSourceLabel})</p>
             </div>
-            <Download className="w-4 h-4 text-[#525252]" />
+            <Download className="w-4 h-4 text-[#81766B]" />
           </div>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={filteredSeries} margin={{ top: 6, right: 10, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" vertical={false} />
-                <XAxis dataKey="label" tick={{ fill: '#525252', fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis domain={['auto', 'auto']} tick={{ fill: '#525252', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#D8CCBB" vertical={false} />
+                <XAxis dataKey="label" tick={{ fill: '#81766B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis domain={['auto', 'auto']} tick={{ fill: '#81766B', fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #E5E5E5',
+                    backgroundColor: '#FFFDF7',
+                    border: '1px solid #D8CCBB',
                     borderRadius: '10px',
                     fontSize: '12px',
-                    color: '#171717',
+                    color: '#302720',
                   }}
                 />
                 <Line
                   type="monotone"
                   dataKey="followers"
                   name="Total Followers"
-                  stroke="#171717"
+                  stroke="#49372F"
                   strokeWidth={2.2}
-                  dot={{ r: 3, fill: '#171717' }}
+                  dot={{ r: 3, fill: '#49372F' }}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -345,27 +345,27 @@ export const AnalyticsPage: React.FC = () => {
         <div className="sf-card p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-semibold text-[#171717]">Reach & Impressions</h3>
-              <p className="text-xs text-[#525252]">Visibility vs. total impressions ({dataSourceLabel})</p>
+              <h3 className="text-sm font-semibold text-[#302720]">Reach & Impressions</h3>
+              <p className="text-xs text-[#81766B]">Visibility vs. total impressions ({dataSourceLabel})</p>
             </div>
           </div>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={filteredSeries} margin={{ top: 6, right: 10, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" vertical={false} />
-                <XAxis dataKey="label" tick={{ fill: '#525252', fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: '#525252', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#D8CCBB" vertical={false} />
+                <XAxis dataKey="label" tick={{ fill: '#81766B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: '#81766B', fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #E5E5E5',
+                    backgroundColor: '#FFFDF7',
+                    border: '1px solid #D8CCBB',
                     borderRadius: '10px',
                     fontSize: '12px',
-                    color: '#171717',
+                    color: '#302720',
                   }}
                 />
-                <Area type="monotone" dataKey="impressions" stroke="#737373" fill="#F5F5F5" fillOpacity={0.7} />
-                <Area type="monotone" dataKey="reach" stroke="#171717" fill="#E5E5E5" fillOpacity={0.55} />
+                <Area type="monotone" dataKey="impressions" stroke="#B99A72" fill="#EAE1D2" fillOpacity={0.75} />
+                <Area type="monotone" dataKey="reach" stroke="#49372F" fill="#806451" fillOpacity={0.28} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -375,24 +375,24 @@ export const AnalyticsPage: React.FC = () => {
       {/* Platform Comparison & Best Performing Content */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div className="sf-card p-6">
-          <h3 className="text-sm font-semibold text-[#171717] mb-1">Platform Comparison</h3>
-          <p className="text-xs text-[#525252] mb-4">Followers & content volume</p>
+          <h3 className="text-sm font-semibold text-[#302720] mb-1">Platform Comparison</h3>
+          <p className="text-xs text-[#81766B] mb-4">Followers & content volume</p>
           <div className="h-60">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={platformComparisonData} layout="vertical" margin={{ left: 10, right: 16 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" horizontal={false} />
-                <XAxis type="number" tick={{ fill: '#525252', fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis dataKey="name" type="category" tick={{ fill: '#171717', fontSize: 11 }} axisLine={false} tickLine={false} width={75} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#D8CCBB" horizontal={false} />
+                <XAxis type="number" tick={{ fill: '#81766B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis dataKey="name" type="category" tick={{ fill: '#302720', fontSize: 11 }} axisLine={false} tickLine={false} width={75} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #E5E5E5',
+                    backgroundColor: '#FFFDF7',
+                    border: '1px solid #D8CCBB',
                     borderRadius: '10px',
                     fontSize: '12px',
-                    color: '#171717',
+                    color: '#302720',
                   }}
                 />
-                <Bar dataKey="followers" name="Followers" fill="#171717" radius={[0, 6, 6, 0]} />
+                <Bar dataKey="followers" name="Followers" fill="#806451" radius={[0, 6, 6, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -401,14 +401,14 @@ export const AnalyticsPage: React.FC = () => {
         <div className="sf-card p-6 lg:col-span-2">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-semibold text-[#171717]">Best Performing Content</h3>
-              <p className="text-xs text-[#525252]">Ranked by organic reach ({dataSourceLabel})</p>
+              <h3 className="text-sm font-semibold text-[#302720]">Best Performing Content</h3>
+              <p className="text-xs text-[#81766B]">Ranked by organic reach ({dataSourceLabel})</p>
             </div>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#E5E5E5] text-[11px] uppercase tracking-wider text-[#525252]">
+                <tr className="border-b border-[#D8CCBB] text-[11px] uppercase tracking-wider text-[#81766B]">
                   <th className="pb-2.5 font-medium">Post</th>
                   <th className="pb-2.5 font-medium">Channels</th>
                   <th className="pb-2.5 font-medium">Status</th>
@@ -417,14 +417,14 @@ export const AnalyticsPage: React.FC = () => {
                   <th className="pb-2.5 font-medium text-right">Saves</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E5E5] text-xs">
+              <tbody className="divide-y divide-[#D8CCBB] text-xs">
                 {bestPosts.map((post) => (
-                  <tr key={post.id} className="hover:bg-[#F5F5F5]/60">
+                  <tr key={post.id} className="hover:bg-[#F5F0E6]/60">
                     <td className="py-3 pr-4 max-w-xs">
-                      <p className="font-medium text-[#171717] truncate">
+                      <p className="font-medium text-[#302720] truncate">
                         {post.title || post.caption}
                       </p>
-                      <p className="text-[11px] text-[#525252] truncate">{post.caption}</p>
+                      <p className="text-[11px] text-[#81766B] truncate">{post.caption}</p>
                     </td>
                     <td className="py-3 pr-4">
                       <div className="flex gap-1">
@@ -436,13 +436,13 @@ export const AnalyticsPage: React.FC = () => {
                     <td className="py-3 pr-4">
                       <PostStatusBadge status={post.status} compact />
                     </td>
-                    <td className="py-3 text-right font-medium text-[#171717]">
+                    <td className="py-3 text-right font-medium text-[#302720]">
                       {formatNumber(post.metrics?.reach ?? 0)}
                     </td>
-                    <td className="py-3 text-right text-[#525252]">
+                    <td className="py-3 text-right text-[#81766B]">
                       {formatNumber(post.metrics?.likes ?? 0)}
                     </td>
-                    <td className="py-3 text-right text-[#525252]">
+                    <td className="py-3 text-right text-[#81766B]">
                       {formatNumber(post.metrics?.saves ?? 0)}
                     </td>
                   </tr>
@@ -474,7 +474,7 @@ export const AnalyticsPage: React.FC = () => {
         >
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-[11px] font-medium text-[#171717] mb-1">Date</label>
+              <label className="block text-[11px] font-medium text-[#302720] mb-1">Date</label>
               <input
                 type="date"
                 required
@@ -499,7 +499,7 @@ export const AnalyticsPage: React.FC = () => {
               ] as const
             ).map(([key, label]) => (
               <div key={key}>
-                <label className="block text-[11px] font-medium text-[#171717] mb-1">{label}</label>
+                <label className="block text-[11px] font-medium text-[#302720] mb-1">{label}</label>
                 <input
                   type="number"
                   step={key === 'engagement_rate' ? '0.01' : '1'}

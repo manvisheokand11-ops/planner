@@ -161,8 +161,8 @@ export const CampaignsPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-semibold text-[#171717] tracking-tight">Campaign Management</h2>
-          <p className="text-xs text-[#525252] mt-1">
+          <h2 className="text-2xl font-semibold text-[#302720] tracking-tight">Campaign Management</h2>
+          <p className="text-xs text-[#81766B] mt-1">
             Organize multi-company campaigns with timelines, objectives, assigned team members, and linked posts.
           </p>
         </div>
@@ -240,13 +240,13 @@ export const CampaignsPage: React.FC = () => {
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <Badge variant={st.variant}>{st.label}</Badge>
-                        <span className="text-[11px] font-medium text-[#525252]">
+                        <span className="text-[11px] font-medium text-[#81766B]">
                           {comp?.name || 'General Workspace'}
                         </span>
                         {cmp.is_demo && <Badge variant="beige">Demo Metrics</Badge>}
                       </div>
-                      <h3 className="text-base font-semibold text-[#171717] mt-2">{cmp.name}</h3>
-                      <p className="text-xs text-[#171717] font-medium mt-0.5">{cmp.objective}</p>
+                      <h3 className="text-base font-semibold text-[#302720] mt-2">{cmp.name}</h3>
+                      <p className="text-xs text-[#302720] font-medium mt-0.5">{cmp.objective}</p>
                     </div>
 
                     {canEditContent && (
@@ -254,7 +254,7 @@ export const CampaignsPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => openEditModal(cmp)}
-                          className="p-1.5 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#FAFAFA]"
+                          className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#EAE1D2]"
                           title="Edit Campaign"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
@@ -262,7 +262,7 @@ export const CampaignsPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setDeleteTargetId(cmp.id)}
-                          className="p-1.5 rounded-lg text-[#525252] hover:text-[#991B1B] hover:bg-[#F5ECEC]/60"
+                          className="p-1.5 rounded-lg text-[#81766B] hover:text-[#9E4738] hover:bg-[#F5E4E1]/60"
                           title="Delete Campaign"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -272,7 +272,7 @@ export const CampaignsPage: React.FC = () => {
                   </div>
 
                   {cmp.description && (
-                    <p className="text-xs text-[#525252] leading-relaxed">{cmp.description}</p>
+                    <p className="text-xs text-[#81766B] leading-relaxed">{cmp.description}</p>
                   )}
 
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -282,34 +282,34 @@ export const CampaignsPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-3 border-t border-[#E5E5E5]">
+                <div className="space-y-3 pt-3 border-t border-[#D8CCBB]">
                   <div className="grid grid-cols-3 gap-2 text-xs">
                     <div>
-                      <p className="text-[11px] text-[#525252]">Timeline</p>
-                      <p className="font-medium text-[#171717] mt-0.5 flex items-center gap-1">
-                        <Calendar className="w-3 h-3 text-[#525252]" />
+                      <p className="text-[11px] text-[#81766B]">Timeline</p>
+                      <p className="font-medium text-[#302720] mt-0.5 flex items-center gap-1">
+                        <Calendar className="w-3 h-3 text-[#81766B]" />
                         <span>
                           {cmp.start_date.slice(5)} → {cmp.end_date.slice(5)}
                         </span>
                       </p>
                     </div>
                     <div>
-                      <p className="text-[11px] text-[#525252]">Budget</p>
-                      <p className="font-semibold text-[#171717] mt-0.5">
+                      <p className="text-[11px] text-[#81766B]">Budget</p>
+                      <p className="font-semibold text-[#302720] mt-0.5">
                         {formatCurrency(cmp.budget || 0, cmp.currency || 'INR')}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[11px] text-[#525252]">Reach / Posts</p>
-                      <p className="font-semibold text-[#171717] mt-0.5">
+                      <p className="text-[11px] text-[#81766B]">Reach / Posts</p>
+                      <p className="font-semibold text-[#302720] mt-0.5">
                         {formatNumber(cmp.metrics?.reach ?? 0)} · {linkedPosts.length} posts
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E5E5E5]">
-                    <div className="flex items-center gap-1.5 text-[11px] text-[#525252]">
-                      <Users className="w-3.5 h-3.5 text-[#525252]" />
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#D8CCBB]">
+                    <div className="flex items-center gap-1.5 text-[11px] text-[#81766B]">
+                      <Users className="w-3.5 h-3.5 text-[#81766B]" />
                       <span>
                         {assignedMembers.length > 0
                           ? assignedMembers.map((m) => m.full_name).join(', ')
@@ -327,7 +327,7 @@ export const CampaignsPage: React.FC = () => {
                             platforms: cmp.platforms,
                           })
                         }
-                        className="text-xs font-medium text-[#171717] hover:text-[#333333]"
+                        className="text-xs font-medium text-[#302720] hover:text-[#806451]"
                       >
                         + Add Campaign Post
                       </button>
@@ -350,7 +350,7 @@ export const CampaignsPage: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Campaign Name *</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Campaign Name *</label>
               <input
                 type="text"
                 required
@@ -361,7 +361,7 @@ export const CampaignsPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Company</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Company</label>
               <select
                 value={form.client_id}
                 onChange={(e) => setForm({ ...form, client_id: e.target.value })}
@@ -379,7 +379,7 @@ export const CampaignsPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Objective</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Objective</label>
               <input
                 type="text"
                 value={form.objective}
@@ -388,7 +388,7 @@ export const CampaignsPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Status</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Status</label>
               <select
                 value={form.status}
                 onChange={(e) => setForm({ ...form, status: e.target.value as Campaign['status'] })}
@@ -404,7 +404,7 @@ export const CampaignsPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Start Date</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Start Date</label>
               <input
                 type="date"
                 value={form.start_date}
@@ -413,7 +413,7 @@ export const CampaignsPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">End Date</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">End Date</label>
               <input
                 type="date"
                 value={form.end_date}
@@ -425,7 +425,7 @@ export const CampaignsPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Budget</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Budget</label>
               <input
                 type="number"
                 min={0}
@@ -435,7 +435,7 @@ export const CampaignsPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Currency</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Currency</label>
               <select
                 value={form.currency}
                 onChange={(e) => setForm({ ...form, currency: e.target.value })}
@@ -449,7 +449,7 @@ export const CampaignsPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Target Audience</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Target Audience</label>
               <input
                 type="text"
                 value={form.target_audience}
@@ -461,7 +461,7 @@ export const CampaignsPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">Description</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1">Description</label>
             <textarea
               rows={2}
               value={form.description}
@@ -472,7 +472,7 @@ export const CampaignsPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1.5">Platforms</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1.5">Platforms</label>
             <div className="flex flex-wrap gap-1.5">
               {PLATFORM_LIST.map((pl) => {
                 const selected = form.platforms.includes(pl.id);
@@ -483,8 +483,8 @@ export const CampaignsPage: React.FC = () => {
                     onClick={() => togglePlatform(pl.id)}
                     className={`px-2.5 py-1 rounded-lg text-xs border transition-colors ${
                       selected
-                        ? 'bg-[#EEEEEE] border-[#171717] text-[#171717] font-medium'
-                        : 'bg-[#FFFFFF] border-[#E5E5E5] text-[#525252]'
+                        ? 'bg-[#EAE1D2] border-[#49372F] text-[#302720] font-medium'
+                        : 'bg-[#FFFDF7] border-[#D8CCBB] text-[#81766B]'
                     }`}
                   >
                     {pl.label}
@@ -495,7 +495,7 @@ export const CampaignsPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1.5">
+            <label className="block text-xs font-medium text-[#302720] mb-1.5">
               Assigned Team Members
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -508,8 +508,8 @@ export const CampaignsPage: React.FC = () => {
                     onClick={() => toggleMember(m.id)}
                     className={`px-2.5 py-1 rounded-lg text-xs border transition-colors ${
                       selected
-                        ? 'bg-[#EDF3EF] border-[#5C6F63] text-[#171717] font-medium'
-                        : 'bg-[#FFFFFF] border-[#E5E5E5] text-[#525252]'
+                        ? 'bg-[#E7ECE4] border-[#82947B] text-[#302720] font-medium'
+                        : 'bg-[#FFFDF7] border-[#D8CCBB] text-[#81766B]'
                     }`}
                   >
                     {m.full_name}
@@ -519,7 +519,7 @@ export const CampaignsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
+          <div className="flex justify-end gap-2 pt-2 border-t border-[#D8CCBB]">
             <button
               type="button"
               onClick={() => setModalOpen(false)}

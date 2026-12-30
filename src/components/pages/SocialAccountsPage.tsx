@@ -200,7 +200,7 @@ export const SocialAccountsPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="sf-page-title">Social Accounts & Official OAuth</h2>
-          <p className="text-xs text-[#525252] mt-1">
+          <p className="text-xs text-[#81766B] mt-1">
             Official API connections, token expiry checks, scope validation, and manual planning profiles.
           </p>
         </div>
@@ -217,9 +217,9 @@ export const SocialAccountsPage: React.FC = () => {
       </div>
 
       {/* Security & Capabilities Banner */}
-      <div className="sf-card p-4 flex flex-wrap items-center justify-between gap-3 bg-[#FAFAFA]">
-        <div className="flex items-center gap-2 text-xs text-[#171717]">
-          <ShieldCheck className="w-4 h-4 text-[#525252] shrink-0" />
+      <div className="sf-card p-4 flex flex-wrap items-center justify-between gap-3 bg-[#EAE1D2]">
+        <div className="flex items-center gap-2 text-xs text-[#302720]">
+          <ShieldCheck className="w-4 h-4 text-[#81766B] shrink-0" />
           <span>
             Tokens are AES-GCM encrypted server-side; PLANNER never simulates OAuth connections or exposes App Secrets to the browser.
           </span>
@@ -261,7 +261,7 @@ export const SocialAccountsPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-full bg-[#EEEEEE] border border-[#D4D4D4] flex items-center justify-center text-sm font-semibold text-[#171717] shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-[#EAE1D2] border border-[#D8CCBB] flex items-center justify-center text-sm font-semibold text-[#302720] shrink-0">
                     {acc.avatar_url ? (
                       <img src={acc.avatar_url} alt="" className="w-full h-full rounded-full object-cover" />
                     ) : (
@@ -269,36 +269,36 @@ export const SocialAccountsPage: React.FC = () => {
                     )}
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-sm font-semibold text-[#171717] truncate">{acc.account_name}</h3>
-                    <p className="text-xs text-[#525252] truncate">{acc.handle}</p>
-                    {client && <p className="text-[11px] text-[#171717] mt-0.5 truncate">{client.name}</p>}
+                    <h3 className="text-sm font-semibold text-[#302720] truncate">{acc.account_name}</h3>
+                    <p className="text-xs text-[#81766B] truncate">{acc.handle}</p>
+                    {client && <p className="text-[11px] text-[#302720] mt-0.5 truncate">{client.name}</p>}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-[#E5E5E5] text-xs">
+                <div className="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-[#D8CCBB] text-xs">
                   <div>
-                    <p className="text-[11px] text-[#525252]">Followers</p>
-                    <p className="font-semibold text-[#171717] mt-0.5">{formatNumber(acc.followers_count)}</p>
+                    <p className="text-[11px] text-[#81766B]">Followers</p>
+                    <p className="font-semibold text-[#302720] mt-0.5">{formatNumber(acc.followers_count)}</p>
                   </div>
                   <div>
-                    <p className="text-[11px] text-[#525252]">Last Sync</p>
-                    <p className="font-medium text-[#171717] mt-0.5">
+                    <p className="text-[11px] text-[#81766B]">Last Sync</p>
+                    <p className="font-medium text-[#302720] mt-0.5">
                       {acc.last_synced_at ? new Date(acc.last_synced_at).toLocaleDateString() : 'Not synced'}
                     </p>
                   </div>
                 </div>
 
                 {acc.scopes && acc.scopes.length > 0 && (
-                  <p className="text-[10px] text-[#737373] mt-2 truncate">
+                  <p className="text-[10px] text-[#81766B] mt-2 truncate">
                     Scopes: {acc.scopes.join(', ')}
                   </p>
                 )}
                 {acc.last_error && (
-                  <p className="text-[11px] text-[#991B1B] mt-2">{acc.last_error}</p>
+                  <p className="text-[11px] text-[#9E4738] mt-2">{acc.last_error}</p>
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E5E5E5]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#D8CCBB]">
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => syncSocialAccount(acc.id)}
@@ -334,7 +334,7 @@ export const SocialAccountsPage: React.FC = () => {
                             oauth_configured: false,
                           })
                         }
-                        className="p-1.5 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#F5F5F5]"
+                        className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#F5F0E6]"
                         title="Disconnect OAuth"
                       >
                         <Unplug className="w-3.5 h-3.5" />
@@ -342,7 +342,7 @@ export const SocialAccountsPage: React.FC = () => {
                     )}
                     <button
                       onClick={() => deleteSocialAccount(acc.id)}
-                      className="p-1.5 rounded-lg text-[#525252] hover:text-[#991B1B] hover:bg-[#F5ECEC]"
+                      className="p-1.5 rounded-lg text-[#81766B] hover:text-[#9E4738] hover:bg-[#F5E4E1]"
                       title="Remove account"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -361,9 +361,9 @@ export const SocialAccountsPage: React.FC = () => {
           <h3 className="sf-section-title">Official API Capabilities & Limitations</h3>
           <div className="space-y-2">
             {(['instagram', 'facebook', 'linkedin', 'youtube', 'pinterest'] as SocialPlatform[]).map((p) => (
-              <div key={p} className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
-                <p className="font-semibold text-[#171717]">{PLATFORMS[p].label}</p>
-                <p className="text-[#525252] mt-0.5">{API_LIMITATION_NOTES[p]}</p>
+              <div key={p} className="p-3 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] text-xs">
+                <p className="font-semibold text-[#302720]">{PLATFORMS[p].label}</p>
+                <p className="text-[#81766B] mt-0.5">{API_LIMITATION_NOTES[p]}</p>
               </div>
             ))}
           </div>
@@ -372,14 +372,14 @@ export const SocialAccountsPage: React.FC = () => {
         <div className="sf-card p-6 space-y-3">
           <h3 className="sf-section-title">API Connection & Error Logs</h3>
           {apiErrorLogs.length === 0 ? (
-            <p className="text-xs text-[#525252]">No API events recorded yet.</p>
+            <p className="text-xs text-[#81766B]">No API events recorded yet.</p>
           ) : (
             <div className="space-y-2 max-h-80 overflow-y-auto">
               {apiErrorLogs.slice(0, 20).map((log) => (
-                <div key={log.id} className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs flex items-start justify-between gap-2">
+                <div key={log.id} className="p-3 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] text-xs flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-[#171717] uppercase">{log.platform}</span>
+                      <span className="font-semibold text-[#302720] uppercase">{log.platform}</span>
                       <Badge
                         variant={
                           log.status === 'success' ? 'sage' : log.status === 'error' ? 'error' : 'beige'
@@ -388,9 +388,9 @@ export const SocialAccountsPage: React.FC = () => {
                         {log.action} · {log.status}
                       </Badge>
                     </div>
-                    <p className="text-[#525252] mt-1">{log.message}</p>
+                    <p className="text-[#81766B] mt-1">{log.message}</p>
                   </div>
-                  <span className="text-[10px] text-[#737373] whitespace-nowrap">
+                  <span className="text-[10px] text-[#81766B] whitespace-nowrap">
                     {new Date(log.created_at).toLocaleTimeString()}
                   </span>
                 </div>
@@ -410,7 +410,7 @@ export const SocialAccountsPage: React.FC = () => {
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Platform</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Platform</label>
               <select
                 value={platform}
                 onChange={(e) => {
@@ -427,7 +427,7 @@ export const SocialAccountsPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Company</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Company</label>
               <select
                 value={clientId}
                 onChange={(e) => setClientId(e.target.value)}
@@ -443,10 +443,10 @@ export const SocialAccountsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5] space-y-2.5">
+          <div className="p-4 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB] space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#171717]">
-                <KeyRound className="w-4 h-4 text-[#525252]" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#302720]">
+                <KeyRound className="w-4 h-4 text-[#81766B]" />
                 <span>Authorize {PLATFORMS[platform].label} via OAuth</span>
               </div>
               <button
@@ -458,17 +458,17 @@ export const SocialAccountsPage: React.FC = () => {
                 {checkingOAuth ? 'Checking...' : 'Connect OAuth'}
               </button>
             </div>
-            <p className="text-[11px] text-[#525252]">{API_LIMITATION_NOTES[platform]}</p>
+            <p className="text-[11px] text-[#81766B]">{API_LIMITATION_NOTES[platform]}</p>
             {oauthStatusMsg && (
-              <div className="p-2.5 rounded-lg bg-[#FFFFFF] border border-[#D4D4D4] text-[11px] text-[#171717] flex items-start gap-2">
-                <AlertCircle className="w-3.5 h-3.5 text-[#525252] shrink-0 mt-0.5" />
+              <div className="p-2.5 rounded-lg bg-[#FFFDF7] border border-[#D8CCBB] text-[11px] text-[#302720] flex items-start gap-2">
+                <AlertCircle className="w-3.5 h-3.5 text-[#81766B] shrink-0 mt-0.5" />
                 <span>{oauthStatusMsg}</span>
               </div>
             )}
           </div>
 
-          <form onSubmit={handleSavePlanningProfile} className="space-y-3 pt-2 border-t border-[#E5E5E5]">
-            <p className="text-xs font-medium text-[#171717]">
+          <form onSubmit={handleSavePlanningProfile} className="space-y-3 pt-2 border-t border-[#D8CCBB]">
+            <p className="text-xs font-medium text-[#302720]">
               Or add profile for content planning & manual publishing (Disconnected):
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

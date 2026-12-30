@@ -1,56 +1,60 @@
 @import "tailwindcss";
 
 :root {
-  --bg-main: #F5F5F5;
-  --bg-sidebar: #FFFFFF;
-  --bg-header: #FFFFFF;
-  --bg-card: #FFFFFF;
-  --bg-secondary: #FAFAFA;
-  --text-primary: #171717;
-  --text-secondary: #525252;
-  --text-muted: #737373;
-  --accent: #171717;
-  --accent-hover: #333333;
-  --border: #E5E5E5;
-  --bg-input: #FFFFFF;
-  --bg-hover: #F5F5F5;
-  --bg-active: #EEEEEE;
+  --bg-main: #F5F0E6;
+  --bg-sidebar: #49372F;
+  --bg-header: #FFFDF7;
+  --bg-card: #FFFDF7;
+  --bg-secondary: #EAE1D2;
+  --text-primary: #302720;
+  --text-secondary: #81766B;
+  --text-muted: #9A8E82;
+  --accent: #49372F;
+  --accent-secondary: #806451;
+  --accent-highlight: #B99A72;
+  --accent-hover: #806451;
+  --border: #D8CCBB;
+  --bg-input: #FFFDF7;
+  --bg-hover: #EAE1D2;
+  --bg-active: #634C41;
+  --success: #82947B;
+  --warning: #C18A70;
 }
 
 @theme {
   --font-sans: "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --color-bw-bg: #F5F5F5;
-  --color-bw-sidebar: #FFFFFF;
-  --color-bw-card: #FFFFFF;
-  --color-bw-secondary: #FAFAFA;
-  --color-bw-text: #171717;
-  --color-bw-text-secondary: #525252;
-  --color-bw-muted: #737373;
-  --color-bw-accent: #171717;
-  --color-bw-accent-hover: #333333;
-  --color-bw-border: #E5E5E5;
-  --color-bw-hover: #F5F5F5;
-  --color-bw-active: #EEEEEE;
+  --color-bw-bg: #F5F0E6;
+  --color-bw-sidebar: #49372F;
+  --color-bw-card: #FFFDF7;
+  --color-bw-secondary: #EAE1D2;
+  --color-bw-text: #302720;
+  --color-bw-text-secondary: #81766B;
+  --color-bw-muted: #9A8E82;
+  --color-bw-accent: #49372F;
+  --color-bw-accent-hover: #806451;
+  --color-bw-border: #D8CCBB;
+  --color-bw-hover: #EAE1D2;
+  --color-bw-active: #634C41;
 }
 
 @layer base {
   html {
     font-family: "Inter", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background-color: #F5F5F5;
-    color: #171717;
+    background-color: #F5F0E6;
+    color: #302720;
   }
 
   body {
     margin: 0;
-    background-color: #F5F5F5;
-    color: #171717;
+    background-color: #F5F0E6;
+    color: #302720;
     font-size: 13px;
     line-height: 1.5;
   }
 
   input[type="checkbox"],
   input[type="radio"] {
-    accent-color: #171717;
+    accent-color: #49372F;
   }
 
   svg.lucide {
@@ -64,42 +68,49 @@
   line-height: 1.25;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #171717;
+  color: #302720;
 }
 
 .sf-section-title {
   font-size: 16px;
   line-height: 1.35;
   font-weight: 600;
-  color: #171717;
+  color: #302720;
 }
 
 .sf-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E5E5E5;
-  border-radius: 10px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  background-color: #FFFDF7;
+  border: 1px solid #D8CCBB;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(73, 55, 47, 0.045);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.sf-card:hover:not(:has(.sf-card)) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(73, 55, 47, 0.08);
+  border-color: #C9BA9F;
 }
 
 .sf-input {
   width: 100%;
-  background-color: #FFFFFF;
-  border: 1px solid #E5E5E5;
+  background-color: #FFFDF7;
+  border: 1px solid #D8CCBB;
   border-radius: 8px;
   padding: 8px 12px;
   font-size: 13px;
-  color: #171717;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  color: #302720;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
 }
 
 .sf-input::placeholder {
-  color: #737373;
+  color: #81766B;
 }
 
 .sf-input:focus {
   outline: none;
-  border-color: #171717;
-  box-shadow: 0 0 0 2px rgba(23, 23, 23, 0.08);
+  border-color: #806451;
+  box-shadow: 0 0 0 3px rgba(185, 154, 114, 0.22);
 }
 
 .sf-btn-primary {
@@ -107,21 +118,26 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background-color: #171717;
-  color: #FFFFFF;
-  border: 1px solid #171717;
+  background-color: #49372F;
+  color: #FFFDF7;
+  border: 1px solid #49372F;
   border-radius: 8px;
   padding: 8px 14px;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.25;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease, box-shadow 160ms ease;
 }
 
 .sf-btn-primary:hover:not(:disabled) {
-  background-color: #333333;
-  border-color: #333333;
+  background-color: #806451;
+  border-color: #806451;
+  box-shadow: 0 3px 10px rgba(73, 55, 47, 0.16);
+}
+
+.sf-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .sf-btn-primary:disabled {
@@ -134,21 +150,25 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background-color: #FFFFFF;
-  color: #171717;
-  border: 1px solid #E5E5E5;
+  background-color: #EAE1D2;
+  color: #302720;
+  border: 1px solid #D8CCBB;
   border-radius: 8px;
   padding: 8px 14px;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.25;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease;
 }
 
 .sf-btn-secondary:hover:not(:disabled) {
-  background-color: #F5F5F5;
-  border-color: #D4D4D4;
+  background-color: #E1D5C3;
+  border-color: #B99A72;
+}
+
+.sf-btn-secondary:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .sf-btn-secondary:disabled {
@@ -162,7 +182,7 @@
   justify-content: center;
   gap: 6px;
   background-color: transparent;
-  color: #525252;
+  color: #81766B;
   border: 1px solid transparent;
   border-radius: 8px;
   padding: 6px 10px;
@@ -170,12 +190,16 @@
   font-weight: 500;
   line-height: 1.25;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease, transform 120ms ease;
 }
 
 .sf-btn-tertiary:hover:not(:disabled) {
-  background-color: #F5F5F5;
-  color: #171717;
+  background-color: #EAE1D2;
+  color: #302720;
+}
+
+.sf-btn-tertiary:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .sf-btn-destructive {
@@ -183,48 +207,71 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background-color: #991B1B;
-  color: #FFFFFF;
-  border: 1px solid #991B1B;
+  background-color: #9E4738;
+  color: #FFFDF7;
+  border: 1px solid #9E4738;
   border-radius: 8px;
   padding: 8px 14px;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.25;
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease, transform 120ms ease;
 }
 
 .sf-btn-destructive:hover:not(:disabled) {
-  background-color: #7F1D1D;
+  background-color: #83382B;
+}
+
+.sf-btn-destructive:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .sf-table {
   width: 100%;
   border-collapse: collapse;
-  background-color: #FFFFFF;
+  background-color: #FFFDF7;
 }
 
 .sf-table thead th {
-  background-color: #FAFAFA;
-  color: #171717;
+  background-color: #EAE1D2;
+  color: #302720;
   font-size: 12px;
   font-weight: 600;
   text-align: left;
   padding: 10px 14px;
-  border-bottom: 1px solid #E5E5E5;
+  border-bottom: 1px solid #D8CCBB;
 }
 
 .sf-table tbody td {
   padding: 12px 14px;
   font-size: 13px;
-  color: #171717;
-  border-bottom: 1px solid #E5E5E5;
+  color: #302720;
+  border-bottom: 1px solid #EAE1D2;
+}
+
+.sf-table tbody tr {
+  transition: background-color 140ms ease;
 }
 
 .sf-table tbody tr:hover {
-  background-color: #F5F5F5;
+  background-color: #F5F0E6;
 }
+}
+
+@keyframes sfFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sf-page-enter {
+  animation: sfFadeSlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 ::-webkit-scrollbar {
@@ -237,10 +284,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D4D4D4;
+  background: #C9BA9F;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #A3A3A3;
+  background: #806451;
 }

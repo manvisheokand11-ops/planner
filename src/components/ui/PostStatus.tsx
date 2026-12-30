@@ -69,7 +69,7 @@ export const PostStatusFilterDropdown: React.FC<{
         aria-expanded={open}
         className="sf-input px-3 py-1.5 text-xs font-medium flex items-center justify-between gap-2 min-w-[146px] transition-colors"
         style={{
-          backgroundColor: value === 'all' ? '#FFFFFF' : current.bg,
+          backgroundColor: value === 'all' ? '#FFFDF7' : current.bg,
           color: current.text,
         }}
       >
@@ -86,7 +86,7 @@ export const PostStatusFilterDropdown: React.FC<{
       {open && (
         <div
           role="listbox"
-          className="absolute right-0 mt-1.5 w-48 bg-[#FFFFFF] border border-[#E5E5E5] rounded-xl shadow-lg p-1.5 z-40"
+          className="absolute right-0 mt-1.5 w-48 bg-[#FFFDF7] border border-[#D8CCBB] rounded-xl shadow-lg p-1.5 z-40"
         >
           {POST_STATUS_OPTIONS.map((opt) => {
             const st = POST_STATUS_STYLES[opt];
@@ -101,11 +101,11 @@ export const PostStatusFilterDropdown: React.FC<{
                   onChange(opt);
                   setOpen(false);
                 }}
-                className="w-full px-2.5 py-2 rounded-lg text-xs flex items-center justify-between gap-2 transition-colors hover:bg-[#FAFAFA]"
+                className="w-full px-2.5 py-2 rounded-lg text-xs flex items-center justify-between gap-2 transition-colors hover:bg-[#EAE1D2]/60"
                 style={
                   selected
                     ? { backgroundColor: st.bg, color: st.text, fontWeight: 600 }
-                    : { color: '#171717' }
+                    : { color: '#302720' }
                 }
               >
                 <span className="flex items-center gap-2">
@@ -127,9 +127,9 @@ export const PostStatusFilterDropdown: React.FC<{
 
 export const PostStatusLegend: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div
-    className={`flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E5E5E5] text-xs ${className}`}
+    className={`flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2.5 rounded-xl bg-[#FFFDF7] border border-[#D8CCBB] text-xs ${className}`}
   >
-    <span className="text-[11px] font-medium uppercase tracking-wider text-[#525252]">
+    <span className="text-[11px] font-medium uppercase tracking-wider text-[#81766B]">
       Status
     </span>
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
@@ -141,7 +141,7 @@ export const PostStatusLegend: React.FC<{ className?: string }> = ({ className =
               className="w-2.5 h-2.5 rounded-full shrink-0"
               style={{ backgroundColor: st.dot }}
             />
-            <span className="text-xs font-medium text-[#171717]">{st.label}</span>
+            <span className="text-xs font-medium text-[#302720]">{st.label}</span>
           </div>
         );
       })}

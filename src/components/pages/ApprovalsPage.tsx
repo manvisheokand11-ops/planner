@@ -100,7 +100,7 @@ export const ApprovalsPage: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="sf-page-title">Approval Management</h2>
-          <p className="text-xs text-[#525252] mt-1">
+          <p className="text-xs text-[#81766B] mt-1">
             Draft → Internal Review → Client Approval → Approved / Revision / Rejected → Ready to Publish.
           </p>
         </div>
@@ -153,8 +153,8 @@ export const ApprovalsPage: React.FC = () => {
             onClick={() => setFilter(id)}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
               filter === id
-                ? 'bg-[#171717] border-[#171717] text-[#FFFFFF]'
-                : 'bg-[#FFFFFF] border-[#E5E5E5] text-[#525252] hover:bg-[#F5F5F5]'
+                ? 'bg-[#49372F] border-[#49372F] text-[#FFFDF7]'
+                : 'bg-[#FFFDF7] border-[#D8CCBB] text-[#81766B] hover:bg-[#F5F0E6]'
             }`}
           >
             {label}
@@ -185,7 +185,7 @@ export const ApprovalsPage: React.FC = () => {
                       <img
                         src={post.media_urls[0]}
                         alt=""
-                        className="w-20 h-20 rounded-xl object-cover border border-[#E5E5E5] shrink-0"
+                        className="w-20 h-20 rounded-xl object-cover border border-[#D8CCBB] shrink-0"
                       />
                     )}
                     <div className="min-w-0 flex-1 space-y-2">
@@ -201,25 +201,25 @@ export const ApprovalsPage: React.FC = () => {
                         ))}
                       </div>
 
-                      <h3 className="text-sm font-semibold text-[#171717]">
+                      <h3 className="text-sm font-semibold text-[#302720]">
                         {post.title || 'Untitled Post'}
                       </h3>
-                      <p className="text-xs text-[#525252] leading-relaxed whitespace-pre-wrap">
+                      <p className="text-xs text-[#81766B] leading-relaxed whitespace-pre-wrap">
                         {post.caption}
                       </p>
                       {post.hashtags.length > 0 && (
-                        <p className="text-[11px] text-[#171717]">{post.hashtags.join(' ')}</p>
+                        <p className="text-[11px] text-[#302720]">{post.hashtags.join(' ')}</p>
                       )}
                       {post.client_feedback && (
-                        <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs text-[#171717]">
-                          <strong className="text-[11px] uppercase tracking-wider text-[#737373] block mb-0.5">
+                        <div className="p-2.5 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] text-xs text-[#302720]">
+                          <strong className="text-[11px] uppercase tracking-wider text-[#81766B] block mb-0.5">
                             Latest Feedback
                           </strong>
                           {post.client_feedback}
                         </div>
                       )}
 
-                      <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#525252] pt-1">
+                      <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#81766B] pt-1">
                         {post.scheduled_at && (
                           <span className="inline-flex items-center gap-1">
                             <Clock className="w-3 h-3" />
@@ -363,37 +363,37 @@ export const ApprovalsPage: React.FC = () => {
 
                 {/* Approval Audit History */}
                 {history.length > 0 && (
-                  <div className="pt-3 border-t border-[#E5E5E5] space-y-2">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#525252]">
+                  <div className="pt-3 border-t border-[#D8CCBB] space-y-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#81766B]">
                       Approval History
                     </p>
                     <div className="space-y-1.5">
                       {history.map((h) => (
                         <div
                           key={h.id}
-                          className="flex flex-wrap items-start justify-between gap-2 text-xs bg-[#F5F5F5] px-3 py-2 rounded-lg"
+                          className="flex flex-wrap items-start justify-between gap-2 text-xs bg-[#F5F0E6] px-3 py-2 rounded-lg"
                         >
                           <div className="flex items-start gap-2">
-                            <MessageSquare className="w-3.5 h-3.5 text-[#525252] mt-0.5 shrink-0" />
+                            <MessageSquare className="w-3.5 h-3.5 text-[#81766B] mt-0.5 shrink-0" />
                             <div>
-                              <span className="font-medium text-[#171717]">{h.actor_name}</span>{' '}
+                              <span className="font-medium text-[#302720]">{h.actor_name}</span>{' '}
                               {h.actor_role && (
-                                <span className="text-[#525252]">
+                                <span className="text-[#81766B]">
                                   ({h.actor_role.replace(/_/g, ' ')})
                                 </span>
                               )}{' '}
-                              <span className="font-medium text-[#333333]">
+                              <span className="font-medium text-[#806451]">
                                 {h.action.replace(/_/g, ' ')}
                               </span>
                               {h.version && (
-                                <span className="text-[10px] text-[#737373] ml-1.5">v{h.version}</span>
+                                <span className="text-[10px] text-[#81766B] ml-1.5">v{h.version}</span>
                               )}
                               {h.comment && (
-                                <p className="text-[#525252] mt-0.5">{h.comment}</p>
+                                <p className="text-[#81766B] mt-0.5">{h.comment}</p>
                               )}
                             </div>
                           </div>
-                          <span className="text-[11px] text-[#525252]">
+                          <span className="text-[11px] text-[#81766B]">
                             {new Date(h.created_at).toLocaleString()}
                           </span>
                         </div>
@@ -420,12 +420,12 @@ export const ApprovalsPage: React.FC = () => {
       >
         {reviewPost && (
           <div className="space-y-4">
-            <div className="p-3.5 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5] text-xs text-[#171717] whitespace-pre-wrap">
+            <div className="p-3.5 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB] text-xs text-[#302720] whitespace-pre-wrap">
               {reviewPost.caption}
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">
+              <label className="block text-xs font-medium text-[#302720] mb-1">
                 Review Comment / Revision Notes
               </label>
               <textarea
@@ -437,7 +437,7 @@ export const ApprovalsPage: React.FC = () => {
               />
             </div>
 
-            <div className="flex flex-wrap justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
+            <div className="flex flex-wrap justify-end gap-2 pt-2 border-t border-[#D8CCBB]">
               <button
                 type="button"
                 onClick={() => handleDecision(reviewPost.id, 'rejected')}
@@ -486,22 +486,22 @@ export const ApprovalsPage: React.FC = () => {
         {revisionModalPost && (
           <div className="space-y-3 max-h-[65vh] overflow-y-auto">
             {(revisionModalPost.revisions ?? []).map((rev) => (
-              <div key={rev.id} className="p-4 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2">
+              <div key={rev.id} className="p-4 rounded-xl bg-[#EAE1D2] border border-[#D8CCBB] space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
                     <Badge variant="beige">Version v{rev.version}</Badge>
-                    <span className="font-medium text-[#171717]">{rev.author_name}</span>
+                    <span className="font-medium text-[#302720]">{rev.author_name}</span>
                   </div>
-                  <span className="text-[11px] text-[#737373]">
+                  <span className="text-[11px] text-[#81766B]">
                     {new Date(rev.created_at).toLocaleString()}
                   </span>
                 </div>
-                <p className="text-xs text-[#171717] whitespace-pre-wrap">{rev.caption}</p>
+                <p className="text-xs text-[#302720] whitespace-pre-wrap">{rev.caption}</p>
                 {rev.hashtags.length > 0 && (
-                  <p className="text-[11px] text-[#525252]">{rev.hashtags.join(' ')}</p>
+                  <p className="text-[11px] text-[#81766B]">{rev.hashtags.join(' ')}</p>
                 )}
                 {rev.comment && (
-                  <p className="text-[11px] text-[#737373] italic">Note: {rev.comment}</p>
+                  <p className="text-[11px] text-[#81766B] italic">Note: {rev.comment}</p>
                 )}
               </div>
             ))}

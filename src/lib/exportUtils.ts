@@ -73,14 +73,14 @@ export function exportReportToPDF(payload: ReportExportPayload) {
     scheduledPosts: 0,
   };
 
-  doc.setFillColor(250, 250, 250);
+  doc.setFillColor(245, 240, 230);
   doc.rect(0, 0, pageWidth, 126, 'F');
-  doc.setDrawColor(229, 229, 229);
+  doc.setDrawColor(216, 204, 187);
   doc.line(0, 126, pageWidth, 126);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
-  doc.setTextColor(23, 23, 23);
+  doc.setTextColor(73, 55, 47);
   doc.text('PLANNER  |  CLIENT PERFORMANCE REPORT', margin, y);
 
   y += 26;
@@ -90,7 +90,7 @@ export function exportReportToPDF(payload: ReportExportPayload) {
   y += 20;
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
-  doc.setTextColor(82, 82, 82);
+  doc.setTextColor(129, 118, 107);
   const subtitle = `${payload.title || 'Monthly Performance Summary'}  •  Period: ${payload.dateRangeLabel}  •  Generated ${new Date().toLocaleDateString()}`;
   doc.text(subtitle, margin, y);
 
@@ -252,19 +252,19 @@ export function exportInvoiceToPDF(
   const margin = 48;
   let y = 56;
 
-  doc.setFillColor(250, 250, 250);
+  doc.setFillColor(245, 240, 230);
   doc.rect(0, 0, pageWidth, 118, 'F');
-  doc.setDrawColor(229, 229, 229);
+  doc.setDrawColor(216, 204, 187);
   doc.line(0, 118, pageWidth, 118);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
-  doc.setTextColor(82, 82, 82);
+  doc.setTextColor(129, 118, 107);
   doc.text(workspaceName.toUpperCase(), margin, y);
 
   y += 26;
   doc.setFontSize(22);
-  doc.setTextColor(23, 23, 23);
+  doc.setTextColor(48, 39, 32);
   doc.text(`INVOICE ${invoice.invoice_number}`, margin, y);
 
   y = 152;

@@ -26,19 +26,19 @@ export const NotificationsPage: React.FC = () => {
     <div className="space-y-6 max-w-4xl">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-semibold text-[#171717] tracking-tight">Notifications Center</h2>
-          <p className="text-xs sm:text-[13px] text-[#525252] mt-1">
+          <h2 className="text-2xl font-semibold text-[#302720] tracking-tight">Notifications Center</h2>
+          <p className="text-xs sm:text-[13px] text-[#81766B] mt-1">
             Stay updated on task assignments, content approvals, requested changes, published posts, and team changes.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-xl bg-[#FAFAFA] p-1 border border-[#E5E5E5]">
+          <div className="inline-flex rounded-xl bg-[#EAE1D2] p-1 border border-[#D8CCBB]">
             <button
               type="button"
               onClick={() => setFilter('all')}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium ${
-                filter === 'all' ? 'bg-[#FFFFFF] text-[#171717]' : 'text-[#525252]'
+                filter === 'all' ? 'bg-[#FFFDF7] text-[#302720]' : 'text-[#81766B]'
               }`}
             >
               All ({notifications.length})
@@ -47,7 +47,7 @@ export const NotificationsPage: React.FC = () => {
               type="button"
               onClick={() => setFilter('unread')}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium ${
-                filter === 'unread' ? 'bg-[#FFFFFF] text-[#171717]' : 'text-[#525252]'
+                filter === 'unread' ? 'bg-[#FFFDF7] text-[#302720]' : 'text-[#81766B]'
               }`}
             >
               Unread ({unreadCount})
@@ -59,7 +59,7 @@ export const NotificationsPage: React.FC = () => {
             onClick={markAllNotificationsRead}
             className="sf-btn-secondary px-3 py-2 text-xs inline-flex items-center gap-1.5"
           >
-            <CheckCheck className="w-3.5 h-3.5 text-[#525252]" />
+            <CheckCheck className="w-3.5 h-3.5 text-[#81766B]" />
             <span>Mark All Read</span>
           </button>
         </div>
@@ -72,7 +72,7 @@ export const NotificationsPage: React.FC = () => {
           description="You are caught up on all workspace updates and approval events."
         />
       ) : (
-        <div className="sf-card divide-y divide-[#E5E5E5] overflow-hidden">
+        <div className="sf-card divide-y divide-[#D8CCBB] overflow-hidden">
           {filtered.map((n) => {
             const comp = clients.find((c) => c.id === n.client_id);
             const targetRoute = n.route || (n.task_id ? 'tasks' : n.post_id ? 'approvals' : undefined);
@@ -80,13 +80,13 @@ export const NotificationsPage: React.FC = () => {
               <div
                 key={n.id}
                 className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
-                  !n.read ? 'bg-[#EEEEEE]/30' : ''
+                  !n.read ? 'bg-[#EAE1D2]/30' : ''
                 }`}
               >
                 <div className="space-y-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    {!n.read && <span className="w-2 h-2 rounded-full bg-[#171717]" />}
-                    <p className="text-xs font-semibold text-[#171717]">{n.title}</p>
+                    {!n.read && <span className="w-2 h-2 rounded-full bg-[#49372F]" />}
+                    <p className="text-xs font-semibold text-[#302720]">{n.title}</p>
                     <Badge
                       variant={
                         n.type === 'success'
@@ -100,8 +100,8 @@ export const NotificationsPage: React.FC = () => {
                     </Badge>
                     {comp && <Badge variant="neutral">{comp.name}</Badge>}
                   </div>
-                  <p className="text-xs text-[#525252]">{n.description}</p>
-                  <p className="text-[11px] text-[#525252]">
+                  <p className="text-xs text-[#81766B]">{n.description}</p>
+                  <p className="text-[11px] text-[#81766B]">
                     {new Date(n.created_at).toLocaleString()}
                   </p>
                 </div>

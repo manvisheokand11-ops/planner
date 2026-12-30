@@ -195,7 +195,7 @@ export const ReportsPage: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
         <div>
           <h2 className="sf-page-title">Monthly Reports & Client Summaries</h2>
-          <p className="text-xs text-[#525252] mt-1">
+          <p className="text-xs text-[#81766B] mt-1">
             Generate monthly performance dossiers with task completion, approval summaries, and PDF/CSV exports.
           </p>
         </div>
@@ -248,7 +248,7 @@ export const ReportsPage: React.FC = () => {
       </div>
 
       {canManageCompany && !isClientPortal && (
-        <label className="inline-flex items-center gap-2 text-xs text-[#525252] cursor-pointer no-print">
+        <label className="inline-flex items-center gap-2 text-xs text-[#81766B] cursor-pointer no-print">
           <input
             type="checkbox"
             checked={visibleToClient}
@@ -267,15 +267,15 @@ export const ReportsPage: React.FC = () => {
 
       {/* Report Dossier */}
       <div className="sf-card overflow-hidden">
-        <div className="bg-[#FAFAFA] border-b border-[#E5E5E5] p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="bg-[#EAE1D2] border-b border-[#D8CCBB] p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.18em] text-[#171717] uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.18em] text-[#302720] uppercase">
               PLANNER • MONTHLY CLIENT REPORT
             </p>
-            <h3 className="text-2xl font-semibold text-[#171717] mt-2">
+            <h3 className="text-2xl font-semibold text-[#302720] mt-2">
               {selectedClient ? selectedClient.name : activeWorkspace.name}
             </h3>
-            <p className="text-xs text-[#525252] mt-1">
+            <p className="text-xs text-[#81766B] mt-1">
               Period: {reportMonth} • Prepared for {selectedClient ? selectedClient.contact_name : 'Agency Leadership'}
             </p>
           </div>
@@ -287,67 +287,67 @@ export const ReportsPage: React.FC = () => {
         <div className="p-8 space-y-8">
           {/* Engagement Statistics */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#525252] mb-3">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#81766B] mb-3">
               Reach & Engagement Summary
             </h4>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div className="p-4 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5]">
-                <p className="text-xs text-[#525252]">Total Audience</p>
-                <p className="text-xl font-semibold text-[#171717] mt-1">{formatNumber(totalFollowers)}</p>
+              <div className="p-4 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB]">
+                <p className="text-xs text-[#81766B]">Total Audience</p>
+                <p className="text-xl font-semibold text-[#302720] mt-1">{formatNumber(totalFollowers)}</p>
               </div>
-              <div className="p-4 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5]">
-                <p className="text-xs text-[#525252]">Period Reach</p>
-                <p className="text-xl font-semibold text-[#171717] mt-1">{formatNumber(totalReach)}</p>
+              <div className="p-4 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB]">
+                <p className="text-xs text-[#81766B]">Period Reach</p>
+                <p className="text-xl font-semibold text-[#302720] mt-1">{formatNumber(totalReach)}</p>
               </div>
-              <div className="p-4 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5]">
-                <p className="text-xs text-[#525252]">Impressions</p>
-                <p className="text-xl font-semibold text-[#171717] mt-1">{formatNumber(totalImpressions)}</p>
+              <div className="p-4 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB]">
+                <p className="text-xs text-[#81766B]">Impressions</p>
+                <p className="text-xl font-semibold text-[#302720] mt-1">{formatNumber(totalImpressions)}</p>
               </div>
-              <div className="p-4 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5]">
-                <p className="text-xs text-[#525252]">Avg. Engagement</p>
-                <p className="text-xl font-semibold text-[#171717] mt-1">{avgEng.toFixed(2)}%</p>
+              <div className="p-4 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB]">
+                <p className="text-xs text-[#81766B]">Avg. Engagement</p>
+                <p className="text-xl font-semibold text-[#302720] mt-1">{avgEng.toFixed(2)}%</p>
               </div>
             </div>
           </div>
 
           {/* Task Completion & Approval Summaries */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2.5">
-              <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">
+            <div className="p-5 rounded-xl bg-[#EAE1D2] border border-[#D8CCBB] space-y-2.5">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#81766B]">
                 Approval Summary
               </h4>
               <div className="grid grid-cols-3 gap-3 text-xs pt-1">
                 <div>
-                  <p className="text-[#737373]">Approved</p>
-                  <p className="text-lg font-semibold text-[#171717]">{approvedCount}</p>
+                  <p className="text-[#81766B]">Approved</p>
+                  <p className="text-lg font-semibold text-[#302720]">{approvedCount}</p>
                 </div>
                 <div>
-                  <p className="text-[#737373]">Pending Client</p>
-                  <p className="text-lg font-semibold text-[#171717]">{pendingApprovalCount}</p>
+                  <p className="text-[#81766B]">Pending Client</p>
+                  <p className="text-lg font-semibold text-[#302720]">{pendingApprovalCount}</p>
                 </div>
                 <div>
-                  <p className="text-[#737373]">Revisions</p>
-                  <p className="text-lg font-semibold text-[#171717]">{changesRequestedCount}</p>
+                  <p className="text-[#81766B]">Revisions</p>
+                  <p className="text-lg font-semibold text-[#302720]">{changesRequestedCount}</p>
                 </div>
               </div>
             </div>
 
-            <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-2.5">
-              <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">
+            <div className="p-5 rounded-xl bg-[#EAE1D2] border border-[#D8CCBB] space-y-2.5">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#81766B]">
                 Task Completion Summary
               </h4>
               <div className="grid grid-cols-3 gap-3 text-xs pt-1">
                 <div>
-                  <p className="text-[#737373]">Completed</p>
-                  <p className="text-lg font-semibold text-[#171717]">{completedTaskCount}</p>
+                  <p className="text-[#81766B]">Completed</p>
+                  <p className="text-lg font-semibold text-[#302720]">{completedTaskCount}</p>
                 </div>
                 <div>
-                  <p className="text-[#737373]">Open / Active</p>
-                  <p className="text-lg font-semibold text-[#171717]">{pendingTaskCount}</p>
+                  <p className="text-[#81766B]">Open / Active</p>
+                  <p className="text-lg font-semibold text-[#302720]">{pendingTaskCount}</p>
                 </div>
                 <div>
-                  <p className="text-[#737373]">Overdue</p>
-                  <p className="text-lg font-semibold text-[#991B1B]">{overdueTaskCount}</p>
+                  <p className="text-[#81766B]">Overdue</p>
+                  <p className="text-lg font-semibold text-[#9E4738]">{overdueTaskCount}</p>
                 </div>
               </div>
             </div>
@@ -355,10 +355,10 @@ export const ReportsPage: React.FC = () => {
 
           {/* Platform-Wise Channels */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#525252] mb-3">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#81766B] mb-3">
               Platform-Wise Channels
             </h4>
-            <div className="border border-[#E5E5E5] rounded-xl overflow-hidden">
+            <div className="border border-[#D8CCBB] rounded-xl overflow-hidden">
               <table className="sf-table">
                 <thead>
                   <tr>
@@ -372,7 +372,7 @@ export const ReportsPage: React.FC = () => {
                   {scopedAccounts.map((acc) => (
                     <tr key={acc.id}>
                       <td><PlatformPill platform={acc.platform} /></td>
-                      <td className="font-medium text-[#171717]">{acc.handle}</td>
+                      <td className="font-medium text-[#302720]">{acc.handle}</td>
                       <td>{formatNumber(acc.followers_count)}</td>
                       <td>
                         <Badge variant={acc.connection_status === 'connected' ? 'sage' : 'neutral'}>
@@ -383,7 +383,7 @@ export const ReportsPage: React.FC = () => {
                   ))}
                   {scopedAccounts.length === 0 && (
                     <tr>
-                      <td colSpan={4} className="text-center text-xs text-[#525252] py-6">
+                      <td colSpan={4} className="text-center text-xs text-[#81766B] py-6">
                         No social accounts in this selection.
                       </td>
                     </tr>
@@ -395,26 +395,26 @@ export const ReportsPage: React.FC = () => {
 
           {/* Publishing & Top Content */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="p-5 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5]">
-              <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#525252] mb-3">
+            <div className="p-5 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB]">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#81766B] mb-3">
                 Content Publishing Summary
               </h4>
               <div className="space-y-2.5 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-[#525252]">Published Posts</span>
-                  <span className="font-semibold text-[#171717]">{publishedCount}</span>
+                  <span className="text-[#81766B]">Published Posts</span>
+                  <span className="font-semibold text-[#302720]">{publishedCount}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#525252]">Scheduled Queue</span>
-                  <span className="font-semibold text-[#171717]">{scheduledCount}</span>
+                  <span className="text-[#81766B]">Scheduled Queue</span>
+                  <span className="font-semibold text-[#302720]">{scheduledCount}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#525252]">Awaiting Approval</span>
-                  <span className="font-semibold text-[#171717]">{pendingApprovalCount}</span>
+                  <span className="text-[#81766B]">Awaiting Approval</span>
+                  <span className="font-semibold text-[#302720]">{pendingApprovalCount}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#525252]">Active Campaigns</span>
-                  <span className="font-semibold text-[#171717]">
+                  <span className="text-[#81766B]">Active Campaigns</span>
+                  <span className="font-semibold text-[#302720]">
                     {scopedCampaigns.filter((c) => c.status === 'active').length}
                   </span>
                 </div>
@@ -429,14 +429,14 @@ export const ReportsPage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-2">
-              <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#525252] mb-3">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#81766B] mb-3">
                 Top Performing Posts
               </h4>
               <div className="space-y-2.5">
                 {topPosts.slice(0, 4).map((post) => (
                   <div
                     key={post.id}
-                    className="p-3.5 rounded-xl border border-[#E5E5E5] flex items-center justify-between gap-4"
+                    className="p-3.5 rounded-xl border border-[#D8CCBB] flex items-center justify-between gap-4"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 mb-1 flex-wrap">
@@ -445,22 +445,22 @@ export const ReportsPage: React.FC = () => {
                         ))}
                         <PostStatusBadge status={post.status} compact />
                       </div>
-                      <p className="text-xs font-medium text-[#171717] truncate">
+                      <p className="text-xs font-medium text-[#302720] truncate">
                         {post.title || post.caption}
                       </p>
                     </div>
                     <div className="text-right shrink-0 text-xs">
-                      <p className="font-semibold text-[#171717]">
+                      <p className="font-semibold text-[#302720]">
                         {formatNumber(post.metrics?.reach ?? 0)} reach
                       </p>
-                      <p className="text-[11px] text-[#525252]">
+                      <p className="text-[11px] text-[#81766B]">
                         {formatNumber(post.metrics?.likes ?? 0)} likes
                       </p>
                     </div>
                   </div>
                 ))}
                 {topPosts.length === 0 && (
-                  <p className="text-xs text-[#525252] py-4">No published posts in this scope yet.</p>
+                  <p className="text-xs text-[#81766B] py-4">No published posts in this scope yet.</p>
                 )}
               </div>
             </div>
@@ -468,16 +468,16 @@ export const ReportsPage: React.FC = () => {
 
           {/* Saved Reports Archive */}
           {monthlyReports.length > 0 && (
-            <div className="pt-4 border-t border-[#E5E5E5] space-y-2.5">
-              <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">
+            <div className="pt-4 border-t border-[#D8CCBB] space-y-2.5">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#81766B]">
                 Saved Monthly Reports ({monthlyReports.length})
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {monthlyReports.slice(0, 6).map((rep) => (
-                  <div key={rep.id} className="p-3.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] flex items-center justify-between gap-2 text-xs">
+                  <div key={rep.id} className="p-3.5 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] flex items-center justify-between gap-2 text-xs">
                     <div>
-                      <p className="font-semibold text-[#171717]">{rep.title}</p>
-                      <p className="text-[11px] text-[#525252]">
+                      <p className="font-semibold text-[#302720]">{rep.title}</p>
+                      <p className="text-[11px] text-[#81766B]">
                         {rep.period_start} to {rep.period_end} • Generated by {rep.generated_by_name}
                       </p>
                     </div>

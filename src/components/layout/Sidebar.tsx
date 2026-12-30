@@ -188,7 +188,7 @@ export const Sidebar: React.FC<{
 
   const content = (
     <aside
-      className={`h-full bg-[#FFFFFF] border-r border-[#E5E5E5] flex flex-col justify-between transition-all duration-200 ${
+      className={`h-full bg-[#49372F] border-r border-[#5D483E] text-[#FFFDF7] flex flex-col justify-between transition-all duration-200 ${
         sidebarCollapsed ? 'w-[72px]' : 'w-[248px]'
       }`}
     >
@@ -197,13 +197,13 @@ export const Sidebar: React.FC<{
         <div className="px-4 pt-5 pb-4 flex items-center justify-between gap-2">
           <button
             onClick={() => handleSelectRoute('dashboard')}
-            className="flex items-center gap-2.5 min-w-0 text-left"
+            className="flex items-center gap-2.5 min-w-0 text-left group"
           >
-            <div className="w-7 h-7 rounded-lg bg-[#171717] text-[#FFFFFF] flex items-center justify-center font-semibold text-[11px] tracking-tight shrink-0">
+            <div className="w-7 h-7 rounded-lg bg-[#B99A72] text-[#302720] flex items-center justify-center font-semibold text-[11px] tracking-tight shrink-0 transition-transform duration-150 group-hover:scale-105">
               P
             </div>
             {!sidebarCollapsed && (
-              <span className="text-[13px] font-semibold tracking-[0.14em] text-[#171717] truncate">
+              <span className="text-[13px] font-semibold tracking-[0.14em] text-[#FFFDF7] truncate">
                 PLANNER
               </span>
             )}
@@ -211,7 +211,7 @@ export const Sidebar: React.FC<{
 
           <button
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            className="hidden lg:flex w-7 h-7 rounded-lg items-center justify-center text-[#737373] hover:text-[#171717] hover:bg-[#F5F5F5] transition-colors shrink-0"
+            className="hidden lg:flex w-7 h-7 rounded-lg items-center justify-center text-[#D8CCBB] hover:text-[#FFFDF7] hover:bg-[#5A443A] transition-colors shrink-0"
             title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
@@ -220,7 +220,7 @@ export const Sidebar: React.FC<{
 
           <button
             onClick={onCloseMobile}
-            className="lg:hidden w-7 h-7 rounded-lg flex items-center justify-center text-[#737373] hover:bg-[#F5F5F5]"
+            className="lg:hidden w-7 h-7 rounded-lg flex items-center justify-center text-[#D8CCBB] hover:text-[#FFFDF7] hover:bg-[#5A443A]"
             aria-label="Close navigation"
           >
             <X className="w-4 h-4" />
@@ -229,37 +229,37 @@ export const Sidebar: React.FC<{
 
         {/* Active Workspace Selector */}
         {!sidebarCollapsed && (
-          <div className="px-3.5 pb-4 mb-3 border-b border-[#E5E5E5] relative">
-            <p className="px-1.5 mb-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#737373]">
+          <div className="px-3.5 pb-4 mb-3 border-b border-[#5D483E] relative">
+            <p className="px-1.5 mb-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#D8CCBB]">
               Active Workspace
             </p>
             <button
               type="button"
               disabled={Boolean(viewAsClientId) || isClientPortal}
               onClick={() => setCompanyDropdownOpen((o) => !o)}
-              className="w-full px-3 py-2 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#D4D4D4] disabled:opacity-80 flex items-center justify-between gap-2 transition-colors text-left"
+              className="w-full px-3 py-2 rounded-lg bg-[#5A443A] border border-[#6E5549] hover:border-[#B99A72] disabled:opacity-80 flex items-center justify-between gap-2 transition-colors text-left"
             >
               <span className="flex items-center gap-2 min-w-0">
-                <Building2 className="w-4 h-4 text-[#525252] shrink-0" />
-                <span className="text-xs font-medium text-[#171717] truncate">
+                <Building2 className="w-4 h-4 text-[#B99A72] shrink-0" />
+                <span className="text-xs font-medium text-[#FFFDF7] truncate">
                   {activeCompany ? activeCompany.name : 'All Companies'}
                 </span>
               </span>
-              {!viewAsClientId && !isClientPortal && <ChevronDown className="w-3.5 h-3.5 text-[#737373] shrink-0" />}
+              {!viewAsClientId && !isClientPortal && <ChevronDown className="w-3.5 h-3.5 text-[#D8CCBB] shrink-0" />}
             </button>
 
             {companyDropdownOpen && !viewAsClientId && (
-              <div className="absolute left-3.5 right-3.5 top-full mt-1 z-30 bg-[#FFFFFF] border border-[#E5E5E5] rounded-lg shadow-sm p-1.5">
+              <div className="absolute left-3.5 right-3.5 top-full mt-1 z-30 bg-[#FFFDF7] border border-[#D8CCBB] rounded-lg shadow-lg p-1.5">
                 <button
                   type="button"
                   onClick={() => {
                     setActiveClientId('all');
                     setCompanyDropdownOpen(false);
                   }}
-                  className="w-full px-2.5 py-2 rounded-md text-left text-xs flex items-center justify-between hover:bg-[#F5F5F5] text-[#171717]"
+                  className="w-full px-2.5 py-2 rounded-md text-left text-xs flex items-center justify-between hover:bg-[#EAE1D2] text-[#302720] transition-colors"
                 >
                   <span>All Companies</span>
-                  {activeClientId === 'all' && <Check className="w-3.5 h-3.5 text-[#171717]" />}
+                  {activeClientId === 'all' && <Check className="w-3.5 h-3.5 text-[#49372F]" />}
                 </button>
                 {clients.map((c) => (
                   <button
@@ -269,10 +269,10 @@ export const Sidebar: React.FC<{
                       setActiveClientId(c.id);
                       setCompanyDropdownOpen(false);
                     }}
-                    className="w-full px-2.5 py-2 rounded-md text-left text-xs flex items-center justify-between hover:bg-[#F5F5F5] text-[#171717]"
+                    className="w-full px-2.5 py-2 rounded-md text-left text-xs flex items-center justify-between hover:bg-[#EAE1D2] text-[#302720] transition-colors"
                   >
                     <span className="truncate">{c.name}</span>
-                    {activeClientId === c.id && <Check className="w-3.5 h-3.5 text-[#171717]" />}
+                    {activeClientId === c.id && <Check className="w-3.5 h-3.5 text-[#49372F]" />}
                   </button>
                 ))}
               </div>
@@ -290,7 +290,7 @@ export const Sidebar: React.FC<{
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.label)}
-                    className="w-full px-2.5 mb-1.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.1em] text-[#737373] hover:text-[#171717] transition-colors text-left"
+                    className="w-full px-2.5 mb-1.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.1em] text-[#C9BA9F] hover:text-[#FFFDF7] transition-colors text-left"
                   >
                     <span>{group.label}</span>
                     <ChevronDown
@@ -315,12 +315,12 @@ export const Sidebar: React.FC<{
                           key={item.id}
                           onClick={() => handleSelectRoute(item.id)}
                           title={sidebarCollapsed ? item.label : undefined}
-                          className={`relative w-full flex items-center px-3 py-2 rounded-md text-[13px] transition-colors ${
+                          className={`relative w-full flex items-center px-3 py-2 rounded-md text-[13px] transition-all duration-150 ${
                             sidebarCollapsed ? 'justify-center px-1' : 'justify-between text-left'
                           } ${
                             active
-                              ? 'bg-[#EEEEEE] text-[#171717] font-medium border-l-2 border-[#171717]'
-                              : 'text-[#525252] font-normal hover:bg-[#F5F5F5] hover:text-[#171717] border-l-2 border-transparent'
+                              ? 'bg-[#634C41] text-[#FFFDF7] font-medium border-l-2 border-[#B99A72]'
+                              : 'text-[#E4DACB] font-normal hover:bg-[#5A443A] hover:text-[#FFFDF7] border-l-2 border-transparent'
                           }`}
                         >
                           {sidebarCollapsed ? (
@@ -331,14 +331,14 @@ export const Sidebar: React.FC<{
                             <>
                               <span className="truncate flex-1 text-left">{item.label}</span>
                               {item.badge !== undefined && item.badge > 0 && (
-                                <span className="ml-2 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#171717] text-[#FFFFFF] shrink-0">
+                                <span className="ml-2 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#B99A72] text-[#302720] shrink-0">
                                   {item.badge}
                                 </span>
                               )}
                             </>
                           )}
                           {sidebarCollapsed && item.badge !== undefined && item.badge > 0 && (
-                            <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#171717]" />
+                            <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#B99A72]" />
                           )}
                         </button>
                       );
@@ -352,19 +352,19 @@ export const Sidebar: React.FC<{
       </div>
 
       {/* Bottom User Profile & Sign Out */}
-      <div className="p-3 border-t border-[#E5E5E5] space-y-2">
+      <div className="p-3 border-t border-[#5D483E] space-y-2">
         <button
           onClick={() => handleSelectRoute('settings')}
           title={sidebarCollapsed ? `${displayName} (${roleDisplay})` : undefined}
-          className="w-full p-2 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] hover:bg-[#F5F5F5] flex items-center gap-2.5 text-left transition-colors"
+          className="w-full p-2 rounded-lg bg-[#5A443A] border border-[#6E5549] hover:border-[#B99A72] hover:bg-[#634C41] flex items-center gap-2.5 text-left transition-colors"
         >
-          <div className="w-7 h-7 rounded-full bg-[#171717] text-[#FFFFFF] flex items-center justify-center text-[11px] font-semibold shrink-0">
+          <div className="w-7 h-7 rounded-full bg-[#B99A72] text-[#302720] flex items-center justify-center text-[11px] font-semibold shrink-0">
             {initials || 'P'}
           </div>
           {!sidebarCollapsed && (
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-medium text-[#171717] truncate">{displayName}</p>
-              <p className="text-[10px] font-medium text-[#525252] truncate">{roleDisplay}</p>
+              <p className="text-xs font-medium text-[#FFFDF7] truncate">{displayName}</p>
+              <p className="text-[10px] font-medium text-[#D8CCBB] truncate">{roleDisplay}</p>
             </div>
           )}
         </button>
@@ -374,14 +374,14 @@ export const Sidebar: React.FC<{
             <button
               type="button"
               onClick={() => handleSelectRoute('settings')}
-              className="flex-1 px-2.5 py-1.5 rounded-md text-[11px] font-medium text-[#525252] hover:text-[#171717] hover:bg-[#F5F5F5] text-center transition-colors"
+              className="flex-1 px-2.5 py-1.5 rounded-md text-[11px] font-medium text-[#E4DACB] hover:text-[#FFFDF7] hover:bg-[#5A443A] text-center transition-colors"
             >
               Profile
             </button>
             <button
               type="button"
               onClick={() => signOut()}
-              className="flex-1 px-2.5 py-1.5 rounded-md text-[11px] font-medium text-[#991B1B] hover:bg-[#F5ECEC] flex items-center justify-center gap-1 transition-colors"
+              className="flex-1 px-2.5 py-1.5 rounded-md text-[11px] font-medium text-[#F5D0C5] hover:bg-[#634C41] hover:text-[#FFFDF7] flex items-center justify-center gap-1 transition-colors"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>

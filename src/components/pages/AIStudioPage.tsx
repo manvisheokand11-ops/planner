@@ -243,12 +243,12 @@ export const AIStudioPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2.5">
-            <h2 className="text-2xl font-semibold text-[#171717] tracking-tight">AI Content Ideas</h2>
+            <h2 className="text-2xl font-semibold text-[#302720] tracking-tight">AI Content Ideas</h2>
             <Badge variant={isAiBackendReady ? 'sage' : 'beige'}>
               {isAiBackendReady ? 'Backend AI Ready' : 'API Secret Required'}
             </Badge>
           </div>
-          <p className="text-xs sm:text-[13px] text-[#525252] mt-1">
+          <p className="text-xs sm:text-[13px] text-[#81766B] mt-1">
             Generate 5–10 tailored social media post ideas using your selected company’s business profile.
           </p>
         </div>
@@ -258,9 +258,9 @@ export const AIStudioPage: React.FC = () => {
       <form onSubmit={handleGenerateIdeas} className="sf-card p-6 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1.5">Company</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1.5">Company</label>
             <div className="relative flex items-center">
-              <Building2 className="w-3.5 h-3.5 text-[#525252] absolute left-3 pointer-events-none" />
+              <Building2 className="w-3.5 h-3.5 text-[#81766B] absolute left-3 pointer-events-none" />
               <select
                 value={activeCompany?.id || ''}
                 onChange={(e) => {
@@ -281,7 +281,7 @@ export const AIStudioPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1.5">Social Platform</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1.5">Social Platform</label>
             <select
               value={platform}
               onChange={(e) => setPlatform(e.target.value as SocialPlatform)}
@@ -296,7 +296,7 @@ export const AIStudioPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1.5">Number of Ideas</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1.5">Number of Ideas</label>
             <select
               value={ideaCount}
               onChange={(e) => setIdeaCount(Number(e.target.value))}
@@ -310,19 +310,19 @@ export const AIStudioPage: React.FC = () => {
         </div>
 
         {activeCompany && (
-          <div className="px-3.5 py-2.5 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5] text-[11px] text-[#525252] flex flex-wrap items-center justify-between gap-2">
+          <div className="px-3.5 py-2.5 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB] text-[11px] text-[#81766B] flex flex-wrap items-center justify-between gap-2">
             <span>
-              <strong className="text-[#171717]">{activeCompany.name}</strong> • {activeCompany.industry}
+              <strong className="text-[#302720]">{activeCompany.name}</strong> • {activeCompany.industry}
               {activeCompany.location ? ` (${activeCompany.location})` : ''}
             </span>
-            <span className="text-[#525252]">
+            <span className="text-[#81766B]">
               Audience: {activeCompany.target_audience || 'General audience'}
             </span>
           </div>
         )}
 
         <div>
-          <label className="block text-xs font-medium text-[#171717] mb-1.5">
+          <label className="block text-xs font-medium text-[#302720] mb-1.5">
             Topic or Request
           </label>
           <div className="flex flex-col sm:flex-row gap-2.5">
@@ -351,14 +351,14 @@ export const AIStudioPage: React.FC = () => {
         </div>
 
         {configNotice && (
-          <div className="p-4 rounded-xl bg-[#EEEEEE]/80 border border-[#D4D4D4] space-y-2">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#171717]">
-              <AlertTriangle className="w-4 h-4 text-[#525252]" />
+          <div className="p-4 rounded-xl bg-[#EAE1D2]/80 border border-[#D8CCBB] space-y-2">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#302720]">
+              <AlertTriangle className="w-4 h-4 text-[#81766B]" />
               <span>AI API Key Not Configured</span>
             </div>
-            <p className="text-xs text-[#333333] leading-relaxed">{configNotice}</p>
-            <div className="p-2.5 rounded-lg bg-[#FFFFFF] border border-[#E5E5E5] text-[11px] font-mono text-[#171717] flex items-center gap-2">
-              <Terminal className="w-3.5 h-3.5 text-[#525252] shrink-0" />
+            <p className="text-xs text-[#806451] leading-relaxed">{configNotice}</p>
+            <div className="p-2.5 rounded-lg bg-[#FFFDF7] border border-[#D8CCBB] text-[11px] font-mono text-[#302720] flex items-center gap-2">
+              <Terminal className="w-3.5 h-3.5 text-[#81766B] shrink-0" />
               <span className="truncate">
                 supabase secrets set GEMINI_API_KEY=your_key && supabase functions deploy ai-studio
               </span>
@@ -372,7 +372,7 @@ export const AIStudioPage: React.FC = () => {
         {/* Generated Ideas */}
         <div className="lg:col-span-7 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-[#171717]">
+            <h3 className="text-sm font-semibold text-[#302720]">
               Generated Post Ideas {generatedIdeas.length > 0 ? `(${generatedIdeas.length})` : ''}
             </h3>
             <PlatformPill platform={platform} />
@@ -391,19 +391,19 @@ export const AIStudioPage: React.FC = () => {
                 return (
                   <div key={idea.id} className="sf-card p-5 space-y-3">
                     <div className="flex items-start justify-between gap-3">
-                      <h4 className="text-sm font-semibold text-[#171717]">{idea.title}</h4>
+                      <h4 className="text-sm font-semibold text-[#302720]">{idea.title}</h4>
                       {idea.format && <Badge variant="beige">{idea.format}</Badge>}
                     </div>
-                    <p className="text-xs text-[#525252] leading-relaxed">{idea.description}</p>
-                    <div className="pt-3 border-t border-[#E5E5E5] flex flex-wrap items-center gap-2">
+                    <p className="text-xs text-[#81766B] leading-relaxed">{idea.description}</p>
+                    <div className="pt-3 border-t border-[#D8CCBB] flex flex-wrap items-center gap-2">
                       <button
                         onClick={() => handleCopy(idea.id, fullText)}
                         className="sf-btn-secondary px-2.5 py-1.5 text-[11px] flex items-center gap-1"
                       >
                         {copiedId === idea.id ? (
-                          <Check className="w-3 h-3 text-[#5C6F63]" />
+                          <Check className="w-3 h-3 text-[#82947B]" />
                         ) : (
-                          <Copy className="w-3 h-3 text-[#525252]" />
+                          <Copy className="w-3 h-3 text-[#81766B]" />
                         )}
                         <span>{copiedId === idea.id ? 'Copied' : 'Copy'}</span>
                       </button>
@@ -421,7 +421,7 @@ export const AIStudioPage: React.FC = () => {
                         }}
                         className="sf-btn-secondary px-2.5 py-1.5 text-[11px] flex items-center gap-1"
                       >
-                        <Bookmark className="w-3 h-3 text-[#525252]" />
+                        <Bookmark className="w-3 h-3 text-[#81766B]" />
                         <span>Save Idea</span>
                       </button>
 
@@ -429,7 +429,7 @@ export const AIStudioPage: React.FC = () => {
                         onClick={() => setTaskTarget({ title: idea.title, content: idea.description })}
                         className="sf-btn-secondary px-2.5 py-1.5 text-[11px] flex items-center gap-1"
                       >
-                        <CheckSquare className="w-3 h-3 text-[#6B7280]" />
+                        <CheckSquare className="w-3 h-3 text-[#B99A72]" />
                         <span>Convert to Task</span>
                       </button>
 
@@ -457,14 +457,14 @@ export const AIStudioPage: React.FC = () => {
         {/* Saved Ideas for Selected Company */}
         <div className="lg:col-span-5 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-[#171717]">
+            <h3 className="text-sm font-semibold text-[#302720]">
               Saved Ideas ({companySavedIdeas.length})
             </h3>
-            {activeCompany && <span className="text-xs text-[#525252]">{activeCompany.name}</span>}
+            {activeCompany && <span className="text-xs text-[#81766B]">{activeCompany.name}</span>}
           </div>
 
           {companySavedIdeas.length === 0 ? (
-            <div className="sf-card p-8 text-center text-xs text-[#525252]">
+            <div className="sf-card p-8 text-center text-xs text-[#81766B]">
               No saved ideas for {activeCompany?.name || 'this company'} yet.
             </div>
           ) : (
@@ -474,27 +474,27 @@ export const AIStudioPage: React.FC = () => {
                 return (
                   <div key={idea.id} className="sf-card p-4 space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
-                      <h4 className="text-xs font-semibold text-[#171717]">{idea.title}</h4>
+                      <h4 className="text-xs font-semibold text-[#302720]">{idea.title}</h4>
                       <button
                         onClick={() => deleteContentIdea(idea.id)}
-                        className="p-1 text-[#525252] hover:text-[#991B1B]"
+                        className="p-1 text-[#81766B] hover:text-[#9E4738]"
                         title="Delete saved idea"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    <p className="text-[11px] text-[#525252] leading-relaxed">{idea.content}</p>
-                    <div className="pt-2 border-t border-[#E5E5E5] flex flex-wrap items-center gap-2">
+                    <p className="text-[11px] text-[#81766B] leading-relaxed">{idea.content}</p>
+                    <div className="pt-2 border-t border-[#D8CCBB] flex flex-wrap items-center gap-2">
                       <button
                         onClick={() => handleCopy(idea.id, fullText)}
-                        className="text-[11px] text-[#525252] hover:text-[#171717] flex items-center gap-1"
+                        className="text-[11px] text-[#81766B] hover:text-[#302720] flex items-center gap-1"
                       >
-                        {copiedId === idea.id ? <Check className="w-3 h-3 text-[#5C6F63]" /> : <Copy className="w-3 h-3" />}
+                        {copiedId === idea.id ? <Check className="w-3 h-3 text-[#82947B]" /> : <Copy className="w-3 h-3" />}
                         <span>Copy</span>
                       </button>
                       <button
                         onClick={() => setTaskTarget({ title: idea.title, content: idea.content })}
-                        className="text-[11px] text-[#6B7280] hover:underline font-medium"
+                        className="text-[11px] text-[#B99A72] hover:underline font-medium"
                       >
                         Convert to Task
                       </button>
@@ -506,7 +506,7 @@ export const AIStudioPage: React.FC = () => {
                             platforms: [idea.platform || platform],
                           })
                         }
-                        className="text-[11px] text-[#171717] hover:text-[#333333] font-medium ml-auto"
+                        className="text-[11px] text-[#302720] hover:text-[#806451] font-medium ml-auto"
                       >
                         Add to Planner →
                       </button>
@@ -529,7 +529,7 @@ export const AIStudioPage: React.FC = () => {
         {taskTarget && (
           <form onSubmit={handleConvertToTask} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Task Title</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Task Title</label>
               <input
                 type="text"
                 value={taskTarget.title}
@@ -539,7 +539,7 @@ export const AIStudioPage: React.FC = () => {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#171717] mb-1">Assign To</label>
+                <label className="block text-xs font-medium text-[#302720] mb-1">Assign To</label>
                 <select
                   value={taskAssignee}
                   onChange={(e) => setTaskAssignee(e.target.value)}
@@ -553,7 +553,7 @@ export const AIStudioPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#171717] mb-1">Priority</label>
+                <label className="block text-xs font-medium text-[#302720] mb-1">Priority</label>
                 <select
                   value={taskPriority}
                   onChange={(e) => setTaskPriority(e.target.value as TaskPriority)}
@@ -566,7 +566,7 @@ export const AIStudioPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#171717] mb-1">Due Date</label>
+                <label className="block text-xs font-medium text-[#302720] mb-1">Due Date</label>
                 <input
                   type="date"
                   value={taskDueDate}

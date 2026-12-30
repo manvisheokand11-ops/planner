@@ -86,7 +86,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
     servicesText: '',
     contentFocusText: '',
     target_audience: '',
-    brandColorsText: '#171717, #F5F5F5, #737373',
+    brandColorsText: '#49372F, #F5F0E6, #81766B',
     brandFontsText: 'Inter, DM Sans',
     brand_guidelines: '',
     client_notes: '',
@@ -112,7 +112,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
       servicesText: '',
       contentFocusText: '',
       target_audience: '',
-      brandColorsText: '#171717, #F5F5F5, #737373',
+      brandColorsText: '#49372F, #F5F0E6, #81766B',
       brandFontsText: 'Inter, DM Sans',
       brand_guidelines: '',
       client_notes: '',
@@ -140,7 +140,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
       servicesText: (client.services ?? []).join(', '),
       contentFocusText: (client.content_focus ?? []).join(', '),
       target_audience: client.target_audience || '',
-      brandColorsText: (client.brand_colors ?? ['#171717', '#F5F5F5']).join(', '),
+      brandColorsText: (client.brand_colors ?? ['#49372F', '#F5F0E6']).join(', '),
       brandFontsText: (client.brand_fonts ?? ['Inter']).join(', '),
       brand_guidelines: client.brand_guidelines || '',
       client_notes: client.client_notes || '',
@@ -272,7 +272,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
-            <div className="w-12 h-12 rounded-xl bg-[#EEEEEE] border border-[#D4D4D4] flex items-center justify-center overflow-hidden text-sm font-semibold text-[#333333] shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-[#EAE1D2] border border-[#D8CCBB] flex items-center justify-center overflow-hidden text-sm font-semibold text-[#806451] shrink-0">
               {detailClient.logo_url ? (
                 <img src={detailClient.logo_url} alt="" className="w-full h-full object-cover" />
               ) : (
@@ -281,12 +281,12 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-2xl font-semibold text-[#171717] tracking-tight">{detailClient.name}</h2>
+                <h2 className="text-2xl font-semibold text-[#302720] tracking-tight">{detailClient.name}</h2>
                 <Badge variant={detailClient.status === 'active' ? 'sage' : 'beige'}>
                   {detailClient.status}
                 </Badge>
               </div>
-              <p className="text-xs text-[#525252]">
+              <p className="text-xs text-[#81766B]">
                 {detailClient.industry}
                 {detailClient.location ? ` • ${detailClient.location}` : ''}
               </p>
@@ -301,7 +301,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
               }}
               className="sf-btn-secondary px-3 py-2 text-xs flex items-center gap-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#525252]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#81766B]" />
               <span>AI Content Ideas</span>
             </button>
             <button
@@ -323,15 +323,15 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-[#E5E5E5]">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-[#D8CCBB]">
           {tabs.map((t) => (
             <button
               key={t.id}
               onClick={() => setActiveTab(t.id)}
               className={`px-3.5 py-2 rounded-t-lg text-xs font-medium whitespace-nowrap transition-colors ${
                 activeTab === t.id
-                  ? 'bg-[#EEEEEE] text-[#171717] border-b-2 border-[#171717]'
-                  : 'text-[#525252] hover:text-[#171717] hover:bg-[#FAFAFA]'
+                  ? 'bg-[#EAE1D2] text-[#302720] border-b-2 border-[#49372F]'
+                  : 'text-[#81766B] hover:text-[#302720] hover:bg-[#EAE1D2]'
               }`}
             >
               {t.label}
@@ -342,75 +342,75 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
         {activeTab === 'overview' && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <div className="sf-card p-6 space-y-4">
-              <h3 className="text-sm font-semibold text-[#171717]">Company Profile</h3>
+              <h3 className="text-sm font-semibold text-[#302720]">Company Profile</h3>
               {detailClient.description && (
-                <p className="text-xs text-[#525252] leading-relaxed">{detailClient.description}</p>
+                <p className="text-xs text-[#81766B] leading-relaxed">{detailClient.description}</p>
               )}
               <div className="space-y-2 text-xs">
                 {detailClient.location && (
-                  <div className="flex items-center gap-2 text-[#525252]">
-                    <MapPin className="w-3.5 h-3.5 text-[#525252]" />
+                  <div className="flex items-center gap-2 text-[#81766B]">
+                    <MapPin className="w-3.5 h-3.5 text-[#81766B]" />
                     <span>{detailClient.location}</span>
                   </div>
                 )}
                 {detailClient.contact_name && (
-                  <div className="flex items-center gap-2 text-[#171717]">
-                    <Building2 className="w-3.5 h-3.5 text-[#525252]" />
+                  <div className="flex items-center gap-2 text-[#302720]">
+                    <Building2 className="w-3.5 h-3.5 text-[#81766B]" />
                     <span>Contact: {detailClient.contact_name}</span>
                   </div>
                 )}
                 {detailClient.contact_email && (
-                  <div className="flex items-center gap-2 text-[#525252]">
-                    <Mail className="w-3.5 h-3.5 text-[#525252]" />
+                  <div className="flex items-center gap-2 text-[#81766B]">
+                    <Mail className="w-3.5 h-3.5 text-[#81766B]" />
                     <span>{detailClient.contact_email}</span>
                   </div>
                 )}
                 {detailClient.contact_phone && (
-                  <div className="flex items-center gap-2 text-[#525252]">
-                    <Phone className="w-3.5 h-3.5 text-[#525252]" />
+                  <div className="flex items-center gap-2 text-[#81766B]">
+                    <Phone className="w-3.5 h-3.5 text-[#81766B]" />
                     <span>{detailClient.contact_phone}</span>
                   </div>
                 )}
                 {detailClient.website && (
-                  <div className="flex items-center gap-2 text-[#525252]">
-                    <Globe className="w-3.5 h-3.5 text-[#525252]" />
+                  <div className="flex items-center gap-2 text-[#81766B]">
+                    <Globe className="w-3.5 h-3.5 text-[#81766B]" />
                     <span>{detailClient.website}</span>
                   </div>
                 )}
               </div>
 
                 <div>
-                  <p className="text-[10px] uppercase tracking-wider text-[#525252] mb-1">Account Manager</p>
-                  <p className="text-xs font-medium text-[#171717]">
+                  <p className="text-[10px] uppercase tracking-wider text-[#81766B] mb-1">Account Manager</p>
+                  <p className="text-xs font-medium text-[#302720]">
                     {teamMembers.find((m) => m.id === detailClient.manager_id)?.full_name || 'Unassigned'}
                   </p>
                 </div>
                 {(detailClient.brand_fonts ?? []).length > 0 && (
                   <div>
-                    <p className="text-[10px] uppercase tracking-wider text-[#525252] mb-1">Brand Fonts</p>
-                    <p className="text-xs text-[#171717]">{(detailClient.brand_fonts ?? []).join(', ')}</p>
+                    <p className="text-[10px] uppercase tracking-wider text-[#81766B] mb-1">Brand Fonts</p>
+                    <p className="text-xs text-[#302720]">{(detailClient.brand_fonts ?? []).join(', ')}</p>
                   </div>
                 )}
                 {detailClient.brand_guidelines && (
                   <div>
-                    <p className="text-[10px] uppercase tracking-wider text-[#525252] mb-1">Brand Guidelines</p>
-                    <p className="text-xs text-[#525252] leading-relaxed">{detailClient.brand_guidelines}</p>
+                    <p className="text-[10px] uppercase tracking-wider text-[#81766B] mb-1">Brand Guidelines</p>
+                    <p className="text-xs text-[#81766B] leading-relaxed">{detailClient.brand_guidelines}</p>
                   </div>
                 )}
                 {detailClient.client_notes && (
-                  <div className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5]">
-                    <p className="text-[10px] uppercase tracking-wider text-[#525252] mb-1">Client Notes</p>
-                    <p className="text-xs text-[#171717]">{detailClient.client_notes}</p>
+                  <div className="p-2.5 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB]">
+                    <p className="text-[10px] uppercase tracking-wider text-[#81766B] mb-1">Client Notes</p>
+                    <p className="text-xs text-[#302720]">{detailClient.client_notes}</p>
                   </div>
                 )}
 
               {(detailClient.brand_colors ?? []).length > 0 && (
                 <div>
-                  <p className="text-[10px] uppercase tracking-wider text-[#525252] mb-1.5">Brand Colours</p>
+                  <p className="text-[10px] uppercase tracking-wider text-[#81766B] mb-1.5">Brand Colours</p>
                   <div className="flex flex-wrap items-center gap-2">
                     {detailClient.brand_colors?.map((hex) => (
-                      <div key={hex} className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#F5F5F5] border border-[#E5E5E5] text-[10px]">
-                        <span className="w-3 h-3 rounded-full border border-[#E5E5E5]" style={{ backgroundColor: hex }} />
+                      <div key={hex} className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#F5F0E6] border border-[#D8CCBB] text-[10px]">
+                        <span className="w-3 h-3 rounded-full border border-[#D8CCBB]" style={{ backgroundColor: hex }} />
                         <span>{hex}</span>
                       </div>
                     ))}
@@ -431,30 +431,30 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
             <div className="lg:col-span-2 space-y-5">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div className="sf-card p-4">
-                  <p className="text-xs text-[#525252]">Social Channels</p>
-                  <p className="text-2xl font-semibold text-[#171717] mt-2">{cAccounts.length}</p>
+                  <p className="text-xs text-[#81766B]">Social Channels</p>
+                  <p className="text-2xl font-semibold text-[#302720] mt-2">{cAccounts.length}</p>
                 </div>
               <div className="sf-card p-4">
-                <p className="text-xs text-[#525252]">Followers</p>
-                <p className="text-2xl font-semibold text-[#171717] mt-2">{formatNumber(cFollowers)}</p>
+                <p className="text-xs text-[#81766B]">Followers</p>
+                <p className="text-2xl font-semibold text-[#302720] mt-2">{formatNumber(cFollowers)}</p>
               </div>
               <div className="sf-card p-4">
-                <p className="text-xs text-[#525252]">Posts</p>
-                <p className="text-2xl font-semibold text-[#171717] mt-2">{cPosts.length}</p>
+                <p className="text-xs text-[#81766B]">Posts</p>
+                <p className="text-2xl font-semibold text-[#302720] mt-2">{cPosts.length}</p>
               </div>
               <div className="sf-card p-4">
-                <p className="text-xs text-[#525252]">Open Tasks</p>
-                <p className="text-2xl font-semibold text-[#171717] mt-2">
+                <p className="text-xs text-[#81766B]">Open Tasks</p>
+                <p className="text-2xl font-semibold text-[#302720] mt-2">
                   {cTasks.filter((t) => t.status !== 'done').length}
                 </p>
               </div>
 
               <div className="sf-card p-5 col-span-2 sm:col-span-4">
                 <div className="flex items-center justify-between mb-3">
-                  <h4 className="text-sm font-semibold text-[#171717]">Recent Company Posts</h4>
+                  <h4 className="text-sm font-semibold text-[#302720]">Recent Company Posts</h4>
                   <button
                     onClick={() => setActiveTab('planner')}
-                    className="text-xs text-[#171717] hover:text-[#333333]"
+                    className="text-xs text-[#302720] hover:text-[#806451]"
                   >
                     View all
                   </button>
@@ -463,10 +463,10 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                   {cPosts.slice(0, 4).map((p) => (
                     <div
                       key={p.id}
-                      className="p-3 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-between gap-3"
+                      className="p-3 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB] flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
-                        <p className="text-xs font-medium text-[#171717] truncate">{p.caption}</p>
+                        <p className="text-xs font-medium text-[#302720] truncate">{p.caption}</p>
                         <div className="flex gap-1.5 mt-1">
                           {p.platforms.map((pl) => (
                             <PlatformPill key={pl} platform={pl} compact />
@@ -477,28 +477,28 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                     </div>
                   ))}
                   {cPosts.length === 0 && (
-                    <p className="text-xs text-[#525252]">No posts created for this company yet.</p>
+                    <p className="text-xs text-[#81766B]">No posts created for this company yet.</p>
                   )}
                 </div>
               </div>
               </div>
               <div className="sf-card p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-semibold text-[#171717]">Onboarding Checklist</h4>
+                  <h4 className="text-sm font-semibold text-[#302720]">Onboarding Checklist</h4>
                   <Badge variant="neutral">
                     {(detailClient.onboarding_checklist ?? []).filter((i) => i.completed).length} / {(detailClient.onboarding_checklist ?? []).length}
                   </Badge>
                 </div>
                 <div className="space-y-1.5">
                   {(detailClient.onboarding_checklist ?? []).map((item) => (
-                    <label key={item.id} className="flex items-center gap-2.5 text-xs text-[#171717] cursor-pointer">
+                    <label key={item.id} className="flex items-center gap-2.5 text-xs text-[#302720] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={item.completed}
                         disabled={!canEditContent}
                         onChange={() => toggleOnboardingChecklistItem(detailClient.id, item.id)}
                       />
-                      <span className={item.completed ? 'line-through text-[#737373]' : ''}>{item.label}</span>
+                      <span className={item.completed ? 'line-through text-[#81766B]' : ''}>{item.label}</span>
                     </label>
                   ))}
                 </div>
@@ -526,7 +526,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
 
               <div className="sf-card p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-sm font-semibold text-[#171717]">Client Communication History & Notes</h4>
+                  <h4 className="text-sm font-semibold text-[#302720]">Client Communication History & Notes</h4>
                   {canEditContent && (
                     <select
                       value={commVisibility}
@@ -560,14 +560,14 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                   {companyCommunications
                     .filter((c) => c.company_id === detailClient.id)
                     .map((item) => (
-                      <div key={item.id} className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                      <div key={item.id} className="p-3 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] text-xs">
                         <div className="flex items-center justify-between gap-2 text-[11px]">
-                          <span className="font-semibold text-[#171717]">
+                          <span className="font-semibold text-[#302720]">
                             {item.author_name} ({item.visibility === 'internal' ? 'Internal' : 'Client Thread'})
                           </span>
-                          <span className="text-[#737373]">{new Date(item.created_at).toLocaleString()}</span>
+                          <span className="text-[#81766B]">{new Date(item.created_at).toLocaleString()}</span>
                         </div>
-                        <p className="text-[#525252] mt-1">{item.message}</p>
+                        <p className="text-[#81766B] mt-1">{item.message}</p>
                       </div>
                     ))}
                 </div>
@@ -580,8 +580,8 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
           <div className="sf-card p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-semibold text-[#171717]">Company Content Planner</h3>
-                <p className="text-xs text-[#525252]">Scheduled and drafted posts for {detailClient.name}</p>
+                <h3 className="text-sm font-semibold text-[#302720]">Company Content Planner</h3>
+                <p className="text-xs text-[#81766B]">Scheduled and drafted posts for {detailClient.name}</p>
               </div>
               <button
                 onClick={() => {
@@ -594,12 +594,12 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                 <span>Open Full Calendar</span>
               </button>
             </div>
-            <div className="divide-y divide-[#E5E5E5]">
+            <div className="divide-y divide-[#D8CCBB]">
               {cPosts.map((p) => (
                 <div key={p.id} className="py-3 flex items-center justify-between gap-4 text-xs">
                   <div className="min-w-0">
-                    <p className="font-medium text-[#171717] truncate">{p.caption}</p>
-                    <p className="text-[11px] text-[#525252] mt-0.5">
+                    <p className="font-medium text-[#302720] truncate">{p.caption}</p>
+                    <p className="text-[11px] text-[#81766B] mt-0.5">
                       {p.scheduled_at ? new Date(p.scheduled_at).toLocaleString() : 'Unscheduled'}
                     </p>
                   </div>
@@ -607,25 +607,25 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                 </div>
               ))}
               {cPosts.length === 0 && (
-                <p className="text-xs text-[#525252] py-6 text-center">No posts scheduled for {detailClient.name}.</p>
+                <p className="text-xs text-[#81766B] py-6 text-center">No posts scheduled for {detailClient.name}.</p>
               )}
               <div className="sf-card p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-semibold text-[#171717]">Onboarding Checklist</h4>
+                  <h4 className="text-sm font-semibold text-[#302720]">Onboarding Checklist</h4>
                   <Badge variant="neutral">
                     {(detailClient.onboarding_checklist ?? []).filter((i) => i.completed).length} / {(detailClient.onboarding_checklist ?? []).length}
                   </Badge>
                 </div>
                 <div className="space-y-1.5">
                   {(detailClient.onboarding_checklist ?? []).map((item) => (
-                    <label key={item.id} className="flex items-center gap-2.5 text-xs text-[#171717] cursor-pointer">
+                    <label key={item.id} className="flex items-center gap-2.5 text-xs text-[#302720] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={item.completed}
                         disabled={!canEditContent}
                         onChange={() => toggleOnboardingChecklistItem(detailClient.id, item.id)}
                       />
-                      <span className={item.completed ? 'line-through text-[#737373]' : ''}>{item.label}</span>
+                      <span className={item.completed ? 'line-through text-[#81766B]' : ''}>{item.label}</span>
                     </label>
                   ))}
                 </div>
@@ -653,7 +653,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
 
               <div className="sf-card p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-sm font-semibold text-[#171717]">Client Communication History & Notes</h4>
+                  <h4 className="text-sm font-semibold text-[#302720]">Client Communication History & Notes</h4>
                   {canEditContent && (
                     <select
                       value={commVisibility}
@@ -687,14 +687,14 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                   {companyCommunications
                     .filter((c) => c.company_id === detailClient.id)
                     .map((item) => (
-                      <div key={item.id} className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                      <div key={item.id} className="p-3 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] text-xs">
                         <div className="flex items-center justify-between gap-2 text-[11px]">
-                          <span className="font-semibold text-[#171717]">
+                          <span className="font-semibold text-[#302720]">
                             {item.author_name} ({item.visibility === 'internal' ? 'Internal' : 'Client Thread'})
                           </span>
-                          <span className="text-[#737373]">{new Date(item.created_at).toLocaleString()}</span>
+                          <span className="text-[#81766B]">{new Date(item.created_at).toLocaleString()}</span>
                         </div>
-                        <p className="text-[#525252] mt-1">{item.message}</p>
+                        <p className="text-[#81766B] mt-1">{item.message}</p>
                       </div>
                     ))}
                 </div>
@@ -706,8 +706,8 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
         {activeTab === 'create-post' && (
           <div className="sf-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-sm font-semibold text-[#171717]">Create Post for {detailClient.name}</h3>
-              <p className="text-xs text-[#525252] mt-1">
+              <h3 className="text-sm font-semibold text-[#302720]">Create Post for {detailClient.name}</h3>
+              <p className="text-xs text-[#81766B] mt-1">
                 Compose copy, attach company media, preview channels, and schedule directly to the calendar.
               </p>
             </div>
@@ -726,7 +726,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
         {activeTab === 'library' && (
           <div className="sf-card p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-[#171717]">Company Content Library</h3>
+              <h3 className="text-sm font-semibold text-[#302720]">Company Content Library</h3>
               <button
                 onClick={() => {
                   setActiveClientId(detailClient.id);
@@ -739,41 +739,41 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {cMedia.map((asset) => (
-                <div key={asset.id} className="rounded-xl border border-[#E5E5E5] overflow-hidden bg-[#F5F5F5]">
+                <div key={asset.id} className="rounded-xl border border-[#D8CCBB] overflow-hidden bg-[#F5F0E6]">
                   {asset.media_type === 'video' || asset.media_type === 'reel' ? (
                     <video src={asset.file_url} controls className="w-full h-28 object-cover" />
                   ) : asset.media_type === 'document' ? (
-                    <div className="w-full h-28 flex items-center justify-center bg-[#FAFAFA] text-[11px] font-medium text-[#525252] px-2 text-center">
+                    <div className="w-full h-28 flex items-center justify-center bg-[#EAE1D2] text-[11px] font-medium text-[#81766B] px-2 text-center">
                       Document ({asset.mime_type || 'file'})
                     </div>
                   ) : (
                     <img src={asset.file_url} alt={asset.name} className="w-full h-28 object-cover" />
                   )}
-                  <p className="p-2 text-[11px] text-[#171717] truncate">{asset.name}</p>
+                  <p className="p-2 text-[11px] text-[#302720] truncate">{asset.name}</p>
                 </div>
               ))}
               {cMedia.length === 0 && (
-                <p className="col-span-full text-xs text-[#525252] py-6 text-center">
+                <p className="col-span-full text-xs text-[#81766B] py-6 text-center">
                   No media assets uploaded for {detailClient.name} yet.
                 </p>
               )}
               <div className="sf-card p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-semibold text-[#171717]">Onboarding Checklist</h4>
+                  <h4 className="text-sm font-semibold text-[#302720]">Onboarding Checklist</h4>
                   <Badge variant="neutral">
                     {(detailClient.onboarding_checklist ?? []).filter((i) => i.completed).length} / {(detailClient.onboarding_checklist ?? []).length}
                   </Badge>
                 </div>
                 <div className="space-y-1.5">
                   {(detailClient.onboarding_checklist ?? []).map((item) => (
-                    <label key={item.id} className="flex items-center gap-2.5 text-xs text-[#171717] cursor-pointer">
+                    <label key={item.id} className="flex items-center gap-2.5 text-xs text-[#302720] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={item.completed}
                         disabled={!canEditContent}
                         onChange={() => toggleOnboardingChecklistItem(detailClient.id, item.id)}
                       />
-                      <span className={item.completed ? 'line-through text-[#737373]' : ''}>{item.label}</span>
+                      <span className={item.completed ? 'line-through text-[#81766B]' : ''}>{item.label}</span>
                     </label>
                   ))}
                 </div>
@@ -801,7 +801,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
 
               <div className="sf-card p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-sm font-semibold text-[#171717]">Client Communication History & Notes</h4>
+                  <h4 className="text-sm font-semibold text-[#302720]">Client Communication History & Notes</h4>
                   {canEditContent && (
                     <select
                       value={commVisibility}
@@ -835,14 +835,14 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                   {companyCommunications
                     .filter((c) => c.company_id === detailClient.id)
                     .map((item) => (
-                      <div key={item.id} className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                      <div key={item.id} className="p-3 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] text-xs">
                         <div className="flex items-center justify-between gap-2 text-[11px]">
-                          <span className="font-semibold text-[#171717]">
+                          <span className="font-semibold text-[#302720]">
                             {item.author_name} ({item.visibility === 'internal' ? 'Internal' : 'Client Thread'})
                           </span>
-                          <span className="text-[#737373]">{new Date(item.created_at).toLocaleString()}</span>
+                          <span className="text-[#81766B]">{new Date(item.created_at).toLocaleString()}</span>
                         </div>
-                        <p className="text-[#525252] mt-1">{item.message}</p>
+                        <p className="text-[#81766B] mt-1">{item.message}</p>
                       </div>
                     ))}
                 </div>
@@ -855,8 +855,8 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
           <div className="sf-card p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-semibold text-[#171717]">Saved Content Ideas</h3>
-                <p className="text-xs text-[#525252]">
+                <h3 className="text-sm font-semibold text-[#302720]">Saved Content Ideas</h3>
+                <p className="text-xs text-[#81766B]">
                   Generate new post ideas tailored to {detailClient.name} ({detailClient.industry})
                 </p>
               </div>
@@ -873,31 +873,31 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
             </div>
             <div className="space-y-2.5">
               {cIdeas.map((idea) => (
-                <div key={idea.id} className="p-3.5 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5]">
-                  <p className="text-xs font-semibold text-[#171717]">{idea.title}</p>
-                  <p className="text-[11px] text-[#525252] mt-1">{idea.content}</p>
+                <div key={idea.id} className="p-3.5 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB]">
+                  <p className="text-xs font-semibold text-[#302720]">{idea.title}</p>
+                  <p className="text-[11px] text-[#81766B] mt-1">{idea.content}</p>
                 </div>
               ))}
               {cIdeas.length === 0 && (
-                <p className="text-xs text-[#525252] py-6 text-center">No saved content ideas yet.</p>
+                <p className="text-xs text-[#81766B] py-6 text-center">No saved content ideas yet.</p>
               )}
               <div className="sf-card p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-semibold text-[#171717]">Onboarding Checklist</h4>
+                  <h4 className="text-sm font-semibold text-[#302720]">Onboarding Checklist</h4>
                   <Badge variant="neutral">
                     {(detailClient.onboarding_checklist ?? []).filter((i) => i.completed).length} / {(detailClient.onboarding_checklist ?? []).length}
                   </Badge>
                 </div>
                 <div className="space-y-1.5">
                   {(detailClient.onboarding_checklist ?? []).map((item) => (
-                    <label key={item.id} className="flex items-center gap-2.5 text-xs text-[#171717] cursor-pointer">
+                    <label key={item.id} className="flex items-center gap-2.5 text-xs text-[#302720] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={item.completed}
                         disabled={!canEditContent}
                         onChange={() => toggleOnboardingChecklistItem(detailClient.id, item.id)}
                       />
-                      <span className={item.completed ? 'line-through text-[#737373]' : ''}>{item.label}</span>
+                      <span className={item.completed ? 'line-through text-[#81766B]' : ''}>{item.label}</span>
                     </label>
                   ))}
                 </div>
@@ -925,7 +925,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
 
               <div className="sf-card p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-sm font-semibold text-[#171717]">Client Communication History & Notes</h4>
+                  <h4 className="text-sm font-semibold text-[#302720]">Client Communication History & Notes</h4>
                   {canEditContent && (
                     <select
                       value={commVisibility}
@@ -959,14 +959,14 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                   {companyCommunications
                     .filter((c) => c.company_id === detailClient.id)
                     .map((item) => (
-                      <div key={item.id} className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                      <div key={item.id} className="p-3 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] text-xs">
                         <div className="flex items-center justify-between gap-2 text-[11px]">
-                          <span className="font-semibold text-[#171717]">
+                          <span className="font-semibold text-[#302720]">
                             {item.author_name} ({item.visibility === 'internal' ? 'Internal' : 'Client Thread'})
                           </span>
-                          <span className="text-[#737373]">{new Date(item.created_at).toLocaleString()}</span>
+                          <span className="text-[#81766B]">{new Date(item.created_at).toLocaleString()}</span>
                         </div>
-                        <p className="text-[#525252] mt-1">{item.message}</p>
+                        <p className="text-[#81766B] mt-1">{item.message}</p>
                       </div>
                     ))}
                 </div>
@@ -978,7 +978,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
         {activeTab === 'tasks' && (
           <div className="sf-card p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-[#171717]">Company Tasks ({cTasks.length})</h3>
+              <h3 className="text-sm font-semibold text-[#302720]">Company Tasks ({cTasks.length})</h3>
               <button
                 onClick={() => {
                   setActiveClientId(detailClient.id);
@@ -989,36 +989,36 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                 Open Task Board
               </button>
             </div>
-            <div className="divide-y divide-[#E5E5E5]">
+            <div className="divide-y divide-[#D8CCBB]">
               {cTasks.map((t) => (
                 <div key={t.id} className="py-3 flex items-center justify-between gap-3 text-xs">
                   <div>
-                    <p className="font-medium text-[#171717]">{t.title}</p>
-                    <p className="text-[11px] text-[#525252]">Due: {t.due_date || '—'} • Priority: {t.priority}</p>
+                    <p className="font-medium text-[#302720]">{t.title}</p>
+                    <p className="text-[11px] text-[#81766B]">Due: {t.due_date || '—'} • Priority: {t.priority}</p>
                   </div>
                   <Badge variant={t.status === 'done' ? 'sage' : 'beige'}>{t.status}</Badge>
                 </div>
               ))}
               {cTasks.length === 0 && (
-                <p className="text-xs text-[#525252] py-6 text-center">No tasks assigned to {detailClient.name}.</p>
+                <p className="text-xs text-[#81766B] py-6 text-center">No tasks assigned to {detailClient.name}.</p>
               )}
               <div className="sf-card p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-semibold text-[#171717]">Onboarding Checklist</h4>
+                  <h4 className="text-sm font-semibold text-[#302720]">Onboarding Checklist</h4>
                   <Badge variant="neutral">
                     {(detailClient.onboarding_checklist ?? []).filter((i) => i.completed).length} / {(detailClient.onboarding_checklist ?? []).length}
                   </Badge>
                 </div>
                 <div className="space-y-1.5">
                   {(detailClient.onboarding_checklist ?? []).map((item) => (
-                    <label key={item.id} className="flex items-center gap-2.5 text-xs text-[#171717] cursor-pointer">
+                    <label key={item.id} className="flex items-center gap-2.5 text-xs text-[#302720] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={item.completed}
                         disabled={!canEditContent}
                         onChange={() => toggleOnboardingChecklistItem(detailClient.id, item.id)}
                       />
-                      <span className={item.completed ? 'line-through text-[#737373]' : ''}>{item.label}</span>
+                      <span className={item.completed ? 'line-through text-[#81766B]' : ''}>{item.label}</span>
                     </label>
                   ))}
                 </div>
@@ -1046,7 +1046,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
 
               <div className="sf-card p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-sm font-semibold text-[#171717]">Client Communication History & Notes</h4>
+                  <h4 className="text-sm font-semibold text-[#302720]">Client Communication History & Notes</h4>
                   {canEditContent && (
                     <select
                       value={commVisibility}
@@ -1080,14 +1080,14 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                   {companyCommunications
                     .filter((c) => c.company_id === detailClient.id)
                     .map((item) => (
-                      <div key={item.id} className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                      <div key={item.id} className="p-3 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] text-xs">
                         <div className="flex items-center justify-between gap-2 text-[11px]">
-                          <span className="font-semibold text-[#171717]">
+                          <span className="font-semibold text-[#302720]">
                             {item.author_name} ({item.visibility === 'internal' ? 'Internal' : 'Client Thread'})
                           </span>
-                          <span className="text-[#737373]">{new Date(item.created_at).toLocaleString()}</span>
+                          <span className="text-[#81766B]">{new Date(item.created_at).toLocaleString()}</span>
                         </div>
-                        <p className="text-[#525252] mt-1">{item.message}</p>
+                        <p className="text-[#81766B] mt-1">{item.message}</p>
                       </div>
                     ))}
                 </div>
@@ -1107,10 +1107,10 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                   </Badge>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#171717]">{acc.account_name}</p>
-                  <p className="text-xs text-[#525252]">{acc.handle}</p>
+                  <p className="text-sm font-semibold text-[#302720]">{acc.account_name}</p>
+                  <p className="text-xs text-[#81766B]">{acc.handle}</p>
                 </div>
-                <p className="text-xs text-[#171717]">{formatNumber(acc.followers_count)} followers</p>
+                <p className="text-xs text-[#302720]">{formatNumber(acc.followers_count)} followers</p>
               </div>
             ))}
             {cAccounts.length === 0 && (
@@ -1133,8 +1133,8 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
         {activeTab === 'reports' && (
           <div className="sf-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-sm font-semibold text-[#171717]">Company Performance & Reports</h3>
-              <p className="text-xs text-[#525252] mt-1">
+              <h3 className="text-sm font-semibold text-[#302720]">Company Performance & Reports</h3>
+              <p className="text-xs text-[#81766B] mt-1">
                 {formatNumber(cFollowers)} tracked followers • {cPosts.filter((p) => p.status === 'published').length} published • {cScheduled.length} scheduled
               </p>
             </div>
@@ -1178,21 +1178,21 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
               </button>
               <div className="sf-card p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-semibold text-[#171717]">Onboarding Checklist</h4>
+                  <h4 className="text-sm font-semibold text-[#302720]">Onboarding Checklist</h4>
                   <Badge variant="neutral">
                     {(detailClient.onboarding_checklist ?? []).filter((i) => i.completed).length} / {(detailClient.onboarding_checklist ?? []).length}
                   </Badge>
                 </div>
                 <div className="space-y-1.5">
                   {(detailClient.onboarding_checklist ?? []).map((item) => (
-                    <label key={item.id} className="flex items-center gap-2.5 text-xs text-[#171717] cursor-pointer">
+                    <label key={item.id} className="flex items-center gap-2.5 text-xs text-[#302720] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={item.completed}
                         disabled={!canEditContent}
                         onChange={() => toggleOnboardingChecklistItem(detailClient.id, item.id)}
                       />
-                      <span className={item.completed ? 'line-through text-[#737373]' : ''}>{item.label}</span>
+                      <span className={item.completed ? 'line-through text-[#81766B]' : ''}>{item.label}</span>
                     </label>
                   ))}
                 </div>
@@ -1220,7 +1220,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
 
               <div className="sf-card p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-sm font-semibold text-[#171717]">Client Communication History & Notes</h4>
+                  <h4 className="text-sm font-semibold text-[#302720]">Client Communication History & Notes</h4>
                   {canEditContent && (
                     <select
                       value={commVisibility}
@@ -1254,14 +1254,14 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                   {companyCommunications
                     .filter((c) => c.company_id === detailClient.id)
                     .map((item) => (
-                      <div key={item.id} className="p-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] text-xs">
+                      <div key={item.id} className="p-3 rounded-lg bg-[#EAE1D2] border border-[#D8CCBB] text-xs">
                         <div className="flex items-center justify-between gap-2 text-[11px]">
-                          <span className="font-semibold text-[#171717]">
+                          <span className="font-semibold text-[#302720]">
                             {item.author_name} ({item.visibility === 'internal' ? 'Internal' : 'Client Thread'})
                           </span>
-                          <span className="text-[#737373]">{new Date(item.created_at).toLocaleString()}</span>
+                          <span className="text-[#81766B]">{new Date(item.created_at).toLocaleString()}</span>
                         </div>
-                        <p className="text-[#525252] mt-1">{item.message}</p>
+                        <p className="text-[#81766B] mt-1">{item.message}</p>
                       </div>
                     ))}
                 </div>
@@ -1277,21 +1277,21 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-semibold text-[#171717] tracking-tight">Company Management</h2>
-          <p className="text-xs text-[#525252] mt-1">
+          <h2 className="text-2xl font-semibold text-[#302720] tracking-tight">Company Management</h2>
+          <p className="text-xs text-[#81766B] mt-1">
             Manage multi-company workspaces, brand profiles, AI strategy knowledge, and isolated schedules.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
-          <div className="inline-flex rounded-xl bg-[#FAFAFA] p-1 border border-[#E5E5E5]">
+          <div className="inline-flex rounded-xl bg-[#EAE1D2] p-1 border border-[#D8CCBB]">
             {(['cards', 'table'] as const).map((m) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setDisplayMode(m)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors ${
-                  displayMode === m ? 'bg-[#FFFFFF] text-[#171717] shadow-xs' : 'text-[#525252]'
+                  displayMode === m ? 'bg-[#FFFDF7] text-[#302720] shadow-xs' : 'text-[#81766B]'
                 }`}
               >
                 {m}
@@ -1331,7 +1331,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
         <div className="sf-card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
-              <thead className="bg-[#F5F5F5] border-b border-[#E5E5E5] text-[11px] text-[#525252]">
+              <thead className="bg-[#F5F0E6] border-b border-[#D8CCBB] text-[11px] text-[#81766B]">
                 <tr>
                   <th className="py-3 px-4 font-medium">Company</th>
                   <th className="py-3 px-4 font-medium">Manager</th>
@@ -1342,7 +1342,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                   <th className="py-3 px-4 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E5E5]">
+              <tbody className="divide-y divide-[#D8CCBB]">
                 {filteredClients.map((client) => {
                   const cAccounts = socialAccounts.filter((a) => a.client_id === client.id);
                   const manager = teamMembers.find((m) => m.id === client.manager_id);
@@ -1350,16 +1350,16 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                     (m) => m.role === 'super_admin' || (m.assigned_company_ids || []).includes(client.id)
                   );
                   return (
-                    <tr key={client.id} className="hover:bg-[#F5F5F5]/60">
+                    <tr key={client.id} className="hover:bg-[#F5F0E6]/60">
                       <td className="py-3 px-4">
-                        <p className="font-medium text-[#171717]">{client.name}</p>
-                        <p className="text-[11px] text-[#525252]">{client.industry}</p>
+                        <p className="font-medium text-[#302720]">{client.name}</p>
+                        <p className="text-[11px] text-[#81766B]">{client.industry}</p>
                       </td>
-                      <td className="py-3 px-4 text-[#525252]">
+                      <td className="py-3 px-4 text-[#81766B]">
                         {manager?.full_name || 'Unassigned'}
                       </td>
-                      <td className="py-3 px-4 text-[#171717]">{cAccounts.length} connected</td>
-                      <td className="py-3 px-4 text-[#525252]">
+                      <td className="py-3 px-4 text-[#302720]">{cAccounts.length} connected</td>
+                      <td className="py-3 px-4 text-[#81766B]">
                         {assignedTeam.map((m) => m.full_name).join(', ') || 'None'}
                       </td>
                       <td className="py-3 px-4">
@@ -1367,7 +1367,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                           {client.status}
                         </Badge>
                       </td>
-                      <td className="py-3 px-4 text-[#525252] whitespace-nowrap">
+                      <td className="py-3 px-4 text-[#81766B] whitespace-nowrap">
                         {new Date(client.created_at).toLocaleDateString()}
                       </td>
                       <td className="py-3 px-4 text-right space-x-2 whitespace-nowrap">
@@ -1418,7 +1418,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                                   onConfirm: () => deleteClient(client.id),
                                 })
                               }
-                              className="sf-btn-secondary px-2.5 py-1 text-[11px] text-[#991B1B]"
+                              className="sf-btn-secondary px-2.5 py-1 text-[11px] text-[#9E4738]"
                             >
                               Delete
                             </button>
@@ -1444,7 +1444,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-11 h-11 rounded-xl bg-[#EEEEEE] border border-[#D4D4D4] flex items-center justify-center overflow-hidden text-xs font-semibold text-[#333333] shrink-0">
+                      <div className="w-11 h-11 rounded-xl bg-[#EAE1D2] border border-[#D8CCBB] flex items-center justify-center overflow-hidden text-xs font-semibold text-[#806451] shrink-0">
                         {client.logo_url ? (
                           <img src={client.logo_url} alt="" className="w-full h-full object-cover" />
                         ) : (
@@ -1452,10 +1452,10 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                         )}
                       </div>
                       <div className="min-w-0">
-                        <h3 className="text-sm font-semibold text-[#171717] truncate">{client.name}</h3>
-                        <p className="text-xs text-[#525252] truncate">{client.industry}</p>
+                        <h3 className="text-sm font-semibold text-[#302720] truncate">{client.name}</h3>
+                        <p className="text-xs text-[#81766B] truncate">{client.industry}</p>
                         {client.location && (
-                          <p className="text-[11px] text-[#171717] truncate">{client.location}</p>
+                          <p className="text-[11px] text-[#302720] truncate">{client.location}</p>
                         )}
                       </div>
                     </div>
@@ -1465,34 +1465,34 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                   </div>
 
                   {client.description && (
-                    <p className="mt-3 text-xs text-[#525252] line-clamp-2 leading-relaxed">
+                    <p className="mt-3 text-xs text-[#81766B] line-clamp-2 leading-relaxed">
                       {client.description}
                     </p>
                   )}
-                  <p className="mt-2 text-[11px] text-[#737373]">
+                  <p className="mt-2 text-[11px] text-[#81766B]">
                     Account Manager:{' '}
-                    <strong className="text-[#171717] font-medium">
+                    <strong className="text-[#302720] font-medium">
                       {teamMembers.find((m) => m.id === client.manager_id)?.full_name || 'Unassigned'}
                     </strong>
                   </p>
 
                   <div className="grid grid-cols-3 gap-2 mt-4">
-                    <div className="p-2.5 rounded-lg bg-[#F5F5F5] border border-[#E5E5E5] text-center">
-                      <p className="text-xs font-semibold text-[#171717]">{cAccounts.length}</p>
-                      <p className="text-[10px] text-[#525252]">Accounts</p>
+                    <div className="p-2.5 rounded-lg bg-[#F5F0E6] border border-[#D8CCBB] text-center">
+                      <p className="text-xs font-semibold text-[#302720]">{cAccounts.length}</p>
+                      <p className="text-[10px] text-[#81766B]">Accounts</p>
                     </div>
-                    <div className="p-2.5 rounded-lg bg-[#F5F5F5] border border-[#E5E5E5] text-center">
-                      <p className="text-xs font-semibold text-[#171717]">{cPosts.length}</p>
-                      <p className="text-[10px] text-[#525252]">Posts</p>
+                    <div className="p-2.5 rounded-lg bg-[#F5F0E6] border border-[#D8CCBB] text-center">
+                      <p className="text-xs font-semibold text-[#302720]">{cPosts.length}</p>
+                      <p className="text-[10px] text-[#81766B]">Posts</p>
                     </div>
-                    <div className="p-2.5 rounded-lg bg-[#F5F5F5] border border-[#E5E5E5] text-center">
-                      <p className="text-xs font-semibold text-[#171717]">{cTasks.length}</p>
-                      <p className="text-[10px] text-[#525252]">Open Tasks</p>
+                    <div className="p-2.5 rounded-lg bg-[#F5F0E6] border border-[#D8CCBB] text-center">
+                      <p className="text-xs font-semibold text-[#302720]">{cTasks.length}</p>
+                      <p className="text-[10px] text-[#81766B]">Open Tasks</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#E5E5E5]">
+                <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#D8CCBB]">
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => {
@@ -1512,7 +1512,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                       className="sf-btn-secondary px-2.5 py-1.5 text-xs flex items-center gap-1"
                       title="Open AI Marketing Assistant"
                     >
-                      <Sparkles className="w-3 h-3 text-[#525252]" />
+                      <Sparkles className="w-3 h-3 text-[#81766B]" />
                       <span>AI</span>
                     </button>
                   </div>
@@ -1520,7 +1520,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => openEditModal(client)}
-                        className="p-1.5 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#FAFAFA]"
+                        className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#EAE1D2]"
                         title="Edit company"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
@@ -1531,7 +1531,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                             status: client.status === 'archived' ? 'active' : 'archived',
                           })
                         }
-                        className="p-1.5 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#FAFAFA]"
+                        className="p-1.5 rounded-lg text-[#81766B] hover:text-[#302720] hover:bg-[#EAE1D2]"
                         title={client.status === 'archived' ? 'Restore company' : 'Archive company'}
                       >
                         {client.status === 'archived' ? (
@@ -1549,7 +1549,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                             onConfirm: () => deleteClient(client.id),
                           })
                         }
-                        className="p-1.5 rounded-lg text-[#525252] hover:text-[#991B1B] hover:bg-[#F5ECEC]"
+                        className="p-1.5 rounded-lg text-[#81766B] hover:text-[#9E4738] hover:bg-[#F5E4E1]"
                         title="Delete company"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -1573,12 +1573,12 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
       >
         <form onSubmit={handleSaveClient} className="space-y-4">
           {formError && (
-            <div className="px-3 py-2 rounded-lg bg-[#F5ECEC] text-xs text-[#991B1B]">{formError}</div>
+            <div className="px-3 py-2 rounded-lg bg-[#F5E4E1] text-xs text-[#9E4738]">{formError}</div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Company Name *</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Company Name *</label>
               <input
                 type="text"
                 value={form.name}
@@ -1588,7 +1588,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Industry *</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Industry *</label>
               <input
                 type="text"
                 value={form.industry}
@@ -1601,7 +1601,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Location</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Location</label>
               <input
                 type="text"
                 value={form.location}
@@ -1611,7 +1611,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Website</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Website</label>
               <input
                 type="url"
                 value={form.website}
@@ -1623,7 +1623,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">Business Description</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1">Business Description</label>
             <textarea
               rows={2}
               value={form.description}
@@ -1634,7 +1634,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">Target Audience</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1">Target Audience</label>
             <input
               type="text"
               value={form.target_audience}
@@ -1646,7 +1646,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">
+              <label className="block text-xs font-medium text-[#302720] mb-1">
                 Services (comma-separated)
               </label>
               <input
@@ -1658,7 +1658,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">
+              <label className="block text-xs font-medium text-[#302720] mb-1">
                 Content Focus Topics (comma-separated)
               </label>
               <input
@@ -1673,7 +1673,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">
+              <label className="block text-xs font-medium text-[#302720] mb-1">
                 Preferred Tone of Voice
               </label>
               <input
@@ -1685,14 +1685,14 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">
+              <label className="block text-xs font-medium text-[#302720] mb-1">
                 Brand Colours (comma-separated hex)
               </label>
               <input
                 type="text"
                 value={form.brandColorsText}
                 onChange={(e) => setForm({ ...form, brandColorsText: e.target.value })}
-                placeholder="#171717, #F5F5F5, #171717"
+                placeholder="#49372F, #F5F0E6, #49372F"
                 className="sf-input w-full px-3 py-2 text-xs"
               />
             </div>
@@ -1700,7 +1700,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Company Manager</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Company Manager</label>
               <select
                 value={form.manager_id}
                 onChange={(e) => setForm({ ...form, manager_id: e.target.value })}
@@ -1715,7 +1715,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Contact Name</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Contact Name</label>
               <input
                 type="text"
                 value={form.contact_name}
@@ -1725,7 +1725,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Contact Email</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Contact Email</label>
               <input
                 type="email"
                 value={form.contact_email}
@@ -1735,7 +1735,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Status</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Status</label>
               <select
                 value={form.status}
                 onChange={(e) => setForm({ ...form, status: e.target.value as Client['status'] })}
@@ -1752,7 +1752,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Contact Phone</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Contact Phone</label>
               <input
                 type="text"
                 value={form.contact_phone}
@@ -1762,7 +1762,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Brand Fonts (comma-separated)</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Brand Fonts (comma-separated)</label>
               <input
                 type="text"
                 value={form.brandFontsText}
@@ -1774,7 +1774,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">Brand Guidelines</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1">Brand Guidelines</label>
             <textarea
               rows={2}
               value={form.brand_guidelines}
@@ -1786,7 +1786,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-end">
             <div>
-              <label className="block text-xs font-medium text-[#171717] mb-1">Internal Client Notes</label>
+              <label className="block text-xs font-medium text-[#302720] mb-1">Internal Client Notes</label>
               <input
                 type="text"
                 value={form.client_notes}
@@ -1795,7 +1795,7 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
                 className="sf-input w-full px-3 py-2 text-xs"
               />
             </div>
-            <label className="flex items-center gap-2 text-xs text-[#171717] pb-2 cursor-pointer">
+            <label className="flex items-center gap-2 text-xs text-[#302720] pb-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={form.is_billable_client}
@@ -1806,12 +1806,12 @@ export const ClientsPage: React.FC<{ initialDisplayMode?: 'cards' | 'table' }> =
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#171717] mb-1">Company Logo</label>
+            <label className="block text-xs font-medium text-[#302720] mb-1">Company Logo</label>
             <input
               type="file"
               accept="image/*"
               onChange={handleLogoFile}
-              className="text-xs text-[#525252] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[#E5E5E5] file:bg-[#F5F5F5] file:text-xs file:text-[#171717]"
+              className="text-xs text-[#81766B] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[#D8CCBB] file:bg-[#F5F0E6] file:text-xs file:text-[#302720]"
             />
           </div>
 

@@ -142,12 +142,12 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
   if (!isSuperAdmin) {
     return (
       <div className="max-w-lg mx-auto mt-12 sf-card p-8 text-center space-y-4">
-        <div className="w-11 h-11 rounded-full bg-[#F5ECEC] text-[#991B1B] flex items-center justify-center mx-auto">
+        <div className="w-11 h-11 rounded-full bg-[#F5E4E1] text-[#9E4738] flex items-center justify-center mx-auto">
           <Lock className="w-5 h-5" />
         </div>
-        <h2 className="text-2xl font-semibold text-[#171717] tracking-tight">Access Restricted</h2>
-        <p className="text-xs text-[#525252] leading-relaxed">
-          The Super Admin Portal (<code className="bg-[#FAFAFA] px-1 rounded">/super-admin</code>) is
+        <h2 className="text-2xl font-semibold text-[#302720] tracking-tight">Access Restricted</h2>
+        <p className="text-xs text-[#81766B] leading-relaxed">
+          The Super Admin Portal (<code className="bg-[#EAE1D2] px-1 rounded">/super-admin</code>) is
           restricted to users with the <strong>Super Admin</strong> role.
         </p>
         <button onClick={() => navigate('dashboard')} className="sf-btn-primary px-4 py-2 text-xs">
@@ -300,8 +300,8 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-semibold text-[#171717] tracking-tight">Super Admin Portal</h2>
-          <p className="text-xs sm:text-[13px] text-[#525252] mt-1">
+          <h2 className="text-2xl font-semibold text-[#302720] tracking-tight">Super Admin Portal</h2>
+          <p className="text-xs sm:text-[13px] text-[#81766B] mt-1">
             Centralized governance for team permissions, companies, task oversight, support, and audit logs.
           </p>
         </div>
@@ -309,15 +309,15 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
       </div>
 
       {/* Sub-navigation tabs */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-[#E5E5E5]">
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-[#D8CCBB]">
         {tabs.map((t) => (
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
             className={`px-3.5 py-2 rounded-t-lg text-xs font-medium whitespace-nowrap transition-colors ${
               tab === t.id
-                ? 'bg-[#EEEEEE] text-[#171717] border-b-2 border-[#171717]'
-                : 'text-[#525252] hover:text-[#171717] hover:bg-[#FAFAFA]'
+                ? 'bg-[#EAE1D2] text-[#302720] border-b-2 border-[#49372F]'
+                : 'text-[#81766B] hover:text-[#302720] hover:bg-[#EAE1D2]'
             }`}
           >
             {t.label}
@@ -338,26 +338,26 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
               ['Completed Tasks', completedTasks.length],
             ].map(([label, val]) => (
               <div key={String(label)} className="sf-card p-4">
-                <p className="text-[11px] text-[#525252]">{label}</p>
-                <p className="text-2xl font-semibold text-[#171717] mt-1.5">{val}</p>
+                <p className="text-[11px] text-[#81766B]">{label}</p>
+                <p className="text-2xl font-semibold text-[#302720] mt-1.5">{val}</p>
               </div>
             ))}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div className="sf-card p-6 space-y-4">
-              <h3 className="text-sm font-semibold text-[#171717]">Company Performance Summary</h3>
+              <h3 className="text-sm font-semibold text-[#302720]">Company Performance Summary</h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-[#E5E5E5] text-[11px] text-[#525252]">
+                    <tr className="border-b border-[#D8CCBB] text-[11px] text-[#81766B]">
                       <th className="pb-2 font-medium">Company</th>
                       <th className="pb-2 font-medium text-right">Posts</th>
                       <th className="pb-2 font-medium text-right">Open Tasks</th>
                       <th className="pb-2 font-medium text-right">Overdue</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E5E5E5]">
+                  <tbody className="divide-y divide-[#D8CCBB]">
                     {allClients.map((c) => {
                       const cPosts = allWorkspacePosts.filter((p) => p.client_id === c.id).length;
                       const cOpen = allWorkspaceTasks.filter(
@@ -372,10 +372,10 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                       ).length;
                       return (
                         <tr key={c.id}>
-                          <td className="py-2.5 font-medium text-[#171717]">{c.name}</td>
+                          <td className="py-2.5 font-medium text-[#302720]">{c.name}</td>
                           <td className="py-2.5 text-right">{cPosts}</td>
                           <td className="py-2.5 text-right">{cOpen}</td>
-                          <td className="py-2.5 text-right text-[#991B1B] font-medium">{cOverdue}</td>
+                          <td className="py-2.5 text-right text-[#9E4738] font-medium">{cOverdue}</td>
                         </tr>
                       );
                     })}
@@ -385,15 +385,15 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
             </div>
 
             <div className="sf-card p-6 space-y-4">
-              <h3 className="text-sm font-semibold text-[#171717]">Recent Administrative Activity</h3>
+              <h3 className="text-sm font-semibold text-[#302720]">Recent Administrative Activity</h3>
               <div className="space-y-3">
                 {activityLogs.slice(0, 6).map((log) => (
                   <div key={log.id} className="flex items-start justify-between gap-3 text-xs">
-                    <p className="text-[#171717]">
+                    <p className="text-[#302720]">
                       <span className="font-medium">{log.actor_name}</span> {log.action}{' '}
-                      <span className="text-[#333333] font-medium">{log.entity_label}</span>
+                      <span className="text-[#806451] font-medium">{log.entity_label}</span>
                     </p>
-                    <span className="text-[11px] text-[#525252] shrink-0">
+                    <span className="text-[11px] text-[#81766B] shrink-0">
                       {new Date(log.created_at).toLocaleDateString()}
                     </span>
                   </div>
@@ -408,7 +408,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
       {tab === 'team' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <p className="text-xs text-[#525252]">
+            <p className="text-xs text-[#81766B]">
               Manage roles, company access, account status, and task history.
             </p>
             <button
@@ -423,7 +423,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
           <div className="sf-card overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
-                <thead className="bg-[#F5F5F5] border-b border-[#E5E5E5] text-[11px] text-[#525252]">
+                <thead className="bg-[#F5F0E6] border-b border-[#D8CCBB] text-[11px] text-[#81766B]">
                   <tr>
                     <th className="py-3 px-4 font-medium">Member</th>
                     <th className="py-3 px-4 font-medium">Role</th>
@@ -433,14 +433,14 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                     <th className="py-3 px-4 font-medium text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E5E5]">
+                <tbody className="divide-y divide-[#D8CCBB]">
                   {teamMembers.map((m) => {
                     const mTasks = allWorkspaceTasks.filter((t) => t.assigned_to === m.id);
                     return (
                       <tr key={m.id}>
                         <td className="py-3 px-4">
-                          <p className="font-medium text-[#171717]">{m.full_name}</p>
-                          <p className="text-[11px] text-[#525252]">{m.email}</p>
+                          <p className="font-medium text-[#302720]">{m.full_name}</p>
+                          <p className="text-[11px] text-[#81766B]">{m.email}</p>
                         </td>
                         <td className="py-3 px-4">
                           <select
@@ -478,7 +478,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                         <td className="py-3 px-4">
                           <button
                             onClick={() => setHistoryMember(m)}
-                            className="text-[#171717] hover:underline font-medium"
+                            className="text-[#302720] hover:underline font-medium"
                           >
                             {mTasks.length} tasks
                           </button>
@@ -486,7 +486,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                         <td className="py-3 px-4 text-right space-x-2">
                           <button
                             onClick={() => openMemberModal(m)}
-                            className="text-xs text-[#171717] hover:text-[#171717]"
+                            className="text-xs text-[#302720] hover:text-[#302720]"
                           >
                             Edit
                           </button>
@@ -509,7 +509,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                                   }),
                               })
                             }
-                            className="text-xs text-[#991B1B] hover:underline"
+                            className="text-xs text-[#9E4738] hover:underline"
                           >
                             {m.status === 'deactivated' ? 'Activate' : 'Deactivate'}
                           </button>
@@ -523,7 +523,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                                 onConfirm: () => removeTeamMember(m.id),
                               })
                             }
-                            className="text-xs text-[#525252] hover:text-[#991B1B]"
+                            className="text-xs text-[#81766B] hover:text-[#9E4738]"
                           >
                             Remove
                           </button>
@@ -542,7 +542,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
       {tab === 'companies' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <p className="text-xs text-[#525252]">
+            <p className="text-xs text-[#81766B]">
               Manage all companies, brand profiles, member access, and archive state.
             </p>
             <button
@@ -556,7 +556,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
 
           <div className="sf-card overflow-hidden">
             <table className="w-full text-left border-collapse text-xs">
-              <thead className="bg-[#F5F5F5] border-b border-[#E5E5E5] text-[11px] text-[#525252]">
+              <thead className="bg-[#F5F0E6] border-b border-[#D8CCBB] text-[11px] text-[#81766B]">
                 <tr>
                   <th className="py-3 px-4 font-medium">Company</th>
                   <th className="py-3 px-4 font-medium">Industry</th>
@@ -565,15 +565,15 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                   <th className="py-3 px-4 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E5E5]">
+              <tbody className="divide-y divide-[#D8CCBB]">
                 {allClients.map((comp) => {
                   const assignedCount = teamMembers.filter(
                     (m) => m.role === 'super_admin' || (m.assigned_company_ids || []).includes(comp.id)
                   ).length;
                   return (
                     <tr key={comp.id}>
-                      <td className="py-3 px-4 font-medium text-[#171717]">{comp.name}</td>
-                      <td className="py-3 px-4 text-[#525252]">{comp.industry}</td>
+                      <td className="py-3 px-4 font-medium text-[#302720]">{comp.name}</td>
+                      <td className="py-3 px-4 text-[#81766B]">{comp.industry}</td>
                       <td className="py-3 px-4">{assignedCount} members</td>
                       <td className="py-3 px-4">
                         <Badge variant={comp.status === 'active' ? 'sage' : 'neutral'}>
@@ -584,7 +584,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                         <button
                           type="button"
                           onClick={() => enterClientPreview(comp.id)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EEEEEE] text-[#333333] hover:bg-[#EEEEEE] text-[11px] font-medium"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EAE1D2] text-[#806451] hover:bg-[#EAE1D2] text-[11px] font-medium"
                           title="Preview workspace as this client"
                         >
                           <Eye className="w-3 h-3" />
@@ -592,7 +592,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                         </button>
                         <button
                           onClick={() => openCompanyModal(comp)}
-                          className="text-[#171717] hover:text-[#171717]"
+                          className="text-[#302720] hover:text-[#302720]"
                           title="Edit"
                         >
                           <Edit3 className="w-3.5 h-3.5 inline" />
@@ -616,7 +616,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                                 }),
                             })
                           }
-                          className="text-[#525252] hover:text-[#171717]"
+                          className="text-[#81766B] hover:text-[#302720]"
                           title="Archive / Restore"
                         >
                           {comp.status === 'archived' ? (
@@ -639,7 +639,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
       {tab === 'tasks' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <p className="text-xs text-[#525252]">
+            <p className="text-xs text-[#81766B]">
               Cross-company task oversight, priority/deadline adjustments, and overdue reassignment.
             </p>
             <button
@@ -654,7 +654,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
           <div className="sf-card overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
-                <thead className="bg-[#F5F5F5] border-b border-[#E5E5E5] text-[11px] text-[#525252]">
+                <thead className="bg-[#F5F0E6] border-b border-[#D8CCBB] text-[11px] text-[#81766B]">
                   <tr>
                     <th className="py-3 px-4 font-medium">Task</th>
                     <th className="py-3 px-4 font-medium">Company</th>
@@ -664,21 +664,21 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                     <th className="py-3 px-4 font-medium">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E5E5]">
+                <tbody className="divide-y divide-[#D8CCBB]">
                   {allWorkspaceTasks.map((t) => {
                     const comp = allClients.find((c) => c.id === t.client_id);
                     const isOverdue = t.status !== 'done' && t.due_date && t.due_date < todayStr;
                     return (
-                      <tr key={t.id} className={isOverdue ? 'bg-[#F5ECEC]/25' : ''}>
-                        <td className="py-3 px-4 font-medium text-[#171717] max-w-xs">
+                      <tr key={t.id} className={isOverdue ? 'bg-[#F5E4E1]/25' : ''}>
+                        <td className="py-3 px-4 font-medium text-[#302720] max-w-xs">
                           {t.title}
                           {isOverdue && (
-                            <span className="ml-2 text-[10px] text-[#991B1B] font-semibold">
+                            <span className="ml-2 text-[10px] text-[#9E4738] font-semibold">
                               OVERDUE
                             </span>
                           )}
                         </td>
-                        <td className="py-3 px-4 text-[#525252]">{comp?.name || 'General'}</td>
+                        <td className="py-3 px-4 text-[#81766B]">{comp?.name || 'General'}</td>
                         <td className="py-3 px-4">
                           <select
                             value={t.assigned_to || ''}
@@ -738,11 +738,11 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
       {/* D. TEAM PERFORMANCE */}
       {tab === 'performance' && (
         <div className="sf-card overflow-hidden">
-          <div className="px-6 py-4 border-b border-[#E5E5E5]">
-            <h3 className="text-sm font-semibold text-[#171717]">Factual Team Workload & Delivery</h3>
+          <div className="px-6 py-4 border-b border-[#D8CCBB]">
+            <h3 className="text-sm font-semibold text-[#302720]">Factual Team Workload & Delivery</h3>
           </div>
           <table className="w-full text-left border-collapse text-xs">
-            <thead className="bg-[#F5F5F5] border-b border-[#E5E5E5] text-[11px] text-[#525252]">
+            <thead className="bg-[#F5F0E6] border-b border-[#D8CCBB] text-[11px] text-[#81766B]">
               <tr>
                 <th className="py-3 px-5 font-medium">Team Member</th>
                 <th className="py-3 px-5 font-medium">Role</th>
@@ -753,19 +753,19 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                 <th className="py-3 px-5 font-medium">Workload Share</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E5E5]">
+            <tbody className="divide-y divide-[#D8CCBB]">
               {workloadRows.map((row) => (
                 <tr key={row.member.id}>
-                  <td className="py-3 px-5 font-medium text-[#171717]">{row.member.full_name}</td>
-                  <td className="py-3 px-5 text-[#525252]">{ROLE_LABELS[row.member.role]}</td>
+                  <td className="py-3 px-5 font-medium text-[#302720]">{row.member.full_name}</td>
+                  <td className="py-3 px-5 text-[#81766B]">{ROLE_LABELS[row.member.role]}</td>
                   <td className="py-3 px-5 text-right">{row.assignedCount}</td>
-                  <td className="py-3 px-5 text-right text-[#5C6F63] font-medium">{row.completed}</td>
+                  <td className="py-3 px-5 text-right text-[#82947B] font-medium">{row.completed}</td>
                   <td className="py-3 px-5 text-right">{row.pending}</td>
-                  <td className="py-3 px-5 text-right text-[#991B1B] font-medium">{row.overdue}</td>
+                  <td className="py-3 px-5 text-right text-[#9E4738] font-medium">{row.overdue}</td>
                   <td className="py-3 px-5 w-44">
-                    <div className="w-full h-2 rounded-full bg-[#FAFAFA] overflow-hidden">
+                    <div className="w-full h-2 rounded-full bg-[#EAE1D2] overflow-hidden">
                       <div
-                        className="h-full bg-[#171717] rounded-full"
+                        className="h-full bg-[#49372F] rounded-full"
                         style={{ width: `${row.workloadPct}%` }}
                       />
                     </div>
@@ -781,7 +781,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
       {tab === 'support' && (
         <div className="space-y-4">
           {supportRequests.length === 0 ? (
-            <div className="sf-card p-8 text-center text-xs text-[#525252]">
+            <div className="sf-card p-8 text-center text-xs text-[#81766B]">
               No internal support requests submitted yet.
             </div>
           ) : (
@@ -792,8 +792,8 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                   <div key={req.id} className="sf-card p-5 space-y-3">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <h4 className="text-sm font-semibold text-[#171717]">{req.subject}</h4>
-                        <p className="text-[11px] text-[#525252] mt-0.5">
+                        <h4 className="text-sm font-semibold text-[#302720]">{req.subject}</h4>
+                        <p className="text-[11px] text-[#81766B] mt-0.5">
                           Submitted by {req.submitted_by_name}
                           {comp ? ` • ${comp.name}` : ''} • Priority: {req.priority}
                         </p>
@@ -810,17 +810,17 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                         {req.status === 'in_progress' ? 'In Progress' : req.status}
                       </Badge>
                     </div>
-                    <p className="text-xs text-[#525252]">{req.description}</p>
+                    <p className="text-xs text-[#81766B]">{req.description}</p>
 
                     {req.admin_response && (
-                      <div className="p-3 rounded-lg bg-[#F5F5F5] border border-[#E5E5E5] text-xs">
-                        <span className="font-semibold text-[#171717]">Admin Response: </span>
+                      <div className="p-3 rounded-lg bg-[#F5F0E6] border border-[#D8CCBB] text-xs">
+                        <span className="font-semibold text-[#302720]">Admin Response: </span>
                         {req.admin_response}
                       </div>
                     )}
 
                     {replyTargetId === req.id ? (
-                      <div className="space-y-2 pt-2 border-t border-[#E5E5E5]">
+                      <div className="space-y-2 pt-2 border-t border-[#D8CCBB]">
                         <textarea
                           rows={2}
                           value={replyText}
@@ -900,7 +900,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
             }}
             className="lg:col-span-5 sf-card p-6 space-y-4"
           >
-            <h3 className="text-base font-semibold text-[#171717]">Publish Announcement</h3>
+            <h3 className="text-base font-semibold text-[#302720]">Publish Announcement</h3>
             <input
               type="text"
               value={annForm.title}
@@ -951,8 +951,8 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                 <div key={ann.id} className="sf-card p-5 space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h4 className="text-sm font-semibold text-[#171717]">{ann.title}</h4>
-                      <p className="text-[11px] text-[#525252]">
+                      <h4 className="text-sm font-semibold text-[#302720]">{ann.title}</h4>
+                      <p className="text-[11px] text-[#81766B]">
                         {comp ? `Company: ${comp.name}` : 'All Team Members'} •{' '}
                         {new Date(ann.created_at).toLocaleDateString()}
                       </p>
@@ -970,13 +970,13 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                             onConfirm: () => deleteAnnouncement(ann.id),
                           })
                         }
-                        className="text-xs text-[#525252] hover:text-[#991B1B]"
+                        className="text-xs text-[#81766B] hover:text-[#9E4738]"
                       >
                         Delete
                       </button>
                     </div>
                   </div>
-                  <p className="text-xs text-[#525252]">{ann.message}</p>
+                  <p className="text-xs text-[#81766B]">{ann.message}</p>
                 </div>
               );
             })}
@@ -987,20 +987,20 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
       {/* G. ACTIVITY LOGS */}
       {tab === 'logs' && (
         <div className="sf-card overflow-hidden">
-          <div className="px-6 py-4 border-b border-[#E5E5E5]">
-            <h3 className="text-sm font-semibold text-[#171717]">Workspace Audit & Activity Logs</h3>
+          <div className="px-6 py-4 border-b border-[#D8CCBB]">
+            <h3 className="text-sm font-semibold text-[#302720]">Workspace Audit & Activity Logs</h3>
           </div>
-          <div className="divide-y divide-[#E5E5E5]">
+          <div className="divide-y divide-[#D8CCBB]">
             {activityLogs.map((log) => (
               <div key={log.id} className="px-6 py-3 flex items-center justify-between gap-4 text-xs">
                 <div>
-                  <span className="font-medium text-[#171717]">{log.actor_name}</span>{' '}
-                  <span className="text-[#525252]">{log.action}</span>{' '}
-                  <span className="font-medium text-[#333333]">{log.entity_label}</span>
+                  <span className="font-medium text-[#302720]">{log.actor_name}</span>{' '}
+                  <span className="text-[#81766B]">{log.action}</span>{' '}
+                  <span className="font-medium text-[#806451]">{log.entity_label}</span>
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
                   <Badge variant="neutral">{log.entity_type}</Badge>
-                  <span className="text-[11px] text-[#525252]">
+                  <span className="text-[11px] text-[#81766B]">
                     {new Date(log.created_at).toLocaleString()}
                   </span>
                 </div>
@@ -1013,10 +1013,10 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
       {/* H. APPROVAL OVERSIGHT */}
       {tab === 'approvals' && (
         <div className="sf-card overflow-hidden">
-          <div className="px-6 py-4 border-b border-[#E5E5E5] flex items-center justify-between">
+          <div className="px-6 py-4 border-b border-[#D8CCBB] flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-semibold text-[#171717]">Content Approval Oversight</h3>
-              <p className="text-[11px] text-[#525252] mt-0.5">
+              <h3 className="text-sm font-semibold text-[#302720]">Content Approval Oversight</h3>
+              <p className="text-[11px] text-[#81766B] mt-0.5">
                 Cross-company content awaiting approval or marked for changes.
               </p>
             </div>
@@ -1028,7 +1028,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
               Open Full Approval Queue
             </button>
           </div>
-          <div className="divide-y divide-[#E5E5E5]">
+          <div className="divide-y divide-[#D8CCBB]">
             {allWorkspacePosts
               .filter((p) => p.status === 'pending_approval' || p.status === 'changes_requested')
               .map((post) => {
@@ -1040,14 +1040,14 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-medium text-[#171717]">
+                        <span className="font-medium text-[#302720]">
                           {post.title || post.caption.slice(0, 50)}
                         </span>
                         <Badge variant={post.status === 'pending_approval' ? 'beige' : 'neutral'}>
                           {post.status.replace(/_/g, ' ')}
                         </Badge>
                       </div>
-                      <p className="text-[11px] text-[#525252] mt-1">
+                      <p className="text-[11px] text-[#81766B] mt-1">
                         {comp?.name || 'Workspace'} · Submitted by {post.submitted_by_name || 'Creator'}
                       </p>
                     </div>
@@ -1080,7 +1080,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
             {allWorkspacePosts.filter(
               (p) => p.status === 'pending_approval' || p.status === 'changes_requested'
             ).length === 0 && (
-              <p className="p-8 text-center text-xs text-[#525252]">
+              <p className="p-8 text-center text-xs text-[#81766B]">
                 No posts awaiting Super Admin approval oversight.
               </p>
             )}
@@ -1094,19 +1094,19 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
           <div className="sf-card p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-semibold text-[#171717]">
+                <h3 className="text-sm font-semibold text-[#302720]">
                   Role-Based Access Control (RBAC) & Protected Routes
                 </h3>
-                <p className="text-xs text-[#525252] mt-0.5">
+                <p className="text-xs text-[#81766B] mt-0.5">
                   Both UI navigation and Supabase Row Level Security enforce company-scoped isolation and Super Admin route guards.
                 </p>
               </div>
               <Badge variant="sage">Protected Routes Active</Badge>
             </div>
 
-            <div className="overflow-x-auto border border-[#E5E5E5] rounded-xl">
+            <div className="overflow-x-auto border border-[#D8CCBB] rounded-xl">
               <table className="w-full text-left border-collapse text-xs">
-                <thead className="bg-[#F5F5F5] border-b border-[#E5E5E5] text-[11px] text-[#525252]">
+                <thead className="bg-[#F5F0E6] border-b border-[#D8CCBB] text-[11px] text-[#81766B]">
                   <tr>
                     <th className="py-2.5 px-4 font-medium">Role</th>
                     <th className="py-2.5 px-4 font-medium">Super Admin & Security</th>
@@ -1115,34 +1115,34 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                     <th className="py-2.5 px-4 font-medium">Client Preview</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E5E5]">
+                <tbody className="divide-y divide-[#D8CCBB]">
                   <tr>
-                    <td className="py-3 px-4 font-medium text-[#171717]">Super Admin</td>
-                    <td className="py-3 px-4 text-[#5C6F63]">Full Access</td>
-                    <td className="py-3 px-4 text-[#5C6F63]">All Companies</td>
-                    <td className="py-3 px-4 text-[#5C6F63]">Create, Submit & Approve</td>
-                    <td className="py-3 px-4 text-[#5C6F63]">Allowed</td>
+                    <td className="py-3 px-4 font-medium text-[#302720]">Super Admin</td>
+                    <td className="py-3 px-4 text-[#82947B]">Full Access</td>
+                    <td className="py-3 px-4 text-[#82947B]">All Companies</td>
+                    <td className="py-3 px-4 text-[#82947B]">Create, Submit & Approve</td>
+                    <td className="py-3 px-4 text-[#82947B]">Allowed</td>
                   </tr>
                   <tr>
-                    <td className="py-3 px-4 font-medium text-[#171717]">Company Manager</td>
-                    <td className="py-3 px-4 text-[#991B1B]">Blocked</td>
-                    <td className="py-3 px-4 text-[#171717]">Assigned Companies</td>
-                    <td className="py-3 px-4 text-[#5C6F63]">Create, Submit & Approve</td>
-                    <td className="py-3 px-4 text-[#991B1B]">Blocked</td>
+                    <td className="py-3 px-4 font-medium text-[#302720]">Company Manager</td>
+                    <td className="py-3 px-4 text-[#9E4738]">Blocked</td>
+                    <td className="py-3 px-4 text-[#302720]">Assigned Companies</td>
+                    <td className="py-3 px-4 text-[#82947B]">Create, Submit & Approve</td>
+                    <td className="py-3 px-4 text-[#9E4738]">Blocked</td>
                   </tr>
                   <tr>
-                    <td className="py-3 px-4 font-medium text-[#171717]">Team Member</td>
-                    <td className="py-3 px-4 text-[#991B1B]">Blocked</td>
-                    <td className="py-3 px-4 text-[#525252]">Assigned Companies</td>
-                    <td className="py-3 px-4 text-[#171717]">Create & Submit for Review</td>
-                    <td className="py-3 px-4 text-[#991B1B]">Blocked</td>
+                    <td className="py-3 px-4 font-medium text-[#302720]">Team Member</td>
+                    <td className="py-3 px-4 text-[#9E4738]">Blocked</td>
+                    <td className="py-3 px-4 text-[#81766B]">Assigned Companies</td>
+                    <td className="py-3 px-4 text-[#302720]">Create & Submit for Review</td>
+                    <td className="py-3 px-4 text-[#9E4738]">Blocked</td>
                   </tr>
                   <tr>
-                    <td className="py-3 px-4 font-medium text-[#171717]">Client</td>
-                    <td className="py-3 px-4 text-[#991B1B]">Blocked</td>
-                    <td className="py-3 px-4 text-[#525252]">Own Client Portal Only</td>
-                    <td className="py-3 px-4 text-[#5C6F63]">Preview, Approve, Reject & Comment</td>
-                    <td className="py-3 px-4 text-[#5C6F63]">Isolated Portal</td>
+                    <td className="py-3 px-4 font-medium text-[#302720]">Client</td>
+                    <td className="py-3 px-4 text-[#9E4738]">Blocked</td>
+                    <td className="py-3 px-4 text-[#81766B]">Own Client Portal Only</td>
+                    <td className="py-3 px-4 text-[#82947B]">Preview, Approve, Reject & Comment</td>
+                    <td className="py-3 px-4 text-[#82947B]">Isolated Portal</td>
                   </tr>
                 </tbody>
               </table>
@@ -1151,8 +1151,8 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
 
           <div className="sf-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-sm font-semibold text-[#171717]">Workspace Data Backup & Snapshot Recovery</h3>
-              <p className="text-xs text-[#525252] mt-0.5">
+              <h3 className="text-sm font-semibold text-[#302720]">Workspace Data Backup & Snapshot Recovery</h3>
+              <p className="text-xs text-[#81766B] mt-0.5">
                 Export an offline JSON backup of companies, posts, tasks, campaigns, reports, and invoices, or restore from a saved snapshot.
               </p>
             </div>
@@ -1237,8 +1237,8 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
               className="sf-input w-full px-3 py-2 text-xs"
             />
           )}
-          <div className="space-y-1.5 p-3 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5]">
-            <p className="text-[11px] font-medium text-[#171717]">Assign Companies</p>
+          <div className="space-y-1.5 p-3 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB]">
+            <p className="text-[11px] font-medium text-[#302720]">Assign Companies</p>
             {allClients.map((c) => (
               <label key={c.id} className="flex items-center gap-2 text-xs">
                 <input
@@ -1256,7 +1256,7 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
                         : [...prev.assigned_company_ids, c.id],
                     }))
                   }
-                  className="accent-[#171717]"
+                  className="accent-[#49372F]"
                 />
                 <span>{c.name}</span>
               </label>
@@ -1284,16 +1284,16 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
             {allWorkspaceTasks
               .filter((t) => t.assigned_to === historyMember.id)
               .map((t) => (
-                <div key={t.id} className="p-3 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-between gap-3 text-xs">
+                <div key={t.id} className="p-3 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB] flex items-center justify-between gap-3 text-xs">
                   <div>
-                    <p className="font-medium text-[#171717]">{t.title}</p>
-                    <p className="text-[11px] text-[#525252]">Due: {t.due_date || '—'}</p>
+                    <p className="font-medium text-[#302720]">{t.title}</p>
+                    <p className="text-[11px] text-[#81766B]">Due: {t.due_date || '—'}</p>
                   </div>
                   <Badge variant={t.status === 'done' ? 'sage' : 'beige'}>{t.status}</Badge>
                 </div>
               ))}
             {allWorkspaceTasks.filter((t) => t.assigned_to === historyMember.id).length === 0 && (
-              <p className="text-xs text-[#525252] text-center py-6">
+              <p className="text-xs text-[#81766B] text-center py-6">
                 No tasks currently assigned to {historyMember.full_name}.
               </p>
             )}
