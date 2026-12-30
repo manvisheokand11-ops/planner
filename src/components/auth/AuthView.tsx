@@ -1,12 +1,21 @@
 import React, { useState } from 'react';
-import { ArrowRight, KeyRound, Lock, Mail, User } from 'lucide-react';
+import { ArrowRight, CheckCircle2, KeyRound, Lock, Mail, ShieldCheck, User } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { isFirebaseClientConfigured } from '../../lib/firebaseClient';
 
 type AuthMode = 'login' | 'signup' | 'forgot' | 'reset';
 
+const STRONG_PASSWORD_RULES = [
+  { label: 'At least 8 characters', test: (p: string) => p.length >= 8 },
+  { label: 'One uppercase letter (A-Z)', test: (p: string) => /[A-Z]/.test(p) },
+  { label: 'One lowercase letter (a-z)', test: (p: string) => /[a-z]/.test(p) },
+  { label: 'One number (0-9)', test: (p: string) => /\d/.test(p) },
+];
+
 export const AuthView: React.FC = () => {
   const {
+    needsSuperAdminSetup,
+    setupSuperAdmin,
     signIn,
     signInWithGoogle,
     signUp,
@@ -25,6 +34,39 @@ export const AuthView: React.FC = () => {
   const [info, setInfo] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const handleSetupSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setInfo(null);
+
+    if (!email.trim() || !email.includes('@')) {
+      setError('Please enter a valid email address for Manvi.');
+      return;
+    }
+
+    const failedRule = STRONG_PASSWORD_RULES.find((r) => !r.test(password));
+    if (failedRule) {
+      setError(`Password requirement not met: ${failedRule.label}.`);
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
+
+    setLoading(true);
+    const res = await setupSuperAdmin({
+      email: email.trim(),
+      password,
+      confirmPassword,
+      full_name: 'Manvi',
+      username: 'manvi_admin',
+    });
+    setLoading(false);
+    if (res.error) setError(res.error);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -32,7 +74,7 @@ export const AuthView: React.FC = () => {
 
     if (mode === 'login') {
       if (!email.trim() || !password) {
-        setError('Please enter your email and password.');
+        setError('Please enter your email or username and password.');
         return;
       }
       setLoading(true);
@@ -85,6 +127,189 @@ export const AuthView: React.FC = () => {
       }
     }
   };
+
+  if (needsSuperAdminSetup) {
+    return (
+      <div className="min-h-screen bg-[#F5F0E6] flex flex-col lg:flex-row">
+        <div className="lg:w-[46%] bg-[#FFFDF7] border-b lg:border-b-0 lg:border-r border-[#D8CCBB] p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
+          <div>
+            <div className="inline-flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg bg-[#49372F] text-[#FFFDF7] flex items-center justify-center font-semibold text-sm tracking-tight">
+                P
+              </div>
+              <span className="text-base font-semibold tracking-[0.14em] text-[#302720]">
+                PLANNER
+              </span>
+            </div>
+
+            <div className="mt-14 max-w-md">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#806451] mb-3">
+                Initial Workspace Setup
+              </p>
+              <h1 className="text-3xl sm:text-4xl font-semibold text-[#302720] tracking-tight leading-[1.18]">
+                Configure Manvi&apos;s Super Admin account.
+              </h1>
+              <p className="mt-4 text-sm text-[#81766B] leading-relaxed">
+                Complete this one-time setup to activate PLANNER with full Super Admin permissions,
+                Firebase Authentication, and MongoDB workspace isolation.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md">
+            <div className="bg-[#F5F0E6] border border-[#D8CCBB] rounded-xl p-4">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-[#81766B]">
+                Single Admin Lock
+              </p>
+              <p className="text-sm font-medium text-[#302720] mt-1">
+                Setup permanently locks once Manvi creates her account
+              </p>
+            </div>
+            <div className="bg-[#F5F0E6] border border-[#D8CCBB] rounded-xl p-4">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-[#81766B]">
+                Auth Storage
+              </p>
+              <p className="text-sm font-medium text-[#302720] mt-1">
+                Secured via Firebase Authentication &amp; bcrypt
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex-1 flex items-center justify-center p-6 sm:p-12">
+          <div className="w-full max-w-md sf-card p-8 sm:p-10">
+            <div className="mb-6">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EAE1D2] text-[#49372F] text-[11px] font-medium mb-3">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Super Admin Account Setup</span>
+              </div>
+              <h2 className="text-2xl font-semibold text-[#302720] tracking-tight">
+                Welcome, Manvi
+              </h2>
+              <p className="text-sm text-[#81766B] mt-1">
+                Enter your email address and create a strong password to launch your dashboard.
+              </p>
+            </div>
+
+            <div className="mb-5 grid grid-cols-3 gap-2 p-3 rounded-xl bg-[#F5F0E6] border border-[#D8CCBB] text-xs">
+              <div>
+                <p className="text-[10px] uppercase tracking-wider text-[#81766B]">Name</p>
+                <p className="font-semibold text-[#302720] mt-0.5">Manvi</p>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase tracking-wider text-[#81766B]">Username</p>
+                <p className="font-semibold text-[#302720] mt-0.5">manvi_admin</p>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase tracking-wider text-[#81766B]">Role</p>
+                <p className="font-semibold text-[#302720] mt-0.5">Super Admin</p>
+              </div>
+            </div>
+
+            {error && (
+              <div className="mb-5 px-3.5 py-2.5 rounded-lg bg-[#F5E4E1] border border-[#DFBFB9] text-xs text-[#9E4738]">
+                {error}
+              </div>
+            )}
+
+            <form onSubmit={handleSetupSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-medium text-[#302720] mb-1.5">
+                  Email Address *
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-[#81766B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="manvi@youragency.com"
+                    className="sf-input w-full pl-10 pr-3.5 py-2.5 text-sm"
+                    autoFocus
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-[#302720] mb-1.5">
+                  Password *
+                </label>
+                <div className="relative">
+                  <Lock className="w-4 h-4 text-[#81766B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Create a strong password"
+                    className="sf-input w-full pl-10 pr-3.5 py-2.5 text-sm"
+                  />
+                </div>
+                <div className="mt-2 grid grid-cols-2 gap-1.5">
+                  {STRONG_PASSWORD_RULES.map((rule) => {
+                    const passed = rule.test(password);
+                    return (
+                      <div
+                        key={rule.label}
+                        className={`flex items-center gap-1.5 text-[11px] ${
+                          passed ? 'text-[#465740] font-medium' : 'text-[#81766B]'
+                        }`}
+                      >
+                        <CheckCircle2
+                          className={`w-3 h-3 shrink-0 ${
+                            passed ? 'text-[#82947B]' : 'text-[#D8CCBB]'
+                          }`}
+                        />
+                        <span>{rule.label}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-[#302720] mb-1.5">
+                  Confirm Password *
+                </label>
+                <div className="relative">
+                  <KeyRound className="w-4 h-4 text-[#81766B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="password"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="Re-enter your password"
+                    className="sf-input w-full pl-10 pr-3.5 py-2.5 text-sm"
+                  />
+                </div>
+                {confirmPassword.length > 0 && confirmPassword !== password && (
+                  <p className="text-[11px] text-[#9E4738] mt-1">Passwords do not match.</p>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="sf-btn-primary w-full py-2.5 px-4 text-sm flex items-center justify-center gap-2 disabled:opacity-60"
+              >
+                {loading ? (
+                  'Creating Super Admin Account...'
+                ) : (
+                  <>
+                    <span>Create Super Admin Account</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </form>
+
+            <p className="mt-5 pt-4 border-t border-[#D8CCBB] text-[11px] text-[#81766B] text-center">
+              After setup completes, this screen will not appear again and only Manvi can create
+              additional team or client accounts.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#F5F0E6] flex flex-col lg:flex-row">
@@ -182,15 +407,15 @@ export const AuthView: React.FC = () => {
             {mode !== 'reset' && (
               <div>
                 <label className="block text-xs font-medium text-[#302720] mb-1.5">
-                  Work Email
+                  {mode === 'login' ? 'Email or Username' : 'Work Email'}
                 </label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-[#81766B] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
-                    type="email"
+                    type={mode === 'login' ? 'text' : 'email'}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@agency.co"
+                    placeholder={mode === 'login' ? 'you@agency.co or manvi_admin' : 'you@agency.co'}
                     className="sf-input w-full pl-10 pr-3.5 py-2.5 text-sm"
                   />
                 </div>

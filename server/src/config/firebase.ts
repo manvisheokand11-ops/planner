@@ -246,6 +246,44 @@ export async function verifyFirebaseIdToken(
   return getAuth(app).verifyIdToken(idToken);
 }
 
+export async function ensureFirebaseAuthUser(options: {
+  email: string;
+  password: string;
+  displayName: string;
+  workspaceId?: string;
+}): Promise<{ uid: string } | null> {
+  const { creds } = await resolveFirebaseCredentials(options.workspaceId || 'ws-atelier-main');
+  if (!creds) {
+    return null;
+  }
+  const { getAuth } = await loadFirebaseAdmin();
+  const { app } = await getOrInitFirebaseApp(creds, false);
+  const auth = getAuth(app);
+
+  try {
+    const existing = await auth.getUserByEmail(options.email);
+    const updated = await auth.updateUser(existing.uid, {
+      password: options.password,
+      displayName: options.displayName,
+      disabled: false,
+    });
+    return { uid: updated.uid };
+  } catch (err) {
+    const code = (err as { code?: string })?.code || '';
+    if (code === 'auth/user-not-found') {
+      const created = await auth.createUser({
+        email: options.email,
+        password: options.password,
+        displayName: options.displayName,
+        emailVerified: true,
+        disabled: false,
+      });
+      return { uid: created.uid };
+    }
+    throw err;
+  }
+}
+
 export async function isFirebaseStorageReady(workspaceId = 'ws-atelier-main'): Promise<boolean> {
   const { creds } = await resolveFirebaseCredentials(workspaceId);
   return Boolean(creds && creds.storageBucket);

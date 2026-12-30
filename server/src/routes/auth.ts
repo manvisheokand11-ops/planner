@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { Router } from 'express';
 import { z } from 'zod';
-import { verifyFirebaseIdToken } from '../config/firebase.js';
+import { ensureFirebaseAuthUser, verifyFirebaseIdToken } from '../config/firebase.js';
 import { requireAuth, signAuthToken, type AuthenticatedRequest } from '../middleware/auth.js';
 import { HttpError } from '../middleware/errorHandler.js';
 import { authRateLimiter } from '../middleware/security.js';
@@ -34,10 +34,33 @@ import { ensureSeedData } from '../seed/seedDemo.js';
 
 export const authRouter = Router();
 
+const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
 const loginSchema = z.object({
-  email: z.string().email(),
+  email: z.string().min(2).optional(),
+  identifier: z.string().min(2).optional(),
   password: z.string().min(1),
 });
+
+const setupSuperAdminSchema = z
+  .object({
+    email: z.string().email('Enter a valid email address.'),
+    password: z
+      .string()
+      .min(8, 'Password must be at least 8 characters.')
+      .regex(
+        strongPasswordRegex,
+        'Password must include uppercase, lowercase, and at least one number.'
+      ),
+    confirmPassword: z.string().min(8, 'Please confirm your password.'),
+    full_name: z.string().min(2).optional(),
+    username: z.string().min(3).optional(),
+    firebaseIdToken: z.string().optional(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Passwords do not match.',
+    path: ['confirmPassword'],
+  });
 
 const registerSchema = z.object({
   email: z.string().email(),
@@ -61,21 +84,150 @@ const profileUpdateSchema = z.object({
   avatar_url: z.string().nullable().optional(),
 });
 
+authRouter.get('/setup-status', async (_req, res, next) => {
+  try {
+    await ensureSeedData();
+    const adminExists = Boolean(await UserModel.exists({ role: 'super_admin' }));
+    res.json({ needsSetup: !adminExists });
+  } catch (err) {
+    next(err);
+  }
+});
+
+authRouter.post(
+  '/setup-super-admin',
+  authRateLimiter,
+  validateBody(setupSuperAdminSchema),
+  async (req, res, next) => {
+    try {
+      await ensureSeedData();
+      const existingSuperAdmin = await UserModel.exists({ role: 'super_admin' });
+      if (existingSuperAdmin) {
+        throw new HttpError(
+          403,
+          'Super Admin account already exists. Only one Super Admin registration is permitted.'
+        );
+      }
+
+      const body = req.body as z.infer<typeof setupSuperAdminSchema>;
+      const normalizedEmail = body.email.trim().toLowerCase();
+      const normalizedUsername = (body.username || 'manvi_admin').trim().toLowerCase();
+      const fullName = (body.full_name || 'Manvi').trim() || 'Manvi';
+
+      const emailConflict = await UserModel.findOne({ email: normalizedEmail });
+      if (emailConflict) {
+        throw new HttpError(409, 'An account with this email already exists.');
+      }
+
+      const usernameConflict = await UserModel.findOne({ username: normalizedUsername });
+      if (usernameConflict) {
+        throw new HttpError(409, 'This username is already taken.');
+      }
+
+      let firebaseUid: string | null = null;
+      if (body.firebaseIdToken) {
+        try {
+          const decoded = await verifyFirebaseIdToken(body.firebaseIdToken, 'ws-atelier-main');
+          firebaseUid = decoded.uid;
+        } catch {
+          // Fallback to Admin SDK create/update below
+        }
+      }
+
+      if (!firebaseUid) {
+        const fbRes = await ensureFirebaseAuthUser({
+          email: normalizedEmail,
+          password: body.password,
+          displayName: fullName,
+          workspaceId: 'ws-atelier-main',
+        });
+        firebaseUid = fbRes?.uid ?? null;
+      }
+
+      const passwordHash = await bcrypt.hash(body.password, 10);
+      const adminId = 'usr-super-admin';
+
+      const adminDoc = await UserModel.create({
+        _id: adminId,
+        workspace_id: 'ws-atelier-main',
+        email: normalizedEmail,
+        username: normalizedUsername,
+        passwordHash,
+        full_name: fullName,
+        role: 'super_admin',
+        assigned_company_ids: [],
+        status: 'active',
+        created_by_admin: false,
+        firebase_uid: firebaseUid,
+        job_title: 'Super Admin',
+        timezone: 'Asia/Kolkata',
+        last_active_at: new Date().toISOString(),
+      });
+
+      await WorkspaceModel.findByIdAndUpdate('ws-atelier-main', {
+        $set: { owner_id: adminId },
+      });
+      await CompanyModel.updateMany(
+        { workspace_id: 'ws-atelier-main', manager_id: { $in: ['', null] } },
+        { $set: { manager_id: adminId } }
+      );
+      await PostModel.updateMany(
+        { workspace_id: 'ws-atelier-main', author_id: { $in: ['', null] } },
+        { $set: { author_id: adminId } }
+      );
+      await TaskModel.updateMany(
+        { workspace_id: 'ws-atelier-main', assigned_by: { $in: ['', null] } },
+        { $set: { assigned_by: adminId } }
+      );
+
+      await ActivityLogModel.create({
+        workspace_id: 'ws-atelier-main',
+        actor_name: fullName,
+        action: 'Completed initial Super Admin setup',
+        entity_type: 'team',
+        entity_label: `${fullName} (@${normalizedUsername})`,
+      });
+
+      const token = signAuthToken({
+        id: adminDoc._id,
+        workspace_id: adminDoc.workspace_id,
+        role: adminDoc.role,
+      });
+
+      res.status(201).json({
+        token,
+        user: adminDoc.toJSON(),
+        needsSetup: false,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 authRouter.post('/login', authRateLimiter, validateBody(loginSchema), async (req, res, next) => {
   try {
     await ensureSeedData();
-    const { email, password } = req.body as z.infer<typeof loginSchema>;
-    const userDoc = await UserModel.findOne({ email: email.toLowerCase() }).select('+passwordHash');
+    const body = req.body as z.infer<typeof loginSchema>;
+    const rawIdentifier = (body.identifier || body.email || '').trim().toLowerCase();
+    if (!rawIdentifier) {
+      throw new HttpError(400, 'Please enter your email or username.');
+    }
+
+    const query = rawIdentifier.includes('@')
+      ? { email: rawIdentifier }
+      : { username: rawIdentifier };
+    const userDoc = await UserModel.findOne(query).select('+passwordHash');
     if (!userDoc) {
-      throw new HttpError(401, 'Invalid email or password.');
+      throw new HttpError(401, 'Invalid email/username or password.');
     }
     if (userDoc.status === 'deactivated') {
       throw new HttpError(403, 'Account is deactivated. Contact your Super Admin.');
     }
 
-    const valid = await bcrypt.compare(password, userDoc.passwordHash);
+    const valid = await bcrypt.compare(body.password, userDoc.passwordHash);
     if (!valid) {
-      throw new HttpError(401, 'Invalid email or password.');
+      throw new HttpError(401, 'Invalid email/username or password.');
     }
 
     userDoc.last_active_at = new Date().toISOString();

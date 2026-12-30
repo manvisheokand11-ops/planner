@@ -1,10 +1,12 @@
 import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
 import {
   GoogleAuthProvider,
+  createUserWithEmailAndPassword,
   getAuth,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
+  updateProfile,
   type Auth,
 } from 'firebase/auth';
 
@@ -53,6 +55,29 @@ export async function signInWithFirebaseGoogle(): Promise<{ idToken: string; ema
       throw new Error(
         `Domain "${window.location.hostname}" is not authorized for Firebase Google Sign-In. Add "${window.location.hostname}" in Firebase Console -> Authentication -> Settings -> Authorized domains.`
       );
+    }
+    throw err;
+  }
+}
+
+export async function createFirebaseEmailAccount(
+  email: string,
+  password: string,
+  displayName?: string
+): Promise<{ idToken: string; uid: string }> {
+  const auth = getFirebaseClientAuth();
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    if (displayName) {
+      await updateProfile(cred.user, { displayName }).catch(() => undefined);
+    }
+    const idToken = await cred.user.getIdToken();
+    return { idToken, uid: cred.user.uid };
+  } catch (err) {
+    const code = (err as { code?: string })?.code || '';
+    if (code === 'auth/email-already-in-use') {
+      // Existing Firebase user (e.g., prior Google OAuth); let backend Admin SDK attach email/password credentials
+      throw new Error('FIREBASE_EMAIL_EXISTS');
     }
     throw err;
   }

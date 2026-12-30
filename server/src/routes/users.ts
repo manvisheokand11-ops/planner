@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { Router } from 'express';
 import { z } from 'zod';
+import { ensureFirebaseAuthUser } from '../config/firebase.js';
 import { requireAuth, type AuthenticatedRequest } from '../middleware/auth.js';
 import { HttpError } from '../middleware/errorHandler.js';
 import { requireRole } from '../middleware/rbac.js';
@@ -14,6 +15,7 @@ usersRouter.use(requireAuth);
 
 const createUserSchema = z.object({
   email: z.string().email(),
+  username: z.string().min(3).optional(),
   full_name: z.string().min(2),
   password: z.string().min(8, 'Password must be at least 8 characters.').optional(),
   role: z.enum(['super_admin', 'company_manager', 'team_member', 'client']),
@@ -63,6 +65,13 @@ usersRouter.post(
       const actor = req.user!;
       const body = req.body as z.infer<typeof createUserSchema>;
 
+      if (body.role === 'super_admin') {
+        throw new HttpError(
+          403,
+          'Only one Super Admin account is allowed. Additional Super Admin accounts cannot be created.'
+        );
+      }
+
       const normalizedEmail = body.email.toLowerCase();
       const existing = await UserModel.findOne({ email: normalizedEmail });
       if (existing) {
@@ -74,6 +83,21 @@ usersRouter.post(
       // Never use a shared default password; invited users get a unique random unguessable secret until activated
       const rawPassword = explicitPassword || crypto.randomBytes(32).toString('hex');
       const passwordHash = await bcrypt.hash(rawPassword, 10);
+
+      let firebaseUid: string | null = null;
+      if (explicitPassword) {
+        try {
+          const fbRes = await ensureFirebaseAuthUser({
+            email: normalizedEmail,
+            password: explicitPassword,
+            displayName: body.full_name.trim(),
+            workspaceId: actor.workspace_id,
+          });
+          firebaseUid = fbRes?.uid ?? null;
+        } catch {
+          // Do not block local DB persistence if Firebase Admin is not configured in test/dev
+        }
+      }
 
       let resetTokenHash: string | null = null;
       let resetTokenExpiresAt: Date | null = null;
@@ -90,9 +114,10 @@ usersRouter.post(
         passwordHash,
         full_name: body.full_name.trim(),
         role: body.role,
-        assigned_company_ids: body.role === 'super_admin' ? [] : (body.assigned_company_ids ?? []),
+        assigned_company_ids: body.assigned_company_ids ?? [],
         status: isInviteMode ? 'invited' : (body.status ?? 'active'),
         created_by_admin: true,
+        firebase_uid: firebaseUid,
         resetTokenHash,
         resetTokenExpiresAt,
         job_title:
@@ -101,9 +126,7 @@ usersRouter.post(
             ? 'Client Reviewer'
             : body.role === 'company_manager'
               ? 'Company Manager'
-              : body.role === 'super_admin'
-                ? 'Super Admin'
-                : 'Team Member'),
+              : 'Team Member'),
         timezone: actor.timezone || 'UTC',
       });
 
@@ -171,10 +194,10 @@ usersRouter.patch(
 
       if (body.full_name !== undefined) target.full_name = body.full_name.trim();
       if (body.role !== undefined) {
-        target.role = body.role;
-        if (body.role === 'super_admin') {
-          target.assigned_company_ids = [];
+        if (body.role === 'super_admin' && target.role !== 'super_admin') {
+          throw new HttpError(403, 'Cannot promote another user to Super Admin.');
         }
+        target.role = body.role;
       }
       if (body.assigned_company_ids !== undefined && target.role !== 'super_admin') {
         target.assigned_company_ids = body.assigned_company_ids;

@@ -249,11 +249,11 @@ export const TeamPage: React.FC = () => {
                     <td className="py-3.5 px-5">
                       <select
                         value={member.role}
-                        disabled={!isSuperAdmin}
+                        disabled={!isSuperAdmin || member.role === 'super_admin'}
                         onChange={(e) => updateTeamMemberRole(member.id, e.target.value as TeamRole)}
                         className="sf-input px-2.5 py-1 text-xs disabled:opacity-60"
                       >
-                        {isSuperAdmin && <option value="super_admin">Super Admin</option>}
+                        {member.role === 'super_admin' && <option value="super_admin">Super Admin</option>}
                         <option value="company_manager">Company Manager</option>
                         <option value="team_member">Team Member</option>
                         <option value="client">Client</option>
@@ -459,10 +459,13 @@ export const TeamPage: React.FC = () => {
               <label className="block text-xs font-medium text-[#302720] mb-1">Role</label>
               <select
                 value={role}
+                disabled={editingMember?.role === 'super_admin'}
                 onChange={(e) => setRole(e.target.value as TeamRole)}
-                className="sf-input w-full px-3 py-2 text-xs"
+                className="sf-input w-full px-3 py-2 text-xs disabled:opacity-60"
               >
-                {isSuperAdmin && <option value="super_admin">Super Admin</option>}
+                {editingMember?.role === 'super_admin' && (
+                  <option value="super_admin">Super Admin</option>
+                )}
                 <option value="company_manager">Company Manager</option>
                 <option value="team_member">Team Member</option>
                 <option value="client">Client</option>

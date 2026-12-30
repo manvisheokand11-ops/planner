@@ -1,6 +1,12 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { apiRequest, apiUploadFormData, getAuthToken, setAuthToken } from '../lib/apiClient';
-import { signInWithFirebaseGoogle, signOutFirebaseClient } from '../lib/firebaseClient';
+import {
+  createFirebaseEmailAccount,
+  isFirebaseClientConfigured,
+  signInWithFirebaseEmail,
+  signInWithFirebaseGoogle,
+  signOutFirebaseClient,
+} from '../lib/firebaseClient';
 import {
   buildBrandProfileForCompany,
   inferMediaKind,
@@ -206,10 +212,18 @@ interface AppContextValue {
   // Auth & Session
   isAuthenticated: boolean;
   authLoading: boolean;
+  needsSuperAdminSetup: boolean;
   isDemoMode: boolean;
   isPasswordRecovery: boolean;
   user: UserProfile;
-  signIn: (email: string, password: string) => Promise<{ error?: string }>;
+  setupSuperAdmin: (input: {
+    email: string;
+    password: string;
+    confirmPassword: string;
+    full_name?: string;
+    username?: string;
+  }) => Promise<{ error?: string }>;
+  signIn: (emailOrUsername: string, password: string) => Promise<{ error?: string }>;
   signInWithGoogle: () => Promise<{ error?: string }>;
   signUp: (fullName: string, email: string, password: string) => Promise<{ error?: string; message?: string }>;
   requestPasswordReset: (email: string) => Promise<{ error?: string; resetTokenPreview?: string }>;
@@ -445,7 +459,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   } | null>(null);
 
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
-  const [authLoading, setAuthLoading] = useState<boolean>(Boolean(getAuthToken()));
+  const [authLoading, setAuthLoading] = useState<boolean>(true);
+  const [needsSuperAdminSetup, setNeedsSuperAdminSetup] = useState<boolean>(false);
   const [isPasswordRecovery, setIsPasswordRecovery] = useState<boolean>(false);
   const [activeRoute, setActiveRoute] = useState<NavRoute>(() =>
     typeof window !== 'undefined' ? routeFromPathname(window.location.pathname) : 'dashboard'
@@ -517,6 +532,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       userProfile: {
         id: payload.user.id,
         email: payload.user.email,
+        username: payload.user.username ?? null,
         full_name: payload.user.full_name,
         job_title: payload.user.job_title ?? null,
         avatar_url: payload.user.avatar_url ?? null,
@@ -539,32 +555,110 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setActiveClientId(assignedIds[0]);
     }
 
+    setNeedsSuperAdminSetup(false);
     setIsAuthenticated(true);
+  }, []);
+
+  const refreshSetupStatus = useCallback(async () => {
+    try {
+      const status = await apiRequest<{ needsSetup: boolean }>('/api/auth/setup-status');
+      setNeedsSuperAdminSetup(Boolean(status.needsSetup));
+    } catch {
+      setNeedsSuperAdminSetup(false);
+    }
   }, []);
 
   useEffect(() => {
     const token = getAuthToken();
     if (!token) {
-      setAuthLoading(false);
+      void refreshSetupStatus().finally(() => {
+        setAuthLoading(false);
+      });
       return;
     }
 
     hydrateFromServer()
-      .catch(() => {
+      .catch(async () => {
         setAuthToken(null);
         setIsAuthenticated(false);
+        await refreshSetupStatus();
       })
       .finally(() => {
         setAuthLoading(false);
       });
-  }, [hydrateFromServer]);
+  }, [hydrateFromServer, refreshSetupStatus]);
 
-  const signIn = async (email: string, password: string): Promise<{ error?: string }> => {
+  const setupSuperAdmin = async (input: {
+    email: string;
+    password: string;
+    confirmPassword: string;
+    full_name?: string;
+    username?: string;
+  }): Promise<{ error?: string }> => {
     try {
+      const cleanEmail = input.email.trim().toLowerCase();
+      let firebaseIdToken: string | undefined;
+
+      if (isFirebaseClientConfigured) {
+        try {
+          const fb = await createFirebaseEmailAccount(
+            cleanEmail,
+            input.password,
+            input.full_name?.trim() || 'Manvi'
+          );
+          firebaseIdToken = fb.idToken;
+        } catch (fbErr) {
+          const msg = fbErr instanceof Error ? fbErr.message : '';
+          // If Firebase user already exists (e.g., prior Google OAuth), backend Admin SDK updates password cleanly
+          if (msg !== 'FIREBASE_EMAIL_EXISTS' && !msg.includes('auth/')) {
+            return { error: msg || 'Failed to store credentials in Firebase Authentication.' };
+          }
+        }
+      }
+
+      const res = await apiRequest<{ token: string }>('/api/auth/setup-super-admin', {
+        method: 'POST',
+        body: {
+          email: cleanEmail,
+          password: input.password,
+          confirmPassword: input.confirmPassword,
+          full_name: input.full_name?.trim() || 'Manvi',
+          username: input.username?.trim() || 'manvi_admin',
+          ...(firebaseIdToken ? { firebaseIdToken } : {}),
+        },
+      });
+
+      if (isFirebaseClientConfigured && !firebaseIdToken) {
+        await signInWithFirebaseEmail(cleanEmail, input.password).catch(() => undefined);
+      }
+
+      setAuthToken(res.token);
+      setNeedsSuperAdminSetup(false);
+      setActiveRoute('dashboard');
+      await hydrateFromServer();
+      pushToast(
+        'Super Admin Account Created',
+        'Welcome to PLANNER, Manvi.',
+        'success'
+      );
+      return {};
+    } catch (err) {
+      return {
+        error: err instanceof Error ? err.message : 'Unable to complete Super Admin setup.',
+      };
+    }
+  };
+
+  const signIn = async (emailOrUsername: string, password: string): Promise<{ error?: string }> => {
+    try {
+      const identifier = emailOrUsername.trim();
       const res = await apiRequest<{ token: string }>('/api/auth/login', {
         method: 'POST',
-        body: { email: email.trim(), password },
+        body: { identifier, password },
       });
+      if (isFirebaseClientConfigured && identifier.includes('@')) {
+        await signInWithFirebaseEmail(identifier, password).catch(() => undefined);
+      }
       setAuthToken(res.token);
       await hydrateFromServer();
       pushToast('Signed in', 'Workspace synchronized with MongoDB.', 'success');
@@ -1570,9 +1664,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       value={{
         isAuthenticated,
         authLoading,
+        needsSuperAdminSetup,
         isDemoMode: false,
         isPasswordRecovery,
         user: data.userProfile,
+        setupSuperAdmin,
         signIn,
         signInWithGoogle,
         signUp,

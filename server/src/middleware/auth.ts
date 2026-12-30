@@ -7,6 +7,7 @@ export interface AuthUser {
   id: string;
   workspace_id: string;
   email: string;
+  username?: string | null;
   full_name: string;
   role: ServerRole;
   assigned_company_ids: string[];
@@ -70,6 +71,7 @@ export async function requireAuth(
       id: userDoc._id,
       workspace_id: userDoc.workspace_id,
       email: userDoc.email,
+      username: userDoc.username ?? null,
       full_name: userDoc.full_name,
       role: userDoc.role,
       assigned_company_ids: userDoc.assigned_company_ids ?? [],

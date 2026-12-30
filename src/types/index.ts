@@ -69,6 +69,7 @@ export type NavRoute =
 export interface UserProfile {
   id: string;
   email: string;
+  username?: string | null;
   full_name: string;
   avatar_url?: string | null;
   job_title?: string | null;
@@ -458,6 +459,7 @@ export interface TeamMember {
   workspace_id: string;
   user_id?: string | null;
   full_name: string;
+  username?: string | null;
   email: string;
   role: TeamRole;
   avatar_url?: string | null;

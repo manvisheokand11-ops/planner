@@ -7,12 +7,14 @@ export interface UserDoc {
   _id: string;
   workspace_id: string;
   email: string;
+  username?: string | null;
   passwordHash: string;
   full_name: string;
   role: ServerRole;
   assigned_company_ids: string[];
   status: 'active' | 'invited' | 'deactivated';
   created_by_admin?: boolean;
+  firebase_uid?: string | null;
   avatar_url?: string | null;
   job_title?: string | null;
   timezone: string;
@@ -28,6 +30,7 @@ const userSchema = new Schema<UserDoc>(
     _id: { type: String, default: uuidDefault },
     workspace_id: { type: String, required: true, index: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    username: { type: String, unique: true, sparse: true, lowercase: true, trim: true, default: undefined },
     passwordHash: { type: String, required: true, select: false },
     full_name: { type: String, required: true, trim: true },
     role: {
@@ -43,6 +46,7 @@ const userSchema = new Schema<UserDoc>(
       default: 'active',
     },
     created_by_admin: { type: Boolean, default: false },
+    firebase_uid: { type: String, default: null },
     avatar_url: { type: String, default: null },
     job_title: { type: String, default: '' },
     timezone: { type: String, default: 'UTC' },

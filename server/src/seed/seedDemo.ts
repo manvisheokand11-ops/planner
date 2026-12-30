@@ -1,6 +1,3 @@
-import crypto from 'node:crypto';
-import bcrypt from 'bcryptjs';
-import { env } from '../config/env.js';
 import {
   ActivityLogModel,
   AnalyticsPointModel,
@@ -21,7 +18,6 @@ import {
 } from '../models/Operations.js';
 import { CompanyCommunicationModel, CompanyModel } from '../models/Company.js';
 import { PostModel, PostTemplateModel } from '../models/Post.js';
-import { UserModel } from '../models/User.js';
 import { WorkspaceModel } from '../models/Workspace.js';
 
 const now = new Date();
@@ -47,37 +43,15 @@ export async function ensureSeedData(): Promise<void> {
   const existingWorkspace = await WorkspaceModel.findById('ws-atelier-main');
   if (existingWorkspace) return;
 
-  const adminEmail = (process.env.SUPER_ADMIN_EMAIL || env.superAdminEmail).toLowerCase();
-  const adminRawPassword =
-    process.env.SUPER_ADMIN_PASSWORD ||
-    env.superAdminPassword ||
-    crypto.randomBytes(24).toString('hex');
-  const passwordHashAdmin = await bcrypt.hash(adminRawPassword, 10);
-
-  const adminId = 'usr-super-admin';
+  const adminId = '';
 
   await WorkspaceModel.create({
     _id: 'ws-atelier-main',
     name: 'PLANNER Agency Studio',
     slug: 'planner-agency-studio',
-    owner_id: adminId,
+    owner_id: 'pending-super-admin',
     plan: 'Multi-Company Pro',
     enable_billing: true,
-  });
-
-  await UserModel.create({
-    _id: adminId,
-    workspace_id: 'ws-atelier-main',
-    email: adminEmail,
-    passwordHash: passwordHashAdmin,
-    full_name: 'Manvi',
-    role: 'super_admin',
-    assigned_company_ids: [],
-    status: 'active',
-    created_by_admin: false,
-    job_title: 'Super Admin',
-    timezone: 'Asia/Kolkata',
-    last_active_at: dayOffset(0, 9, 0),
   });
 
   await CompanyModel.insertMany([

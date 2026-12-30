@@ -13,7 +13,8 @@ let mongod: MongoMemoryServer | null = null;
 const app = createApp();
 
 const TEST_ADMIN_EMAIL = 'manvi.test@planner.studio';
-const TEST_ADMIN_PASS = 'ManviPrivate#2026';
+const TEST_ADMIN_USERNAME = 'manvi_admin';
+const TEST_ADMIN_PASS = 'ManviPrivate9';
 
 let adminToken = '';
 let managerToken = '';
@@ -22,8 +23,6 @@ let visaClientToken = '';
 let finemarkClientToken = '';
 
 before(async () => {
-  process.env.SUPER_ADMIN_EMAIL = TEST_ADMIN_EMAIL;
-  process.env.SUPER_ADMIN_PASSWORD = TEST_ADMIN_PASS;
   mongod = await MongoMemoryServer.create();
   const uri = mongod.getUri();
   await connectDatabase(uri);
@@ -38,17 +37,71 @@ after(async () => {
 });
 
 describe('PLANNER MERN Stack Integration & Security Suite', () => {
-  it('seeds only Manvi as Super Admin initially with no random team members and blocks public registration', async () => {
-    const allUsers = await UserModel.find({});
-    assert.equal(allUsers.length, 1);
-    assert.equal(allUsers[0].full_name, 'Manvi');
-    assert.equal(allUsers[0].role, 'super_admin');
-    assert.equal(allUsers[0].email, TEST_ADMIN_EMAIL);
+  it('requires initial Super Admin setup when no admin exists, validates password match & strength, and blocks second Super Admin registration', async () => {
+    const initialUsers = await UserModel.find({});
+    assert.equal(initialUsers.length, 0);
 
-    const rawUser = await UserModel.findOne({ email: TEST_ADMIN_EMAIL }).select('+passwordHash');
-    assert.ok(rawUser);
-    assert.ok(rawUser.passwordHash.startsWith('$2'));
-    assert.notEqual(rawUser.passwordHash, TEST_ADMIN_PASS);
+    const statusBefore = await request(app).get('/api/auth/setup-status');
+    assert.equal(statusBefore.status, 200);
+    assert.equal(statusBefore.body.needsSetup, true);
+
+    // Mismatched confirm password rejected
+    const mismatchRes = await request(app)
+      .post('/api/auth/setup-super-admin')
+      .send({
+        email: TEST_ADMIN_EMAIL,
+        password: TEST_ADMIN_PASS,
+        confirmPassword: 'DifferentPassword9',
+        full_name: 'Manvi',
+        username: TEST_ADMIN_USERNAME,
+      });
+    assert.equal(mismatchRes.status, 400);
+
+    // Weak password rejected
+    const weakRes = await request(app)
+      .post('/api/auth/setup-super-admin')
+      .send({
+        email: TEST_ADMIN_EMAIL,
+        password: 'weak',
+        confirmPassword: 'weak',
+        full_name: 'Manvi',
+        username: TEST_ADMIN_USERNAME,
+      });
+    assert.equal(weakRes.status, 400);
+
+    // Complete initial setup for Manvi
+    const setupRes = await request(app)
+      .post('/api/auth/setup-super-admin')
+      .send({
+        email: TEST_ADMIN_EMAIL,
+        password: TEST_ADMIN_PASS,
+        confirmPassword: TEST_ADMIN_PASS,
+        full_name: 'Manvi',
+        username: TEST_ADMIN_USERNAME,
+      });
+    assert.equal(setupRes.status, 201);
+    assert.ok(setupRes.body.token);
+    assert.equal(setupRes.body.user.full_name, 'Manvi');
+    assert.equal(setupRes.body.user.username, TEST_ADMIN_USERNAME);
+    assert.equal(setupRes.body.user.role, 'super_admin');
+    assert.equal(setupRes.body.user.passwordHash, undefined);
+    adminToken = setupRes.body.token;
+
+    const statusAfter = await request(app).get('/api/auth/setup-status');
+    assert.equal(statusAfter.status, 200);
+    assert.equal(statusAfter.body.needsSetup, false);
+
+    // Second Super Admin setup attempt is permanently blocked
+    const secondSetup = await request(app)
+      .post('/api/auth/setup-super-admin')
+      .send({
+        email: 'another.admin@outside.test',
+        password: TEST_ADMIN_PASS,
+        confirmPassword: TEST_ADMIN_PASS,
+        full_name: 'Intruder',
+        username: 'intruder_admin',
+      });
+    assert.equal(secondSetup.status, 403);
 
     // Public unrestricted signup is blocked
     const publicSignup = await request(app)
@@ -56,23 +109,33 @@ describe('PLANNER MERN Stack Integration & Security Suite', () => {
       .send({
         email: 'stranger@outside.test',
         full_name: 'Uninvited Stranger',
-        password: 'StrangerPass#2026',
+        password: 'StrangerPass9',
       });
     assert.equal(publicSignup.status, 403);
+
+    // Can log in with both username (manvi_admin) and email
+    const loginByUsername = await request(app)
+      .post('/api/auth/login')
+      .send({ identifier: TEST_ADMIN_USERNAME, password: TEST_ADMIN_PASS });
+    assert.equal(loginByUsername.status, 200);
+    assert.ok(loginByUsername.body.token);
 
     const badLogin = await request(app)
       .post('/api/auth/login')
       .send({ email: TEST_ADMIN_EMAIL, password: 'WrongPassword' });
     assert.equal(badLogin.status, 401);
 
-    const adminLogin = await request(app)
-      .post('/api/auth/login')
-      .send({ email: TEST_ADMIN_EMAIL, password: TEST_ADMIN_PASS });
-    assert.equal(adminLogin.status, 200);
-    assert.ok(adminLogin.body.token);
-    assert.equal(adminLogin.body.user.full_name, 'Manvi');
-    assert.equal(adminLogin.body.user.passwordHash, undefined);
-    adminToken = adminLogin.body.token;
+    // Even Super Admin cannot create a second super_admin via /api/users
+    const secondAdminUser = await request(app)
+      .post('/api/users')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        email: 'second.admin@planner.test',
+        full_name: 'Second Admin',
+        role: 'super_admin',
+        password: 'SecondAdmin9',
+      });
+    assert.equal(secondAdminUser.status, 403);
   });
 
   it('allows only Super Admin Manvi to create individual users, prevents duplicate emails, and supports invite activation', async () => {

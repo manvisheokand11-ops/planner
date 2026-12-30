@@ -1281,11 +1281,13 @@ export const SuperAdminPage: React.FC<{ initialTab?: AdminTab }> = ({
               <label className="block text-xs font-medium text-[#302720] mb-1">Role</label>
               <select
                 value={memberForm.role}
-                disabled={Boolean(editingMember && (editingMember.id === user.id || editingMember.email === user.email))}
+                disabled={Boolean(editingMember && (editingMember.id === user.id || editingMember.email === user.email || editingMember.role === 'super_admin'))}
                 onChange={(e) => setMemberForm({ ...memberForm, role: e.target.value as TeamRole })}
                 className="sf-input w-full px-3 py-2 text-xs disabled:opacity-60"
               >
-                <option value="super_admin">Super Admin</option>
+                {editingMember?.role === 'super_admin' && (
+                  <option value="super_admin">Super Admin</option>
+                )}
                 <option value="company_manager">Company Manager</option>
                 <option value="team_member">Team Member</option>
                 <option value="client">Client</option>
